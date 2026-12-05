@@ -33,6 +33,15 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen antialiased pb-20 sm:pb-8">
@@ -315,6 +324,33 @@
         <div id="settings-categories-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
+      <!-- Product Price Dictionary Card -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs space-y-3.5">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">인기 상품 원가 사전 (자동 학습·입력용)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">기프티콘을 등록하면 원가가 사전에 자동 저장되며, 다음번 등록이나 스캔 시 액면가가 자동으로 채워집니다.</p>
+          </div>
+          <button id="btn-reset-pricedict" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-lg shrink-0">기본값 복원</button>
+        </div>
+
+        <form id="add-pricedict-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+          <input id="new-pd-merchant" type="text" placeholder="사용처 (선택, 예: 스타벅스)" class="px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <input id="new-pd-keyword" type="text" required placeholder="상품명 키워드 (예: 아메리카노 T)" class="px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <input id="new-pd-price" type="number" inputmode="numeric" min="1" step="1" required placeholder="원가 (예: 4500)" class="px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <button type="submit" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors">원가 추가</button>
+        </form>
+
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="relative flex-1 min-w-[200px] max-w-xs">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="pricedict-search" type="text" placeholder="원가 사전 검색 (사용처, 상품명)..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          </div>
+          <span id="pricedict-count-label" class="text-xs text-slate-400"></span>
+        </div>
+
+        <div id="settings-pricedict-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
     </section>
   </main>
 
@@ -341,7 +377,7 @@
         <div id="quick-presets-wrap">
           <span class="block text-[11px] font-medium text-slate-400 mb-1.5">빠른 입력 프리셋</span>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" data-preset='{"name":"스타벅스 아메리카노 T","merchant":"스타벅스","amount":4500,"category":"카페"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 rounded-lg transition-colors">☕ 스벅 아아 4,500</button>
+            <button type="button" data-preset='{"name":"스타벅스 아메리카노 T","merchant":"스타벅스","amount":4700,"category":"카페"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 rounded-lg transition-colors">☕ 스벅 아아 4,700</button>
             <button type="button" data-preset='{"name":"GS25 상품권 5,000원","merchant":"GS25","amount":5000,"category":"편의점"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 rounded-lg transition-colors">🏪 GS25 5,000</button>
             <button type="button" data-preset='{"name":"배달의민족 10,000원권","merchant":"배달의민족","amount":10000,"category":"배달/외식"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 rounded-lg transition-colors">🍔 배민 10,000</button>
             <button type="button" data-preset='{"name":"네이버페이 포인트 5,000원","merchant":"네이버페이","amount":5000,"category":"기타"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 rounded-lg transition-colors">💚 네페 5,000</button>
@@ -371,8 +407,14 @@
           </div>
 
           <div>
-            <label for="form-amount" class="block text-xs font-semibold text-slate-700 mb-1">액면가 (원) <span class="text-rose-500">*</span></label>
-            <input id="form-amount" type="number" min="0" step="1" required placeholder="4500" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+            <div class="flex items-center justify-between mb-1">
+              <label for="form-amount" class="text-xs font-semibold text-slate-700">액면가 (원) <span class="text-rose-500">*</span></label>
+              <button id="btn-search-price" type="button" class="inline-flex items-center gap-0.5 text-[11px] font-medium text-sky-600 hover:text-sky-700">
+                <i data-lucide="search" class="w-3 h-3"></i>
+                <span>정가 검색</span>
+              </button>
+            </div>
+            <input id="form-amount" type="number" inputmode="numeric" min="0" step="1" required placeholder="4500" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
           </div>
         </div>
 
@@ -391,7 +433,7 @@
             <label for="form-sold-price" class="text-xs font-semibold text-slate-700">실제 판매가 / 현금화 금액 (원)</label>
             <span id="form-sold-rate-preview" class="text-[11px] font-semibold text-violet-700"></span>
           </div>
-          <input id="form-sold-price" type="number" min="0" step="1" placeholder="예: 3800" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <input id="form-sold-price" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 3800" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -516,7 +558,7 @@
               <button type="button" data-spend-quick="5000" class="partial-quick px-1.5 py-0.5 text-[10px] font-medium bg-slate-100 hover:bg-slate-200 rounded text-slate-600">+5천</button>
             </div>
           </div>
-          <input id="partial-spend-input" type="number" min="1" step="1" required placeholder="예: 4500" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500" />
+          <input id="partial-spend-input" type="number" inputmode="numeric" min="1" step="1" required placeholder="예: 4500" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500" />
           <p id="partial-after-preview" class="text-xs font-medium text-emerald-700 mt-1.5"></p>
         </div>
         <div class="flex justify-end gap-2 pt-2">
@@ -544,7 +586,7 @@
             <label for="sell-price-input" class="text-xs font-semibold text-slate-700">실제 판매 금액 (원)</label>
             <span id="sell-rate-preview" class="text-xs font-semibold text-violet-700"></span>
           </div>
-          <input id="sell-price-input" type="number" min="0" step="1" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <input id="sell-price-input" type="number" inputmode="numeric" min="0" step="1" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button id="btn-cancel-sell" type="button" class="px-3.5 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">취소</button>
@@ -609,10 +651,42 @@
     const IDB_NAME = 'gifticon_media_db_v1';
     const IDB_STORE = 'images';
     const CATEGORIES_STORAGE_KEY = 'gifticon_categories_v1';
+    const PRICE_DICT_KEY = 'gifticon_price_dict_v1';
+    const PRICE_DICT_SYNC_VER_KEY = 'gifticon_price_dict_ver_2026_12';
+    const DEFAULT_PRICE_DICT = [
+      { merchant: '스타벅스', keyword: '아이스 아메리카노 T', price: 4700, category: '카페' },
+      { merchant: '스타벅스', keyword: '아메리카노 T', price: 4700, category: '카페' },
+      { merchant: '스타벅스', keyword: '카페라떼 T', price: 5200, category: '카페' },
+      { merchant: '스타벅스', keyword: '자몽 허니 블랙 티 T', price: 5900, category: '카페' },
+      { merchant: '투썸플레이스', keyword: '아이스 아메리카노 R', price: 4700, category: '카페' },
+      { merchant: '투썸플레이스', keyword: '아메리카노 R', price: 4700, category: '카페' },
+      { merchant: '투썸플레이스', keyword: '카페라떼 R', price: 5200, category: '카페' },
+      { merchant: '투썸플레이스', keyword: '떠먹는 스초생 + 아메리카노 R 2잔', price: 16600, category: '카페' },
+      { merchant: '투썸플레이스', keyword: '스초생', price: 39000, category: '카페' },
+      { merchant: '컴포즈커피', keyword: '아이스 아메리카노', price: 1800, category: '카페' },
+      { merchant: '컴포즈커피', keyword: '핫 아메리카노', price: 1500, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '아이스 아메리카노', price: 2000, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '핫 아메리카노', price: 1700, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '카페라떼', price: 2900, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '메가리카노', price: 3300, category: '카페' },
+      { merchant: '이디야', keyword: '아메리카노 L', price: 3200, category: '카페' },
+      { merchant: '배스킨라빈스', keyword: '싱글레귤러', price: 4300, category: '카페' },
+      { merchant: '배스킨라빈스', keyword: '파인트', price: 10600, category: '카페' },
+      { merchant: '배스킨라빈스', keyword: '쿼터', price: 19900, category: '카페' },
+      { merchant: 'BHC', keyword: '뿌링클+콜라1.25L', price: 23500, category: '배달/외식' },
+      { merchant: 'BHC', keyword: '뿌링클 콤보+콜라1.25L', price: 25500, category: '배달/외식' },
+      { merchant: '교촌치킨', keyword: '허니콤보+콜라1.25L', price: 26000, category: '배달/외식' },
+      { merchant: '교촌치킨', keyword: '허니콤보', price: 23000, category: '배달/외식' },
+      { merchant: '맥도날드', keyword: '빅맥 세트', price: 7600, category: '배달/외식' },
+      { merchant: '버거킹', keyword: '와퍼 세트', price: 9600, category: '배달/외식' },
+      { merchant: '배달의민족', keyword: '10,000원', price: 10000, category: '배달/외식' },
+      { merchant: 'GS25', keyword: '5,000원', price: 5000, category: '편의점' },
+      { merchant: 'CU', keyword: '바나나맛 우유', price: 1700, category: '편의점' }
+    ];
 
 
     const DEFAULT_CATEGORY_TREE = [
-      { name: '카페', emoji: '☕', badge: 'bg-amber-50 text-amber-700 border-amber-200', merchants: ['스타벅스', '투썸플레이스', '이디야', '메가MGC커피', '컴포즈커피', '할리스', '빽다방'] },
+      { name: '카페', emoji: '☕', badge: 'bg-amber-50 text-amber-700 border-amber-200', merchants: ['스타벅스', '투썸플레이스', '이디야', '메가MGC커피', '컴포즈커피', '배스킨라빈스', '할리스', '빽다방'] },
       { name: '편의점', emoji: '🏪', badge: 'bg-sky-50 text-sky-700 border-sky-200', merchants: ['GS25', 'CU', '세븐일레븐', '이마트24'] },
       { name: '배달/외식', emoji: '🍔', badge: 'bg-orange-50 text-orange-700 border-orange-200', merchants: ['배달의민족', '요기요', '쿠팡이츠', '맥도날드', '버거킹', 'BHC', '교촌치킨'] },
       { name: '마트/백화점', emoji: '🛒', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', merchants: ['신세계/이마트', '롯데마트', '홈플러스', '다이소'] },
@@ -654,7 +728,7 @@
           id: 'g_1',
           name: '스타벅스 아이스 아메리카노 T',
           merchant: '스타벅스',
-          amount: 4500,
+          amount: 4700,
           category: '카페',
           source: '설문조사',
           status: 'unused',
@@ -740,12 +814,12 @@
     let state = {
       items: [],
       categoryTree: [],
+      priceDict: [],
 
       activeTab: 'list',
       statusFilter: 'all',
       merchantFilter: 'all',
       categoryFilter: 'all',
-      sourceFilter: 'all',
       searchQuery: '',
       sortBy: 'smart',
       viewMode: 'card'
@@ -757,6 +831,7 @@
     let activePayItemId = null;
     let currentFormImageData = null;
     let imageCache = {};
+    const expandedPriceDictGroups = new Set();
 
     function openMediaDB() {
       return new Promise((resolve, reject) => {
@@ -981,14 +1056,23 @@
             document.getElementById('form-expiry').value = parsed.expiry;
             detectedParts.push('유효기간');
           }
-          if (parsed.amount && !document.getElementById('form-amount').value) {
-            document.getElementById('form-amount').value = parsed.amount;
-            detectedParts.push('금액');
-          }
           if (parsed.category && parsed.merchant) {
             populateModalCategorySelect(parsed.category);
             populateModalMerchantSelect(parsed.category, parsed.merchant);
             detectedParts.push('사용처');
+          }
+          if (parsed.amount && !document.getElementById('form-amount').value) {
+            document.getElementById('form-amount').value = parsed.amount;
+            detectedParts.push('금액');
+          } else if (!document.getElementById('form-amount').value) {
+            const matchedDict = lookupPriceFromDict(ret?.data?.text || '', parsed.merchant || document.getElementById('form-merchant').value);
+            if (matchedDict) {
+              document.getElementById('form-amount').value = matchedDict.price;
+              if (!document.getElementById('form-name').value) {
+                document.getElementById('form-name').value = matchedDict.merchant ? `${matchedDict.merchant} ${matchedDict.keyword}` : matchedDict.keyword;
+              }
+              detectedParts.push('원가(사전)');
+            }
           }
         } catch (err) {
           if (detectedParts.length === 0) {
@@ -1045,6 +1129,127 @@
 
     function cloneDefaultCategories() {
       return DEFAULT_CATEGORY_TREE.map(c => ({ ...c, merchants: [...c.merchants] }));
+    }
+
+    function loadPriceDict() {
+      try {
+        const raw = localStorage.getItem(PRICE_DICT_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.priceDict = parsed;
+            if (!localStorage.getItem(PRICE_DICT_SYNC_VER_KEY)) {
+              const legacyOldPrices = {
+                '스타벅스|아메리카노 T': 4500,
+                '스타벅스|아이스 아메리카노': 4500,
+                '스타벅스|카페라떼 T': 5000,
+                '스타벅스|자몽 허니 블랙 티': 5700,
+                '투썸플레이스|아메리카노': 4500,
+                '투썸플레이스|스초생': 37000,
+                '컴포즈커피|아메리카노': 1500,
+                '이디야|아메리카노': 3200,
+                'BHC|뿌링클': 21000,
+                '맥도날드|빅맥 세트': 7200,
+                '버거킹|와퍼 세트': 9100
+              };
+              state.priceDict = state.priceDict.filter(e => {
+                const k = `${e.merchant || ''}|${e.keyword || ''}`;
+                return !(k in legacyOldPrices && Number(e.price) === legacyOldPrices[k]);
+              });
+              DEFAULT_PRICE_DICT.forEach(def => {
+                const exists = state.priceDict.some(e =>
+                  (e.merchant || '') === def.merchant && (e.keyword || '') === def.keyword
+                );
+                if (!exists) state.priceDict.push({ ...def });
+              });
+              localStorage.setItem(PRICE_DICT_SYNC_VER_KEY, '1');
+              savePriceDict(true);
+            }
+            return;
+          }
+        }
+      } catch (e) {}
+      state.priceDict = DEFAULT_PRICE_DICT.map(x => ({ ...x }));
+      try { localStorage.setItem(PRICE_DICT_SYNC_VER_KEY, '1'); } catch (e) {}
+      savePriceDict(true);
+    }
+
+    function savePriceDict(skipSync = false) {
+      try {
+        localStorage.setItem(PRICE_DICT_KEY, JSON.stringify(state.priceDict));
+      } catch (e) {}
+      if (!skipSync) scheduleDriveSync();
+    }
+
+    function lookupPriceFromDict(text, merchantHint = '') {
+      if (!text) return null;
+      const norm = text.replace(/\s+/g, '').toLowerCase();
+      const hintNorm = (merchantHint || '').replace(/\s+/g, '').toLowerCase();
+
+      const sorted = [...state.priceDict].sort((a, b) => (b.keyword || '').length - (a.keyword || '').length);
+      for (const entry of sorted) {
+        const kw = (entry.keyword || '').replace(/\s+/g, '').toLowerCase();
+        const merch = (entry.merchant || '').replace(/\s+/g, '').toLowerCase();
+        if (!kw) continue;
+        if (merch && (norm.includes(merch) || (hintNorm && hintNorm.includes(merch))) && norm.includes(kw)) {
+          return entry;
+        }
+      }
+      for (const entry of sorted) {
+        const kw = (entry.keyword || '').replace(/\s+/g, '').toLowerCase();
+        const merch = (entry.merchant || '').replace(/\s+/g, '').toLowerCase();
+        if (!kw) continue;
+        if ((!merch || !hintNorm) && norm.includes(kw)) {
+          return entry;
+        }
+      }
+      return null;
+    }
+
+    function resolveCategoryForPriceEntry(entry) {
+      if (entry.category && state.categoryTree.some(c => c.name === entry.category)) {
+        return entry.category;
+      }
+      const merch = (entry.merchant || '').trim();
+      if (merch) {
+        const found = state.categoryTree.find(c => c.merchants.includes(merch));
+        if (found) return found.name;
+      }
+      return state.categoryTree.some(c => c.name === '기타') ? '기타' : (state.categoryTree[0]?.name || '기타');
+    }
+
+    function learnPriceToDict(merchant, rawName, price, category = '') {
+      const m = (merchant || '').trim();
+      let kw = (rawName || '').trim();
+      const p = Number(price || 0);
+      if (!kw || p <= 0) return false;
+      // Strip leading merchant name from keyword if duplicated (e.g. '스타벅스 아메리카노 T' -> '아메리카노 T')
+      if (m && kw.toLowerCase().startsWith(m.toLowerCase())) {
+        const stripped = kw.slice(m.length).trim();
+        if (stripped.length >= 2) kw = stripped;
+      }
+      const normM = m.replace(/\s+/g, '').toLowerCase();
+      const normKw = kw.replace(/\s+/g, '').toLowerCase();
+      const existing = state.priceDict.find(e =>
+        (e.merchant || '').replace(/\s+/g, '').toLowerCase() === normM &&
+        (e.keyword || '').replace(/\s+/g, '').toLowerCase() === normKw
+      );
+      if (existing) {
+        let changed = false;
+        if (Number(existing.price) !== p) {
+          existing.price = p;
+          changed = true;
+        }
+        if (category && existing.category !== category) {
+          existing.category = category;
+          changed = true;
+        }
+        if (changed) savePriceDict();
+        return changed;
+      }
+      state.priceDict.unshift({ merchant: m, keyword: kw, price: p, category: category || '' });
+      savePriceDict();
+      return true;
     }
 
     function loadCategories() {
@@ -1222,7 +1427,8 @@
         const payload = JSON.stringify({
           updatedAt: new Date().toISOString(),
           items: itemsWithImages,
-          categoryTree: state.categoryTree
+          categoryTree: state.categoryTree,
+          priceDict: state.priceDict
         });
         const metadata = fileId
           ? { name: GDRIVE_SYNC_FILENAME }
@@ -1287,6 +1493,10 @@ ${payload}
         if (Array.isArray(data.categoryTree) && data.categoryTree.length > 0) {
           state.categoryTree = data.categoryTree;
           try { localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(state.categoryTree)); } catch (e) {}
+        }
+        if (Array.isArray(data.priceDict) && data.priceDict.length > 0) {
+          state.priceDict = data.priceDict;
+          try { localStorage.setItem(PRICE_DICT_KEY, JSON.stringify(state.priceDict)); } catch (e) {}
         }
 
         renderAll();
@@ -1838,6 +2048,97 @@ ${payload}
           </form>
         </div>
       `).join('');
+      const pdContainer = document.getElementById('settings-pricedict-list');
+      const pdSearchEl = document.getElementById('pricedict-search');
+      const pdCountEl = document.getElementById('pricedict-count-label');
+      if (pdContainer) {
+        const q = (pdSearchEl ? pdSearchEl.value : '').trim().toLowerCase();
+        const indexed = state.priceDict
+          .map((entry, idx) => ({ entry, idx }))
+          .filter(({ entry }) => {
+            if (!q) return true;
+            return `${entry.merchant || ''} ${entry.keyword || ''}`.toLowerCase().includes(q);
+          });
+
+        if (pdCountEl) pdCountEl.textContent = `총 ${indexed.length}개 항목`;
+
+        if (indexed.length === 0) {
+          pdContainer.innerHTML = '<div class="col-span-full py-6 text-center text-xs text-slate-400">일치하는 원가 사전 항목이 없습니다.</div>';
+        } else {
+          const groups = {};
+          state.categoryTree.forEach(c => { groups[c.name] = []; });
+          indexed.forEach(row => {
+            const catKey = resolveCategoryForPriceEntry(row.entry);
+            if (!groups[catKey]) groups[catKey] = [];
+            groups[catKey].push(row);
+          });
+
+          const orderedCatKeys = [
+            ...state.categoryTree.map(c => c.name),
+            ...Object.keys(groups).filter(k => !state.categoryTree.some(c => c.name === k))
+          ].filter(k => groups[k] && groups[k].length > 0);
+
+          pdContainer.innerHTML = orderedCatKeys.map(catKey => {
+            const meta = getCategoryMeta(catKey);
+            const catRows = groups[catKey];
+            const mGroups = {};
+            catRows.forEach(r => {
+              const mKey = (r.entry.merchant || '').trim() || '공통/기타';
+              if (!mGroups[mKey]) mGroups[mKey] = [];
+              mGroups[mKey].push(r);
+            });
+            const mKeys = Object.keys(mGroups).sort((a, b) => {
+              if (a === '공통/기타') return 1;
+              if (b === '공통/기타') return -1;
+              return a.localeCompare(b, 'ko');
+            });
+
+            return `
+              <div class="rounded-xl border border-slate-200 bg-slate-50/40 overflow-hidden self-start">
+                <div class="px-3.5 py-2 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm">${meta.emoji}</span>
+                    <span class="text-xs font-bold text-slate-800">${escapeHtml(catKey)}</span>
+                  </div>
+                  <span class="text-[11px] font-medium text-slate-500">${mKeys.length}개 브랜드 · ${catRows.length}개</span>
+                </div>
+                <div class="divide-y divide-slate-200/70 bg-white">
+                  ${mKeys.map(mKey => {
+                    const accId = `${catKey}::${mKey}`;
+                    const isOpen = Boolean(q) || expandedPriceDictGroups.has(accId);
+                    const mRows = mGroups[mKey].sort((a, b) => a.entry.keyword.localeCompare(b.entry.keyword, 'ko'));
+                    return `
+                      <div>
+                        <button type="button" data-pd-toggle="${escapeHtml(accId)}" class="w-full px-3.5 py-2 flex items-center justify-between gap-2 text-left hover:bg-slate-50 transition-colors">
+                          <div class="flex items-center gap-2 min-w-0">
+                            <i data-lucide="${isOpen ? 'chevron-down' : 'chevron-right'}" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                            <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(mKey)}</span>
+                          </div>
+                          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${mRows.length}</span>
+                        </button>
+                        ${isOpen ? `
+                          <div class="divide-y divide-slate-100 bg-slate-50/50 border-t border-slate-100">
+                            ${mRows.map(({ entry, idx }) => `
+                              <div class="pl-8 pr-3.5 py-1.5 flex items-center justify-between gap-2 text-xs hover:bg-slate-100/60">
+                                <span class="text-slate-700 truncate">${escapeHtml(entry.keyword)}</span>
+                                <div class="flex items-center gap-2.5 shrink-0">
+                                  <span class="font-bold text-emerald-700 tabular-nums">${formatWon(entry.price)}</span>
+                                  <button type="button" data-pd-delete="${idx}" class="p-0.5 text-slate-400 hover:text-rose-600 rounded" title="삭제">×</button>
+                                </div>
+                              </div>
+                            `).join('')}
+                          </div>
+                        ` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
       lucide.createIcons();
     }
 
@@ -1940,7 +2241,11 @@ ${payload}
     function renderList() {
       const list = getFilteredItems();
       const totalFilteredVal = list.reduce((s, i) => s + Number(i.amount || 0), 0);
-      document.getElementById('filtered-summary').textContent = `검색 결과 ${list.length}건 · 합계 ${formatWon(totalFilteredVal)}`;
+      const remFilteredVal = list.reduce((s, i) => s + getRemainingAmount(i), 0);
+      const sumText = (state.statusFilter === 'unused' || state.statusFilter === 'expiring') && remFilteredVal !== totalFilteredVal
+        ? `검색 결과 ${list.length}건 · 남은 잔액 ${formatWon(remFilteredVal)} (총 ${formatWon(totalFilteredVal)})`
+        : `검색 결과 ${list.length}건 · 합계 ${formatWon(totalFilteredVal)}`;
+      document.getElementById('filtered-summary').textContent = sumText;
 
       const container = document.getElementById('items-container');
       if (list.length === 0) {
@@ -2127,6 +2432,7 @@ ${payload}
           <td class="py-2.5 px-3 text-right whitespace-nowrap">
             <div class="inline-flex items-center gap-1">
               <button type="button" data-action="pay" data-id="${item.id}" class="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-md"><i data-lucide="scan-barcode" class="w-3.5 h-3.5"></i>바코드</button>
+              ${eff === 'unused' ? (item.calendarAdded ? `<button type="button" data-action="calendar" data-id="${item.id}" class="p-1.5 text-emerald-600 bg-emerald-50 rounded-md" title="캘린더 등록 완료"><i data-lucide="calendar-check" class="w-3.5 h-3.5"></i></button>` : `<button type="button" data-action="calendar" data-id="${item.id}" class="p-1.5 text-slate-400 hover:text-sky-600 hover:bg-sky-50 rounded-md" title="Google 캘린더 등록"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i></button>`) : ''}
               ${item.code ? `<button type="button" data-action="copy" data-code="${escapeHtml(item.code)}" class="p-1.5 text-sky-600 hover:bg-sky-50 rounded-md" title="쿠폰번호 복사"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>` : ''}
               ${eff === 'unused' ? `<button type="button" data-action="mark-used" data-id="${item.id}" class="px-2 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-md">사용</button>` : ''}
               <button type="button" data-action="edit" data-id="${item.id}" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md" title="수정"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
@@ -2152,6 +2458,7 @@ ${payload}
       const todayStr = formatDateStr(new Date());
       document.getElementById('quick-presets-wrap').classList.toggle('hidden', Boolean(item));
       setScanStatus('');
+      delete document.getElementById('form-amount').dataset.autoFilled;
 
       if (item) {
         title.textContent = '기프티콘 수정';
@@ -2446,7 +2753,6 @@ ${payload}
       document.getElementById('btn-close-modal').addEventListener('click', closeItemModal);
       document.getElementById('btn-cancel-modal').addEventListener('click', closeItemModal);
       document.getElementById('form-status').addEventListener('change', toggleSoldPriceField);
-      document.getElementById('form-amount').addEventListener('input', updateFormSoldRatePreview);
       document.getElementById('form-sold-price').addEventListener('input', updateFormSoldRatePreview);
       document.getElementById('sell-price-input').addEventListener('input', updateSellRatePreview);
 
@@ -2461,6 +2767,81 @@ ${payload}
         const item = state.items.find(i => i.id === activePayItemId);
         closePayModal();
         if (item) openItemModal(item);
+      });
+
+      document.getElementById('btn-search-price').addEventListener('click', () => {
+        const name = document.getElementById('form-name').value.trim();
+        const merchant = document.getElementById('form-merchant').value.trim();
+        const query = [merchant, name].filter(Boolean).join(' ').trim();
+        if (!query) {
+          showToast('먼저 상품명이나 사용처를 입력해 주세요.', 'error');
+          return;
+        }
+        window.open(`https://www.google.com/search?q=${encodeURIComponent(query + ' 가격')}`, '_blank', 'noopener');
+      });
+
+      document.getElementById('form-amount').addEventListener('input', (e) => {
+        delete e.target.dataset.autoFilled;
+        updateFormSoldRatePreview();
+      });
+
+      document.getElementById('form-name').addEventListener('input', (e) => {
+        if (document.getElementById('form-id').value) return;
+        const amountEl = document.getElementById('form-amount');
+        if (amountEl.value && amountEl.dataset.autoFilled !== 'true') return;
+        const merchant = document.getElementById('form-merchant').value;
+        const matched = lookupPriceFromDict(e.target.value, merchant);
+        if (matched) {
+          amountEl.value = matched.price;
+          amountEl.dataset.autoFilled = 'true';
+          setScanStatus(`원가 사전 자동 입력: ${formatWon(matched.price)}`);
+        }
+      });
+
+      document.getElementById('pricedict-search').addEventListener('input', renderSettings);
+
+      document.getElementById('add-pricedict-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const merchant = document.getElementById('new-pd-merchant').value.trim();
+        const keyword = document.getElementById('new-pd-keyword').value.trim();
+        const price = Number(document.getElementById('new-pd-price').value || 0);
+        if (!keyword || price <= 0) return;
+        state.priceDict.unshift({ merchant, keyword, price });
+        savePriceDict();
+        document.getElementById('new-pd-merchant').value = '';
+        document.getElementById('new-pd-keyword').value = '';
+        document.getElementById('new-pd-price').value = '';
+        renderSettings();
+        showToast(`'${keyword}' 원가(${formatWon(price)})를 사전에 추가했습니다.`);
+      });
+
+      document.getElementById('settings-pricedict-list').addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-pd-toggle]');
+        if (toggleBtn) {
+          const key = toggleBtn.dataset.pdToggle;
+          if (expandedPriceDictGroups.has(key)) expandedPriceDictGroups.delete(key);
+          else expandedPriceDictGroups.add(key);
+          renderSettings();
+          return;
+        }
+        const btn = e.target.closest('[data-pd-delete]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.pdDelete);
+        if (!Number.isNaN(idx) && state.priceDict[idx]) {
+          const removed = state.priceDict.splice(idx, 1)[0];
+          savePriceDict();
+          renderSettings();
+          showToast(`'${removed.keyword}' 항목을 삭제했습니다.`);
+        }
+      });
+
+      document.getElementById('btn-reset-pricedict').addEventListener('click', () => {
+        openConfirmModal('원가 사전 기본값 복원', '인기 상품 원가 사전을 초기 기본값으로 되돌릴까요?', () => {
+          state.priceDict = DEFAULT_PRICE_DICT.map(x => ({ ...x }));
+          savePriceDict();
+          renderSettings();
+          showToast('원가 사전을 기본값으로 복원했습니다.');
+        });
       });
 
       document.getElementById('btn-goto-settings-from-modal').addEventListener('click', () => {
@@ -2533,6 +2914,7 @@ ${payload}
           state.items.unshift(payload);
           showToast('새 기프티콘을 등록했습니다.');
         }
+        learnPriceToDict(payload.merchant, payload.name, payload.amount, payload.category);
         saveItems();
         closeItemModal();
         renderAll();
@@ -2772,6 +3154,7 @@ ${payload}
         } else if (action === 'mark-used') {
           item.status = 'used';
           item.soldPrice = null;
+          item.remainingAmount = 0;
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
@@ -2866,6 +3249,7 @@ ${payload}
         if (item) {
           item.status = 'used';
           item.soldPrice = null;
+          item.remainingAmount = 0;
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
@@ -3012,6 +3396,12 @@ ${payload}
         }
       });
 
+      document.addEventListener('wheel', () => {
+        if (document.activeElement && document.activeElement.type === 'number') {
+          document.activeElement.blur();
+        }
+      }, { passive: true });
+
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         modalPairs.forEach(([id, closeFn]) => {
@@ -3045,6 +3435,7 @@ ${payload}
           setTimeout(trySilentGoogleReconnect, 1200);
         }
       } catch (e) {}
+      loadPriceDict();
       loadCategories();
       loadItems();
       initEvents();
