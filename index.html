@@ -46,39 +46,39 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased pb-20 sm:pb-8">
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased overflow-x-hidden pb-20 sm:pb-8">
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Compact Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 shrink-0">
-        <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0" title="기프티콘 부수입 가계부">
+    <div class="max-w-6xl mx-auto px-2.5 sm:px-6 h-14 flex items-center justify-between gap-1.5 sm:gap-2 min-w-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <div class="flex w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-600 text-white items-center justify-center shrink-0" title="기프티콘 부수입 가계부">
           <i data-lucide="gift" class="w-4 h-4"></i>
         </div>
         <!-- Primary View Switcher -->
-        <nav class="flex items-center bg-slate-100 p-0.5 rounded-lg shrink-0" aria-label="화면 전환">
-          <button id="nav-list" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">내 기프티콘</button>
-          <button id="nav-analytics" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-colors">통계 분석</button>
-          <button id="nav-settings" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-colors">설정</button>
+        <nav class="flex items-center bg-slate-100 p-0.5 rounded-lg min-w-0 overflow-x-auto no-scrollbar" aria-label="화면 전환">
+          <button id="nav-list" type="button" class="px-2 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap">내 기프티콘</button>
+          <button id="nav-analytics" type="button" class="px-2 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap">통계 분석</button>
+          <button id="nav-settings" type="button" class="px-2 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap">설정</button>
         </nav>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btn-header-reconnect" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100 transition-colors" title="Google 드라이브·캘린더 다시 연결">
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <button id="btn-header-reconnect" type="button" class="hidden inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100 transition-colors whitespace-nowrap" title="Google 드라이브·캘린더 다시 연결">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span>Google 재연결</span>
+          <span class="hidden sm:inline">Google </span><span>재연결</span>
         </button>
-        <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors" title="CSV 내보내기">
+        <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1 p-1.5 sm:px-2.5 sm:py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors" title="CSV 내보내기">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">CSV</span>
         </button>
-        <button id="btn-backup-modal" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors" title="백업 및 복원">
+        <button id="btn-backup-modal" type="button" class="inline-flex items-center gap-1 p-1.5 sm:px-2.5 sm:py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors" title="백업 및 복원">
           <i data-lucide="database" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">백업</span>
         </button>
-        <button id="btn-open-batch" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors" title="여러 장 한꺼번에 등록">
+        <button id="btn-open-batch" type="button" class="inline-flex items-center gap-1 p-1.5 sm:px-2.5 sm:py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors" title="여러 장 한꺼번에 등록">
           <i data-lucide="layers" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">일괄 등록</span>
         </button>
@@ -117,12 +117,10 @@
         <span id="kpi-total-count" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">0건</span>
       </div>
 
-      <div class="bg-white rounded-xl px-3.5 py-2.5 border border-slate-200/90 flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-[11px] font-medium text-slate-500">사용·현금화</div>
-          <div id="kpi-realized-amount" class="text-base sm:text-lg font-bold text-emerald-700 tabular-nums truncate">0원</div>
-        </div>
-        <span id="kpi-realized-detail" class="text-[10px] text-slate-400 text-right leading-tight shrink-0">사용 0<br/>판매 0</span>
+      <div class="bg-white rounded-xl px-3.5 py-2.5 border border-slate-200/90 flex flex-col justify-center gap-0.5 min-w-0">
+        <div class="text-[11px] font-medium text-slate-500">사용·현금화</div>
+        <div id="kpi-realized-amount" class="text-base sm:text-lg font-bold text-emerald-700 tabular-nums">0원</div>
+        <div id="kpi-realized-detail" class="text-[10px] text-slate-400 leading-snug break-words">사용 0<br/>판매 0</div>
       </div>
     </section>
 
@@ -1021,28 +1019,38 @@
     }
 
     const MERCHANT_ALIASES = {
-      'STARBUCKS': '스타벅스',
-      'TWOSOME': '투썸플레이스',
-      'EDIYA': '이디야',
-      'MEGA': '메가MGC커피',
-      'COMPOSE': '컴포즈커피',
+      'STARBUCKS': '스타벅스', '스벅': '스타벅스',
+      'TWOSOME': '투썸플레이스', 'ATWOSOMEPLACE': '투썸플레이스', '투썸': '투썸플레이스',
+      'EDIYA': '이디야', '이디야커피': '이디야',
+      'MEGA': '메가MGC커피', '메가커피': '메가MGC커피', '메가MGC': '메가MGC커피',
+      'COMPOSE': '컴포즈커피', '컴포즈': '컴포즈커피',
+      'BASKIN': '배스킨라빈스', '베스킨라빈스': '배스킨라빈스', '배스킨': '배스킨라빈스', '베스킨': '배스킨라빈스', '배라': '배스킨라빈스',
       'HOLLYS': '할리스',
-      'PAIK': '빽다방',
-      'GS25': 'GS25',
-      'CU': 'CU',
-      '7-ELEVEN': '세븐일레븐',
-      'SEVEN': '세븐일레븐',
+      'PAIK': '빽다방', '백다방': '빽다방',
+      'GS25': 'GS25', '지에스25': 'GS25',
+      'CU': 'CU', '씨유': 'CU',
+      '7ELEVEN': '세븐일레븐', '7-ELEVEN': '세븐일레븐', 'SEVEN': '세븐일레븐',
       'EMART24': '이마트24',
-      'BAEMIN': '배달의민족',
+      'BAEMIN': '배달의민족', '배민': '배달의민족',
       'YOGIYO': '요기요',
+      'COUPANGEATS': '쿠팡이츠',
       'MCDONALD': '맥도날드',
       'BURGERKING': '버거킹',
+      'BHC': 'BHC', '비에이치씨': 'BHC',
+      'KYOCHON': '교촌치킨', '교촌': '교촌치킨',
+      'SHINSEGAE': '신세계/이마트', '신세계': '신세계/이마트', '이마트': '신세계/이마트', 'EMART': '신세계/이마트',
+      'LOTTEMART': '롯데마트',
+      'HOMEPLUS': '홈플러스',
       'OLIVEYOUNG': '올리브영',
-      'CGV': 'CGV',
+      'CGV': 'CGV', '씨지브이': 'CGV',
       'MEGABOX': '메가박스',
+      'LOTTECINEMA': '롯데시네마',
+      'KYOBO': '교보문고',
       'DAISO': '다이소',
-      'NAVER': '네이버페이',
-      'KAKAO': '카카오페이'
+      'NAVERPAY': '네이버페이', 'NAVER': '네이버페이', 'N페이': '네이버페이',
+      'KAKAOPAY': '카카오페이', 'KAKAO': '카카오페이',
+      'HAPPYMONEY': '해피머니',
+      'CULTURELAND': '문화상품권', '컬쳐랜드': '문화상품권'
     };
 
     function setScanStatus(msg, isError = false) {
@@ -1135,11 +1143,14 @@
       const parsedAmt = extractExplicitWonAmount(cleaned);
       if (parsedAmt) result.amount = parsedAmt;
 
-      // 4) Merchant & 1st-level category matching
+      // 4) Merchant & 1st-level category matching (space-insensitive + aliases)
       const upper = cleaned.toUpperCase();
+      const compactUpper = cleaned.replace(/[\s\-_·.,]+/g, '').toUpperCase();
       for (const cat of state.categoryTree) {
         for (const merch of cat.merchants) {
-          if (cleaned.includes(merch) || upper.includes(merch.toUpperCase())) {
+          const mUpper = merch.toUpperCase();
+          const mCompact = merch.replace(/[\s\-_·.,]+/g, '').toUpperCase();
+          if (cleaned.includes(merch) || upper.includes(mUpper) || (mCompact.length >= 2 && compactUpper.includes(mCompact))) {
             result.category = cat.name;
             result.merchant = merch;
             break;
@@ -1149,7 +1160,8 @@
       }
       if (!result.merchant) {
         for (const [alias, merchName] of Object.entries(MERCHANT_ALIASES)) {
-          if (upper.includes(alias)) {
+          const aCompact = alias.replace(/[\s\-_·.,]+/g, '').toUpperCase();
+          if (upper.includes(alias) || compactUpper.includes(aCompact)) {
             for (const cat of state.categoryTree) {
               if (cat.merchants.includes(merchName)) {
                 result.category = cat.name;
@@ -1162,6 +1174,54 @@
         }
       }
       return result;
+    }
+
+    function extractProductNameFromOcr(rawText, merchant = '') {
+      if (!rawText) return null;
+      const noiseRe = /(유효기간|교환처|사용처|쿠폰번호|바코드|상품번호|주문번호|유의사항|사용안내|이용안내|사용불가|교환불가|환불불가|현금영수증|할인쿠폰|기프티콘|기프티쇼|선물하기|카카오톡|고객센터|매장|점포|20\d{2}[.\-/년]|\d{4}[\s-]\d{4}[\s-]\d{4})/;
+      const productHintRe = /(아메리카노|라떼|카푸치노|모카|프라푸치노|블렌디드|티|에이드|스무디|케이크|스초생|싱글|파인트|쿼터|패밀리|하프갤런|치킨|콤보|버거|세트|상품권|금액권|교환권|포인트|우유|도시락|아이스|핫|HOT|ICED|TALL|GRANDE|VENTI)/i;
+      const lines = rawText
+        .split(/\r?\n/)
+        .map(l => l.replace(/[|•·▪▶★☆]+/g, ' ').replace(/\s+/g, ' ').trim())
+        .filter(l => l.length >= 2 && l.length <= 42)
+        .filter(l => !/^[\d\s.,:\-/]+$/.test(l))
+        .filter(l => !noiseRe.test(l));
+
+      if (lines.length === 0) return null;
+      const prioritized = lines.find(l => productHintRe.test(l));
+      let picked = prioritized || lines.find(l => /[가-힣]/.test(l)) || lines[0];
+      if (!picked) return null;
+      picked = picked.replace(/^[^가-힣a-zA-Z0-9]+|[^가-힣a-zA-Z0-9)]+$/g, '').trim();
+      if (!picked || picked.length < 2) return null;
+      if (merchant && !picked.toLowerCase().includes(merchant.toLowerCase())) {
+        return `${merchant} ${picked}`;
+      }
+      return picked;
+    }
+
+    function preprocessImageForOcr(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxCurrent = Math.max(img.width, img.height);
+            const scale = maxCurrent < 1100 ? Math.min(2, 1100 / Math.max(1, maxCurrent)) : 1;
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.filter = 'grayscale(100%) contrast(135%) brightness(105%)';
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/png'));
+          } catch (e) {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
     }
 
     async function scanGifticonImage(dataUrl, existingWorker = null, merchantHint = '') {
@@ -1187,7 +1247,8 @@
 
       if (worker) {
         try {
-          const ret = await worker.recognize(dataUrl);
+          const ocrInput = await preprocessImageForOcr(dataUrl);
+          const ret = await worker.recognize(ocrInput);
           const rawText = ret?.data?.text || '';
           const parsed = parseGifticonText(rawText);
 
@@ -1204,15 +1265,34 @@
             out.merchant = parsed.merchant;
             out.detected.push('사용처');
           }
+
+          const matchedDict = lookupPriceFromDict(rawText, out.merchant || merchantHint);
+          if (matchedDict) {
+            if (!out.merchant && matchedDict.merchant) {
+              const catFound = state.categoryTree.find(c => c.merchants.includes(matchedDict.merchant));
+              if (catFound) {
+                out.category = catFound.name;
+                out.merchant = matchedDict.merchant;
+                out.detected.push('사용처');
+              }
+            }
+            out.name = matchedDict.merchant ? `${matchedDict.merchant} ${matchedDict.keyword}` : matchedDict.keyword;
+            out.detected.push('상품명');
+          }
+
           if (parsed.amount) {
             out.amount = parsed.amount;
             out.detected.push('금액');
-          } else {
-            const matchedDict = lookupPriceFromDict(rawText, out.merchant || merchantHint);
-            if (matchedDict) {
-              out.amount = matchedDict.price;
-              out.name = matchedDict.merchant ? `${matchedDict.merchant} ${matchedDict.keyword}` : matchedDict.keyword;
-              out.detected.push('원가(사전)');
+          } else if (matchedDict) {
+            out.amount = matchedDict.price;
+            out.detected.push('원가(사전)');
+          }
+
+          if (!out.name) {
+            const guessedName = extractProductNameFromOcr(rawText, out.merchant || merchantHint);
+            if (guessedName) {
+              out.name = guessedName;
+              out.detected.push('상품명');
             }
           }
         } catch (err) {
@@ -1540,51 +1620,99 @@
       if (syncText) lastSync.textContent = syncText;
     }
 
+    let gdriveTokenExpiresAt = 0;
+    let gdriveRefreshPromise = null;
+
     function scheduleTokenRefresh(expiresInSec) {
       clearTimeout(gdriveRefreshTimer);
-      const delayMs = Math.max(60000, (Number(expiresInSec || 3500) - 300) * 1000);
+      const sec = Number(expiresInSec || 3500);
+      gdriveTokenExpiresAt = Date.now() + Math.max(60, sec - 60) * 1000;
+      const delayMs = Math.max(60000, (sec - 300) * 1000);
       gdriveRefreshTimer = setTimeout(() => {
-        trySilentGoogleReconnect();
+        trySilentGoogleReconnect(0, true);
       }, delayMs);
     }
 
-    function trySilentGoogleReconnect(attempt = 0) {
+    function trySilentGoogleReconnect(attempt = 0, forceRefresh = false) {
       let clientId = '';
       let wasLinked = false;
       try {
         clientId = (localStorage.getItem(GDRIVE_CLIENT_ID_KEY) || '').trim();
         wasLinked = localStorage.getItem(GDRIVE_LINKED_KEY) === 'true';
       } catch (e) {}
-      if (!clientId || !wasLinked || gdriveAccessToken) return;
-      if (!window.google || !google.accounts || !google.accounts.oauth2) {
-        if (attempt < 8) setTimeout(() => trySilentGoogleReconnect(attempt + 1), 600);
-        return;
+      if (!clientId || !wasLinked) return Promise.resolve(false);
+      if (!forceRefresh && gdriveAccessToken && gdriveTokenExpiresAt > Date.now() + 180000) {
+        return Promise.resolve(true);
       }
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        if (attempt < 12) {
+          return new Promise((res) => setTimeout(() => res(trySilentGoogleReconnect(attempt + 1, forceRefresh)), 600));
+        }
+        return Promise.resolve(false);
+      }
+      if (gdriveRefreshPromise) return gdriveRefreshPromise;
 
-      try {
-        const tokenClient = google.accounts.oauth2.initTokenClient({
-          client_id: clientId,
-          scope: 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly',
-          callback: async (resp) => {
-            if (resp && resp.access_token) {
-              gdriveAccessToken = resp.access_token;
-              const expiresIn = Number(resp.expires_in || 3500);
-              const expiresAt = Date.now() + (expiresIn - 60) * 1000;
-              try {
-                localStorage.setItem(GDRIVE_TOKEN_KEY, JSON.stringify({ token: gdriveAccessToken, expiresAt }));
-              } catch (e) {}
-              scheduleTokenRefresh(expiresIn);
-              updateDriveStatusUI(true, '자동 재연결됨');
-              await pullFromGoogleDrive(true);
+      gdriveRefreshPromise = new Promise((resolve) => {
+        const timer = setTimeout(() => {
+          gdriveRefreshPromise = null;
+          resolve(false);
+        }, 7000);
+        try {
+          const tokenClient = google.accounts.oauth2.initTokenClient({
+            client_id: clientId,
+            scope: 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly',
+            callback: async (resp) => {
+              clearTimeout(timer);
+              gdriveRefreshPromise = null;
+              if (resp && resp.access_token) {
+                const hadToken = Boolean(gdriveAccessToken);
+                gdriveAccessToken = resp.access_token;
+                const expiresIn = Number(resp.expires_in || 3500);
+                const expiresAt = Date.now() + (expiresIn - 60) * 1000;
+                gdriveTokenExpiresAt = expiresAt;
+                try {
+                  localStorage.setItem(GDRIVE_TOKEN_KEY, JSON.stringify({ token: gdriveAccessToken, expiresAt }));
+                } catch (e) {}
+                scheduleTokenRefresh(expiresIn);
+                updateDriveStatusUI(true, hadToken ? '세션 자동 연장됨' : '자동 재연결됨');
+                if (!hadToken) await pullFromGoogleDrive(true);
+                resolve(true);
+              } else {
+                resolve(false);
+              }
+            },
+            error_callback: () => {
+              clearTimeout(timer);
+              gdriveRefreshPromise = null;
+              if (!gdriveAccessToken || gdriveTokenExpiresAt <= Date.now()) {
+                gdriveAccessToken = null;
+                updateDriveStatusUI(false, '자동 갱신 대기 · 상단 재연결 버튼 클릭');
+              }
+              resolve(false);
             }
-          },
-          error_callback: () => {
-            updateDriveStatusUI(false, '자동 갱신 대기 · 상단 재연결 버튼 클릭');
-          }
-        });
-        tokenClient.requestAccessToken({ prompt: '' });
-      } catch (e) {}
+          });
+          tokenClient.requestAccessToken({ prompt: '' });
+        } catch (e) {
+          clearTimeout(timer);
+          gdriveRefreshPromise = null;
+          resolve(false);
+        }
+      });
+      return gdriveRefreshPromise;
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        if (!gdriveAccessToken || gdriveTokenExpiresAt <= Date.now() + 300000) {
+          trySilentGoogleReconnect(0, true);
+        }
+      }
+    });
+    window.addEventListener('focus', () => {
+      if (!gdriveAccessToken || gdriveTokenExpiresAt <= Date.now() + 300000) {
+        trySilentGoogleReconnect(0, true);
+      }
+    });
 
     function scheduleDriveSync() {
       if (!gdriveAccessToken) return;
@@ -1657,6 +1785,10 @@ ${payload}
         if (!silent) showToast('Google 드라이브에 저장했습니다.');
       } catch (err) {
         if (String(err).includes('401')) {
+          const refreshed = await trySilentGoogleReconnect(0, true);
+          if (refreshed) {
+            return pushToGoogleDrive(silent);
+          }
           gdriveAccessToken = null;
           try { localStorage.removeItem(GDRIVE_TOKEN_KEY); } catch (e) {}
           updateDriveStatusUI(false, '세션 만료 · 다시 연결 필요');
@@ -1689,9 +1821,21 @@ ${payload}
           try { localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(state.categoryTree)); } catch (e) {}
         }
         if (Array.isArray(data.priceDict) && data.priceDict.length > 0) {
-          state.priceDict = data.priceDict;
+          const merged = [...data.priceDict];
+          const seen = new Set(merged.map(e => `${(e.merchant || '').replace(/\s+/g, '').toLowerCase()}::${(e.keyword || '').replace(/\s+/g, '').toLowerCase()}`));
+          let hasLocalOnly = false;
+          for (const localEntry of state.priceDict) {
+            const key = `${(localEntry.merchant || '').replace(/\s+/g, '').toLowerCase()}::${(localEntry.keyword || '').replace(/\s+/g, '').toLowerCase()}`;
+            if (!seen.has(key)) {
+              merged.push(localEntry);
+              seen.add(key);
+              hasLocalOnly = true;
+            }
+          }
+          state.priceDict = merged;
           invalidatePriceDictCache();
           try { localStorage.setItem(PRICE_DICT_KEY, JSON.stringify(state.priceDict)); } catch (e) {}
+          if (hasLocalOnly) scheduleDriveSync();
         }
         if (data.prefs && typeof data.prefs === 'object') {
           const exp = Math.min(60, Math.max(1, parseInt(data.prefs.expiringDays ?? 7, 10) || 7));
@@ -2525,8 +2669,8 @@ ${payload}
       };
       Object.entries(navMap).forEach(([tab, btn]) => {
         btn.className = state.activeTab === tab
-          ? 'px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs transition-colors'
-          : 'px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors';
+          ? 'px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold bg-white text-slate-900 shadow-xs transition-colors whitespace-nowrap shrink-0'
+          : 'px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0';
       });
 
       document.getElementById('panel-list').classList.toggle('hidden', state.activeTab !== 'list');
@@ -2664,10 +2808,10 @@ ${payload}
       const isDimmed = eff === 'used' || eff === 'expired';
 
       return `
-        <article class="rounded-xl border ${isExpiringSoon(item) ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200 bg-white'} p-3.5 flex flex-col justify-between gap-2.5 transition-shadow hover:shadow-sm ${isDimmed ? 'opacity-75' : ''}">
-          <div class="space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-1 flex-wrap">
+        <article class="min-w-0 rounded-xl border ${isExpiringSoon(item) ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200 bg-white'} p-3.5 flex flex-col justify-between gap-2.5 transition-shadow hover:shadow-sm ${isDimmed ? 'opacity-75' : ''}">
+          <div class="space-y-2 min-w-0">
+            <div class="flex items-start justify-between gap-2 min-w-0">
+              <div class="flex items-center gap-1 flex-wrap min-w-0">
                 <button type="button" data-action="filter-merchant" data-merchant="${escapeHtml(merchant)}" class="inline-flex items-center gap-1 px-1.5 py-0.5 text-[11px] font-semibold rounded-md border ${cat.badge} hover:opacity-80" title="이 사용처만 보기">
                   <span>${cat.emoji}</span>
                   <span>${escapeHtml(merchant)}</span>
@@ -2689,8 +2833,8 @@ ${payload}
               </div>
             </div>
 
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="font-bold text-slate-900 text-sm leading-snug truncate ${(eff === 'expired' || eff === 'used') ? 'line-through text-slate-500' : ''}">${escapeHtml(item.name)}</h3>
+            <div class="flex items-baseline justify-between gap-2 min-w-0">
+              <h3 class="min-w-0 flex-1 font-bold text-slate-900 text-sm leading-snug truncate ${(eff === 'expired' || eff === 'used') ? 'line-through text-slate-500' : ''}">${escapeHtml(item.name)}</h3>
               <div class="text-right shrink-0">
                 <span class="text-base font-bold text-emerald-700 tabular-nums">${formatWon(eff === 'unused' ? getRemainingAmount(item) : item.amount)}</span>
                 ${eff === 'unused' && getRemainingAmount(item) < Number(item.amount) ? `<div class="text-[10px] font-medium text-amber-600 tabular-nums">총 ${formatWon(item.amount)} 중 잔액</div>` : ''}
@@ -3215,7 +3359,15 @@ ${payload}
         const img = getItemImage(i);
         return img ? { ...i, imageData: img, hasImage: true } : { ...i };
       });
-      const blob = new Blob([JSON.stringify(itemsWithImages, null, 2)], { type: 'application/json' });
+      const backupPayload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        items: itemsWithImages,
+        categoryTree: state.categoryTree,
+        priceDict: state.priceDict,
+        prefs: state.prefs
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -3990,15 +4142,31 @@ ${payload}
         reader.onload = (ev) => {
           try {
             const parsed = JSON.parse(ev.target.result);
-            if (!Array.isArray(parsed)) throw new Error('Invalid format');
-            state.items = parsed;
+            const importedItems = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : null);
+            if (!importedItems) throw new Error('Invalid format');
+            state.items = importedItems;
+            if (!Array.isArray(parsed) && Array.isArray(parsed.categoryTree) && parsed.categoryTree.length > 0) {
+              state.categoryTree = parsed.categoryTree;
+              try { localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(state.categoryTree)); } catch (e) {}
+            }
+            if (!Array.isArray(parsed) && Array.isArray(parsed.priceDict) && parsed.priceDict.length > 0) {
+              state.priceDict = parsed.priceDict;
+              savePriceDict(true);
+            }
+            if (!Array.isArray(parsed) && parsed.prefs && typeof parsed.prefs === 'object') {
+              state.prefs = {
+                expiringDays: Math.min(60, Math.max(1, parseInt(parsed.prefs.expiringDays ?? 7, 10) || 7)),
+                urgentDays: Math.min(30, Math.max(0, Number.isFinite(Number(parsed.prefs.urgentDays)) ? parseInt(parsed.prefs.urgentDays, 10) : 3))
+              };
+              savePrefs(true);
+            }
             migrateLegacyImagesToIDB().then(() => {
               saveItems();
               renderAll();
             });
             document.getElementById('backup-modal').classList.add('hidden');
             document.getElementById('backup-modal').classList.remove('flex');
-            showToast(`${parsed.length}건의 데이터를 불러왔습니다.`);
+            showToast(`${importedItems.length}건의 데이터를 불러왔습니다.`);
           } catch (err) {
             showToast('올바른 JSON 백업 파일이 아닙니다.', 'error');
           }
@@ -4137,6 +4305,7 @@ ${payload}
           const parsedTok = JSON.parse(savedTokRaw);
           if (parsedTok && parsedTok.token && parsedTok.expiresAt > Date.now()) {
             gdriveAccessToken = parsedTok.token;
+            gdriveTokenExpiresAt = parsedTok.expiresAt;
             const remainSec = Math.floor((parsedTok.expiresAt - Date.now()) / 1000);
             scheduleTokenRefresh(remainSec);
             updateDriveStatusUI(true, '로그인 유지됨');
