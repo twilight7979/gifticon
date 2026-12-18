@@ -818,6 +818,30 @@
       return formatDateStr(d);
     }
 
+    function normalizeBarcode(code) {
+      return String(code || '').replace(/[\s\-]+/g, '').toLowerCase();
+    }
+
+    function normalizeMerchantKey(merchant) {
+      return String(merchant || '').replace(/\s+/g, '').toLowerCase();
+    }
+
+    function getStatusLabelWithArchive(item) {
+      const eff = getEffectiveStatus(item);
+      const base = (STATUS_META[eff] || STATUS_META.unused).label;
+      return item.archived ? `${base}·보관함` : base;
+    }
+
+    function findDuplicateGifticon(merchant, code, excludeId = null) {
+      const normCode = normalizeBarcode(code);
+      const normMerch = normalizeMerchantKey(merchant);
+      if (!normCode || !normMerch) return null;
+      return state.items.find(it => {
+        if (excludeId && it.id === excludeId) return false;
+        return normalizeMerchantKey(getMerchant(it)) === normMerch && normalizeBarcode(it.code) === normCode;
+      }) || null;
+    }
+
     function getMerchant(item) {
       if (item.merchant && item.merchant.trim()) return item.merchant.trim();
       const name = (item.name || '').trim();
@@ -1855,6 +1879,12 @@ ${payload}
         updateDriveStatusUI(true, `불러오기 완료: ${nowTime}`);
         if (!silent) showToast('Google 드라이브에서 내역을 불러왔습니다.');
       } catch (err) {
+        if (String(err).includes('401')) {
+          const refreshed = await trySilentGoogleReconnect(0, true);
+          if (refreshed) {
+            return pullFromGoogleDrive(silent);
+          }
+        }
         if (!silent) showToast('드라이브 불러오기에 실패했습니다.', 'error');
       }
     }
@@ -2959,11 +2989,33 @@ ${payload}
       batchDraftRows = [];
     }
 
+    function getBatchDuplicateInfo(row, idx) {
+      const normCode = normalizeBarcode(row.code);
+      const normMerch = normalizeMerchantKey(row.merchant);
+      if (!normCode || !normMerch) return null;
+      const existing = findDuplicateGifticon(row.merchant, row.code, null);
+      if (existing) {
+        return `중복: '${existing.name}' (${getStatusLabelWithArchive(existing)})`;
+      }
+      const prevIdx = batchDraftRows.findIndex((r, i) =>
+        i < idx && normalizeMerchantKey(r.merchant) === normMerch && normalizeBarcode(r.code) === normCode
+      );
+      if (prevIdx !== -1) {
+        return `목록 내 중복 (${prevIdx + 1}번째 항목과 동일)`;
+      }
+      return null;
+    }
+
     function renderBatchRows() {
       const container = document.getElementById('batch-rows-container');
       const saveBtn = document.getElementById('btn-save-batch');
-      saveBtn.textContent = `${batchDraftRows.length}건 한꺼번에 저장`;
-      saveBtn.disabled = batchDraftRows.length === 0 || batchScanning;
+      const dupInfos = batchDraftRows.map((r, i) => getBatchDuplicateInfo(r, i));
+      const dupCount = dupInfos.filter(Boolean).length;
+      const validCount = batchDraftRows.length - dupCount;
+      saveBtn.textContent = dupCount > 0
+        ? `${validCount}건 저장 (중복 ${dupCount}건 제외)`
+        : `${batchDraftRows.length}건 한꺼번에 저장`;
+      saveBtn.disabled = validCount === 0 || batchScanning;
 
       if (batchDraftRows.length === 0) {
         container.innerHTML = '';
@@ -2971,6 +3023,7 @@ ${payload}
       }
 
       container.innerHTML = batchDraftRows.map((row, idx) => {
+        const dupMsg = dupInfos[idx];
         const catObj = state.categoryTree.find(c => c.name === row.category) || state.categoryTree[0];
         const merchants = catObj ? [...catObj.merchants] : [];
         if (row.merchant && !merchants.includes(row.merchant)) merchants.unshift(row.merchant);
@@ -2980,11 +3033,11 @@ ${payload}
           .sort((a, b) => Number(a.price) - Number(b.price));
 
         return `
-          <div class="rounded-xl border border-slate-200 bg-white p-3 flex gap-3 items-start" data-batch-idx="${idx}">
+          <div class="rounded-xl border ${dupMsg ? 'border-rose-300 bg-rose-50/40' : 'border-slate-200 bg-white'} p-3 flex gap-3 items-start" data-batch-idx="${idx}">
             <img src="${row.imageData}" alt="미리보기" class="w-16 h-20 object-cover rounded-lg border border-slate-200 shrink-0 bg-slate-50" />
             <div class="flex-1 min-w-0 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-medium ${row.scanning ? 'text-amber-600' : 'text-emerald-700'} truncate">${escapeHtml(row.statusMsg || '대기 중')}</span>
+                <span class="text-[11px] font-medium ${dupMsg ? 'text-rose-600' : (row.scanning ? 'text-amber-600' : 'text-emerald-700')} truncate">${escapeHtml(dupMsg || row.statusMsg || '대기 중')}</span>
                 <button type="button" data-batch-remove="${idx}" class="text-xs text-slate-400 hover:text-rose-600 shrink-0">삭제</button>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -3466,6 +3519,8 @@ ${payload}
           renderBatchRows();
         } else if (field === 'merchant') {
           renderBatchRows();
+        } else if (field === 'code' && e.type === 'change') {
+          renderBatchRows();
         } else if (field === 'name' && !row.amount) {
           const matched = lookupPriceFromDict(row.name, row.merchant);
           if (matched) {
@@ -3490,7 +3545,17 @@ ${payload}
         try { localStorage.setItem(AUTO_CAL_PREF_KEY, String(autoCal)); } catch (e) {}
 
         const createdItems = [];
+        const seenInBatch = new Set();
+        let skippedDup = 0;
         for (const row of batchDraftRows) {
+          const normCode = normalizeBarcode(row.code);
+          const normMerch = normalizeMerchantKey(row.merchant);
+          const batchKey = normCode && normMerch ? `${normMerch}::${normCode}` : '';
+          if (batchKey && (findDuplicateGifticon(row.merchant, row.code, null) || seenInBatch.has(batchKey))) {
+            skippedDup++;
+            continue;
+          }
+          if (batchKey) seenInBatch.add(batchKey);
           const item = {
             id: row.id,
             name: (row.name || row.merchant || '기프티콘').trim(),
@@ -3511,10 +3576,17 @@ ${payload}
           state.items.unshift(item);
           createdItems.push(item);
         }
+        if (createdItems.length === 0) {
+          showToast('모두 중복된 기프티콘이라 새로 등록된 항목이 없습니다.', 'error');
+          renderBatchRows();
+          return;
+        }
         saveItems();
         closeBatchModal();
         renderAll();
-        showToast(`${createdItems.length}건의 기프티콘을 한꺼번에 등록했습니다.`);
+        showToast(skippedDup > 0
+          ? `${createdItems.length}건 등록 완료 (중복 ${skippedDup}건 자동 제외)`
+          : `${createdItems.length}건의 기프티콘을 한꺼번에 등록했습니다.`);
 
         if (autoCal && gdriveAccessToken) {
           for (const it of createdItems) {
@@ -3713,6 +3785,12 @@ ${payload}
           memo: document.getElementById('form-memo').value.trim(),
           archived: (status === 'used' || status === 'sold')
         };
+
+        const dup = findDuplicateGifticon(payload.merchant, payload.code, id || null);
+        if (dup) {
+          showToast(`중복 등록 불가: 이미 등록된 '${dup.name}' (${getStatusLabelWithArchive(dup)})과 사용처·바코드가 같습니다.`, 'error');
+          return;
+        }
 
         const autoCalChecked = !id && document.getElementById('form-auto-calendar').checked;
         if (!id) {
