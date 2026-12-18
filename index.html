@@ -170,7 +170,7 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
         <div class="relative col-span-2 lg:col-span-1">
           <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="search-input" type="text" placeholder="상품명, 사용처, 메모 검색..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <input id="search-input" type="text" placeholder="상품명, 사용처, 바코드, 메모 검색..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
         </div>
 
         <select id="filter-category" class="w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500">
@@ -1113,11 +1113,17 @@
       const cleaned = text.replace(/\r/g, '\n');
 
       // 1) Expiry date parsing (YYYY.MM.DD, YYYY-MM-DD, YYYY/MM/DD, YYYY년 MM월 DD일)
+      // Note: put 2-digit alternatives BEFORE 0?[1-9] so regex doesn't truncate 18 -> 1 or 25 -> 2.
       const dateCandidates = [];
-      const reFull = /(20\d{2})\s*[.\-/년]\s*(0?[1-9]|1[0-2])\s*[.\-/월]\s*(0?[1-9]|[12]\d|3[01])\s*일?/g;
+      const reFull = /(20\d{2})\s*[.\-/년]\s*(1[0-2]|0?[1-9])\s*[.\-/월]\s*(3[01]|[12]\d|0?[1-9])(?!\d)\s*일?/g;
       let m;
       while ((m = reFull.exec(cleaned)) !== null) {
-        const iso = `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+        const y = Number(m[1]);
+        const mo = Number(m[2]);
+        const d = Number(m[3]);
+        const check = new Date(y, mo - 1, d);
+        if (check.getFullYear() !== y || check.getMonth() !== mo - 1 || check.getDate() !== d) continue;
+        const iso = `${m[1]}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const idx = m.index;
         const ctx = cleaned.slice(Math.max(0, idx - 20), idx + 30);
         const isExpiryCtx = /(유효|만료|교환|사용|기한|까지|~)/.test(ctx);
@@ -2630,8 +2636,10 @@ ${payload}
         if (state.merchantFilter !== 'all' && getMerchant(item) !== state.merchantFilter) return false;
         if (state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
         if (q) {
-          const hay = `${item.name} ${getMerchant(item)} ${item.memo || ''} ${item.category}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+          const hay = `${item.name} ${getMerchant(item)} ${item.code || ''} ${item.memo || ''} ${item.category}`.toLowerCase();
+          const qCompact = q.replace(/[\s-]+/g, '');
+          const codeCompact = String(item.code || '').toLowerCase().replace(/[\s-]+/g, '');
+          if (!hay.includes(q) && !(qCompact && codeCompact.includes(qCompact))) return false;
         }
         return true;
       });
@@ -3703,7 +3711,7 @@ ${payload}
           code: document.getElementById('form-code').value.trim(),
           hasImage: Boolean(currentFormImageData),
           memo: document.getElementById('form-memo').value.trim(),
-          archived: false
+          archived: (status === 'used' || status === 'sold')
         };
 
         const autoCalChecked = !id && document.getElementById('form-auto-calendar').checked;
@@ -3715,7 +3723,9 @@ ${payload}
           const idx = state.items.findIndex(i => i.id === id);
           if (idx !== -1) {
             const prev = state.items[idx];
-            payload.archived = Boolean(prev.archived);
+            if (status === 'used' || status === 'sold') payload.archived = true;
+            else if (status === 'unused') payload.archived = false;
+            else payload.archived = Boolean(prev.archived);
             payload.calendarAdded = Boolean(prev.calendarAdded);
             payload.calendarId = prev.calendarId || null;
             payload.calendarEventId = prev.calendarEventId || null;
@@ -3992,10 +4002,11 @@ ${payload}
           item.status = 'used';
           item.soldPrice = null;
           item.remainingAmount = 0;
+          item.archived = true;
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
-          showToast('사용완료로 변경했습니다.');
+          showToast('사용완료 처리되어 보관함으로 이동했습니다.');
         } else if (action === 'mark-sold') {
           openSellModal(item);
         } else if (action === 'partial-use') {
@@ -4008,6 +4019,7 @@ ${payload}
           item.status = 'unused';
           item.soldPrice = null;
           item.remainingAmount = item.amount;
+          item.archived = false;
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
@@ -4076,7 +4088,8 @@ ${payload}
           item.remainingAmount = nextRem;
           if (nextRem === 0) {
             item.status = 'used';
-            showToast('전액 사용되어 사용완료로 처리했습니다.');
+            item.archived = true;
+            showToast('전액 사용되어 보관함으로 이동했습니다.');
           } else {
             showToast(`${formatWon(spend)} 차감 완료 (남은 잔액 ${formatWon(nextRem)})`);
           }
@@ -4093,10 +4106,11 @@ ${payload}
           item.status = 'used';
           item.soldPrice = null;
           item.remainingAmount = 0;
+          item.archived = true;
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
-          showToast('사용완료로 변경했습니다.');
+          showToast('사용완료 처리되어 보관함으로 이동했습니다.');
         }
         closePayModal();
       });
@@ -4112,11 +4126,12 @@ ${payload}
         if (item) {
           item.status = 'sold';
           item.soldPrice = price;
+          item.archived = true;
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
           const rateStr = formatRate(getCashoutRate(item.amount, price));
-          showToast(`판매완료(${formatWon(price)} · ${rateStr})로 처리했습니다.`);
+          showToast(`판매완료(${formatWon(price)} · ${rateStr}) 처리되어 보관함으로 이동했습니다.`);
         }
         closeSellModal();
       });
