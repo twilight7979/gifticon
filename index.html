@@ -16,14 +16,86 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     html {
       overflow-y: scroll;
       scrollbar-gutter: stable;
     }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      letter-spacing: -0.015em;
+      background-color: #fff7f9;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(251, 207, 232, 0.48) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(254, 205, 211, 0.45) 0px, transparent 44%),
+        radial-gradient(at 100% 100%, rgba(224, 242, 254, 0.36) 0px, transparent 45%),
+        radial-gradient(at 0% 100%, rgba(252, 231, 243, 0.4) 0px, transparent 48%);
+      background-attachment: fixed;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.78) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -8px rgba(244, 63, 94, 0.18);
+    }
+    #items-container article {
+      border-radius: 1.125rem;
+      border-color: rgba(251, 207, 232, 0.65);
+      box-shadow: 0 3px 12px -4px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(244, 63, 94, 0.04);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+    }
+    #items-container article:hover {
+      transform: translateY(-2px);
+      border-color: rgba(244, 114, 182, 0.55);
+      box-shadow: 0 12px 26px -10px rgba(244, 63, 94, 0.18), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    #panel-list, #panel-analytics > div, #panel-settings > div {
+      border-radius: 1.25rem;
+      border-color: rgba(254, 205, 211, 0.75);
+      box-shadow: 0 8px 28px -12px rgba(244, 63, 94, 0.12), 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    [id$="-modal"]:not(.hidden) > div {
+      animation: modalPop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 1.5rem;
+      border-color: rgba(254, 205, 211, 0.75);
+      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.22), 0 4px 16px rgba(244, 63, 94, 0.08);
+    }
+    #btn-open-add, #btn-fab-add {
+      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 52%, #ec4899 100%) !important;
+      box-shadow: 0 6px 16px -4px rgba(244, 63, 94, 0.45);
+    }
+    #btn-open-add:hover, #btn-fab-add:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    #btn-open-batch {
+      background: linear-gradient(135deg, #fff1f2 0%, #fce7f3 100%) !important;
+      border-color: rgba(244, 114, 182, 0.4) !important;
+      color: #be123c !important;
+    }
+    .status-tab.bg-slate-900 {
+      background: linear-gradient(135deg, #fb7185 0%, #ec4899 100%) !important;
+      color: #fff !important;
+      box-shadow: 0 4px 12px -2px rgba(244, 63, 94, 0.38);
+    }
+    #urgent-expiry-banner {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
+      border-color: #fda4af !important;
+      box-shadow: 0 6px 18px -8px rgba(244, 63, 94, 0.25);
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
@@ -54,7 +126,7 @@
   <header class="bg-white/90 backdrop-blur-md border-b border-rose-100 sticky top-0 z-30 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
     <div class="max-w-6xl mx-auto px-2.5 sm:px-6 h-14 flex items-center justify-between gap-1.5 sm:gap-2 min-w-0">
       <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-        <div class="flex w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-rose-400 to-pink-500 text-white items-center justify-center shrink-0 shadow-xs" title="기프티콘 부수입 가계부">
+        <div class="flex w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-rose-400 via-rose-500 to-pink-500 text-white items-center justify-center shrink-0 shadow-[0_4px_12px_-2px_rgba(244,63,94,0.45)]" title="기프티콘 부수입 가계부">
           <i data-lucide="gift" class="w-4 h-4"></i>
         </div>
         <!-- Primary View Switcher -->
@@ -91,36 +163,48 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-4 space-y-3 sm:space-y-4">
-    <!-- Slim KPI Summary Strip -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
-      <button id="kpi-unused-card" type="button" class="w-full min-w-0 text-left bg-white rounded-xl px-3.5 py-2.5 border border-rose-100/90 border-l-4 border-l-sky-500 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-sky-300 hover:shadow-sm transition-colors flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-[11px] font-medium text-slate-500">미사용 잔액</div>
-          <div id="kpi-unused-amount" class="text-base sm:text-lg font-bold text-sky-700 tabular-nums truncate">0원</div>
+    <!-- Refined Pastel KPI Summary Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+      <button id="kpi-unused-card" type="button" class="kpi-card w-full min-w-0 text-left bg-gradient-to-br from-white via-white to-sky-50/85 rounded-2xl px-4 py-3.5 border border-sky-100 shadow-[0_4px_16px_-8px_rgba(14,165,233,0.22)] flex flex-col justify-between gap-1.5">
+        <div class="flex items-center justify-between gap-2 w-full">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-700/80">
+            <span class="w-5 h-5 rounded-lg bg-sky-100 text-sky-600 inline-flex items-center justify-center"><i data-lucide="wallet" class="w-3 h-3"></i></span>
+            <span>미사용 잔액</span>
+          </div>
+          <span id="kpi-unused-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100/90 text-sky-700 shrink-0">0건</span>
         </div>
-        <span id="kpi-unused-count" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 shrink-0">0건</span>
+        <div id="kpi-unused-amount" class="text-lg sm:text-xl font-extrabold text-sky-900 tabular-nums tracking-tight truncate">0원</div>
       </button>
 
-      <button id="kpi-expiring-card" type="button" class="w-full min-w-0 text-left bg-white rounded-xl px-3.5 py-2.5 border border-rose-100/90 border-l-4 border-l-amber-400 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-amber-300 hover:shadow-sm transition-colors flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div id="kpi-expiring-label" class="text-[11px] font-medium text-slate-500">만료 임박 (7일 내)</div>
-          <div id="kpi-expiring-amount" class="text-base sm:text-lg font-bold text-amber-600 tabular-nums truncate">0원</div>
+      <button id="kpi-expiring-card" type="button" class="kpi-card w-full min-w-0 text-left bg-gradient-to-br from-white via-white to-amber-50/85 rounded-2xl px-4 py-3.5 border border-amber-100 shadow-[0_4px_16px_-8px_rgba(245,158,11,0.25)] flex flex-col justify-between gap-1.5">
+        <div class="flex items-center justify-between gap-2 w-full">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-700/85 min-w-0">
+            <span class="w-5 h-5 rounded-lg bg-amber-100 text-amber-600 inline-flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-3 h-3"></i></span>
+            <span id="kpi-expiring-label" class="truncate">만료 임박 (7일 내)</span>
+          </div>
+          <span id="kpi-expiring-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100/90 text-amber-700 shrink-0">0건</span>
         </div>
-        <span id="kpi-expiring-count" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 shrink-0">0건</span>
+        <div id="kpi-expiring-amount" class="text-lg sm:text-xl font-extrabold text-amber-700 tabular-nums tracking-tight truncate">0원</div>
       </button>
 
-      <div class="bg-white rounded-xl px-3.5 py-2.5 border border-rose-100/90 border-l-4 border-l-slate-400 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-[11px] font-medium text-slate-500">총 누적 부수입</div>
-          <div id="kpi-total-amount" class="text-base sm:text-lg font-bold text-slate-900 tabular-nums truncate">0원</div>
+      <div class="kpi-card w-full min-w-0 bg-gradient-to-br from-white via-white to-rose-50/80 rounded-2xl px-4 py-3.5 border border-rose-100 shadow-[0_4px_16px_-8px_rgba(244,63,94,0.18)] flex flex-col justify-between gap-1.5">
+        <div class="flex items-center justify-between gap-2 w-full">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
+            <span class="w-5 h-5 rounded-lg bg-rose-100 text-rose-500 inline-flex items-center justify-center"><i data-lucide="sparkles" class="w-3 h-3"></i></span>
+            <span>총 누적 부수입</span>
+          </div>
+          <span id="kpi-total-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100/80 text-rose-600 shrink-0">0건</span>
         </div>
-        <span id="kpi-total-count" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">0건</span>
+        <div id="kpi-total-amount" class="text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums tracking-tight truncate">0원</div>
       </div>
 
-      <div class="bg-white rounded-xl px-3.5 py-2.5 border border-rose-100/90 border-l-4 border-l-pink-400 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-center gap-0.5 min-w-0">
-        <div class="text-[11px] font-medium text-slate-500">사용·현금화</div>
-        <div id="kpi-realized-amount" class="text-base sm:text-lg font-bold text-rose-600 tabular-nums">0원</div>
-        <div id="kpi-realized-detail" class="text-[10px] text-slate-400 leading-snug break-words">사용 0<br/>판매 0</div>
+      <div class="kpi-card w-full min-w-0 bg-gradient-to-br from-rose-500 via-rose-500 to-pink-500 rounded-2xl px-4 py-3.5 border border-rose-400/50 shadow-[0_8px_22px_-8px_rgba(244,63,94,0.55)] flex flex-col justify-between gap-1 text-white">
+        <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-100">
+          <span class="w-5 h-5 rounded-lg bg-white/20 text-white inline-flex items-center justify-center"><i data-lucide="trending-up" class="w-3 h-3"></i></span>
+          <span>사용·현금화</span>
+        </div>
+        <div id="kpi-realized-amount" class="text-lg sm:text-xl font-extrabold text-white tabular-nums tracking-tight">0원</div>
+        <div id="kpi-realized-detail" class="text-[10px] font-medium text-rose-100 leading-snug break-words">사용 0<br/>판매 0</div>
       </div>
     </section>
 
@@ -800,7 +884,11 @@
       { merchant: '투썸플레이스', keyword: '스초생', price: 39000, category: '카페' },
       { merchant: '컴포즈커피', keyword: '아이스 아메리카노', price: 1800, category: '카페' },
       { merchant: '컴포즈커피', keyword: '핫 아메리카노', price: 1500, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '(ICE)아메리카노', price: 2000, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '아메리카노(ICE)', price: 2000, category: '카페' },
       { merchant: '메가MGC커피', keyword: '아이스 아메리카노', price: 2000, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '(HOT)아메리카노', price: 1700, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '아메리카노(HOT)', price: 1700, category: '카페' },
       { merchant: '메가MGC커피', keyword: '핫 아메리카노', price: 1700, category: '카페' },
       { merchant: '메가MGC커피', keyword: '카페라떼', price: 2900, category: '카페' },
       { merchant: '메가MGC커피', keyword: '메가리카노', price: 3300, category: '카페' },
@@ -1084,7 +1172,7 @@
       'STARBUCKS': '스타벅스', '스벅': '스타벅스',
       'TWOSOME': '투썸플레이스', 'ATWOSOMEPLACE': '투썸플레이스', '투썸': '투썸플레이스',
       'EDIYA': '이디야', '이디야커피': '이디야',
-      'MEGA': '메가MGC커피', '메가커피': '메가MGC커피', '메가MGC': '메가MGC커피',
+      'MEGABOX': '메가박스', '메가박스': '메가박스', 'MEGACOFFEE': '메가MGC커피', '메가MGC커피': '메가MGC커피', '메가MGC': '메가MGC커피', '메가M6C': '메가MGC커피', 'MGC커피': '메가MGC커피', '메가커피': '메가MGC커피', 'MGC': '메가MGC커피', 'MEGA': '메가MGC커피',
       'COMPOSE': '컴포즈커피', '컴포즈': '컴포즈커피',
       'BASKIN': '배스킨라빈스', '베스킨라빈스': '배스킨라빈스', '배스킨': '배스킨라빈스', '베스킨': '배스킨라빈스', '배라': '배스킨라빈스',
       'HOLLYS': '할리스',
@@ -1105,7 +1193,6 @@
       'HOMEPLUS': '홈플러스',
       'OLIVEYOUNG': '올리브영',
       'CGV': 'CGV', '씨지브이': 'CGV',
-      'MEGABOX': '메가박스',
       'LOTTECINEMA': '롯데시네마',
       'KYOBO': '교보문고',
       'DAISO': '다이소',
@@ -1280,7 +1367,7 @@
             canvas.width = w;
             canvas.height = h;
             const ctx = canvas.getContext('2d');
-            ctx.filter = 'grayscale(100%) contrast(135%) brightness(105%)';
+            ctx.filter = 'grayscale(100%) contrast(120%)';
             ctx.drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/png'));
           } catch (e) {
@@ -1317,8 +1404,24 @@
         try {
           const ocrInput = await preprocessImageForOcr(dataUrl);
           const ret = await worker.recognize(ocrInput);
-          const rawText = ret?.data?.text || '';
-          const parsed = parseGifticonText(rawText);
+          let rawText = ret?.data?.text || '';
+          let parsed = parseGifticonText(rawText);
+          // Retry once on original color image if merchant wasn't found (helps yellow/colored logos like Mega Coffee)
+          if (!parsed.merchant) {
+            const retOrig = await worker.recognize(dataUrl);
+            const rawOrig = retOrig?.data?.text || '';
+            const parsedOrig = parseGifticonText(rawOrig);
+            if (parsedOrig.merchant || (!parsed.expiry && parsedOrig.expiry) || (!parsed.amount && parsedOrig.amount)) {
+              rawText = `${rawText}\n${rawOrig}`;
+              parsed = {
+                code: parsed.code || parsedOrig.code,
+                expiry: parsed.expiry || parsedOrig.expiry,
+                amount: parsed.amount || parsedOrig.amount,
+                category: parsed.category || parsedOrig.category,
+                merchant: parsed.merchant || parsedOrig.merchant
+              };
+            }
+          }
 
           if (!out.code && parsed.code) {
             out.code = parsed.code;
@@ -1491,7 +1594,11 @@
         .sort((a, b) => (b.keyword || '').length - (a.keyword || '').length)
         .map(entry => ({
           entry,
-          kw: (entry.keyword || '').replace(/[\s,.]+/g, '').toLowerCase(),
+          kw: (entry.keyword || '')
+            .replace(/[\[(]?\s*(?:iced|ice)\s*[\])]?/gi, '아이스')
+            .replace(/[\[(]?\s*hot\s*[\])]?/gi, '핫')
+            .replace(/[\s,.·()\[\]]+/g, '')
+            .toLowerCase(),
           merch: (entry.merchant || '').replace(/[\s,.]+/g, '').toLowerCase()
         }));
       return _sortedPriceDictCache;
@@ -1507,7 +1614,11 @@
 
     function lookupPriceFromDict(text, merchantHint = '') {
       if (!text) return null;
-      const norm = text.replace(/[\s,.]+/g, '').toLowerCase();
+      const norm = text
+        .replace(/[\[(]?\s*(?:iced|ice)\s*[\])]?/gi, '아이스')
+        .replace(/[\[(]?\s*hot\s*[\])]?/gi, '핫')
+        .replace(/[\s,.·()\[\]]+/g, '')
+        .toLowerCase();
       const hintNorm = (merchantHint || '').replace(/[\s,.]+/g, '').toLowerCase();
       const sorted = getSortedPriceDict();
 
@@ -2479,7 +2590,7 @@ ${payload}
       if (state.activeTab !== 'analytics') return;
 
       const yearsSet = new Set();
-      scopedItems.forEach(i => {
+      state.items.forEach(i => {
         if (i.acquiredDate && /^\d{4}/.test(i.acquiredDate)) yearsSet.add(i.acquiredDate.slice(0, 4));
       });
       const years = [...yearsSet].sort((a, b) => b.localeCompare(a));
@@ -2855,6 +2966,8 @@ ${payload}
         const isArch = Boolean(item.archived);
         if (state.statusFilter === 'archived') {
           if (!isArch) return false;
+        } else if (state.statusFilter === 'all' && q) {
+          // Allow finding archived items when searching from '전체'
         } else {
           if (isArch) return false;
           if (state.statusFilter === 'expiring') {
@@ -2959,7 +3072,12 @@ ${payload}
       const sumText = (state.statusFilter === 'unused' || state.statusFilter === 'expiring') && remFilteredVal !== totalFilteredVal
         ? `검색 결과 ${list.length}건 · 남은 잔액 ${formatWon(remFilteredVal)} (총 ${formatWon(totalFilteredVal)})`
         : `검색 결과 ${list.length}건 · 합계 ${formatWon(totalFilteredVal)}`;
-      document.getElementById('filtered-summary').textContent = sumText;
+      const archInList = state.statusFilter === 'all' && state.searchQuery.trim()
+        ? list.filter(i => i.archived).length
+        : 0;
+      document.getElementById('filtered-summary').textContent = archInList > 0
+        ? `${sumText} (보관함 ${archInList}건 포함)`
+        : sumText;
 
       const container = document.getElementById('items-container');
       if (list.length === 0) {
@@ -3117,6 +3235,7 @@ ${payload}
                 <span class="inline-flex items-center px-1.5 py-0.5 text-[11px] font-semibold rounded-md border ${st.badge}">
                   ${st.label}
                 </span>
+                ${item.archived && state.statusFilter !== 'archived' ? '<span class="inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium rounded-md bg-slate-100 text-slate-500 border border-slate-200">보관함</span>' : ''}
                 ${dday}
               </div>
               <div class="flex items-center gap-0.5 shrink-0">
@@ -3201,7 +3320,7 @@ ${payload}
             </div>
           </td>
           <td class="py-2.5 px-3 whitespace-nowrap">
-            <span class="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-md border ${st.badge}">${st.label}</span>
+            <span class="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-md border ${st.badge}">${st.label}</span>${item.archived && state.statusFilter !== 'archived' ? ' <span class="inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium rounded-md bg-slate-100 text-slate-500 border border-slate-200">보관함</span>' : ''}
           </td>
           <td class="py-2.5 px-3 text-right whitespace-nowrap">
             <div class="inline-flex items-center gap-1">
