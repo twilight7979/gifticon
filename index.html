@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#059669" />
+  <meta name="theme-color" content="#f43f5e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="기프티콘 가계부" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M20 28h24v18a2 2 0 0 1-2 2H22a2 2 0 0 1-2-2V28zm-2-6h28v6H18v-6zm14 0v26m0-26c-3.5 0-6-2.2-6-5s2.5-4.5 5-3c1.5.9 1 3 1 8zm0 0c3.5 0 6-2.2 6-5s-2.5-4.5-5-3c-1.5.9-1 3-1 8z' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f43f5e'/%3E%3Cpath d='M20 28h24v18a2 2 0 0 1-2 2H22a2 2 0 0 1-2-2V28zm-2-6h28v6H18v-6zm14 0v26m0-26c-3.5 0-6-2.2-6-5s2.5-4.5 5-3c1.5.9 1 3 1 8zm0 0c3.5 0 6-2.2 6-5s-2.5-4.5-5-3c-1.5.9-1 3-1 8z' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <title>기프티콘 부수입 가계부</title>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
@@ -46,19 +46,19 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased overflow-x-hidden pb-20 sm:pb-8">
+<body class="bg-gradient-to-b from-rose-50/70 via-pink-50/30 to-slate-50 text-slate-900 min-h-screen antialiased overflow-x-hidden pb-20 sm:pb-8">
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Compact Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+  <header class="bg-white/90 backdrop-blur-md border-b border-rose-100 sticky top-0 z-30 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
     <div class="max-w-6xl mx-auto px-2.5 sm:px-6 h-14 flex items-center justify-between gap-1.5 sm:gap-2 min-w-0">
       <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-        <div class="flex w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-600 text-white items-center justify-center shrink-0" title="기프티콘 부수입 가계부">
+        <div class="flex w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-rose-400 to-pink-500 text-white items-center justify-center shrink-0 shadow-xs" title="기프티콘 부수입 가계부">
           <i data-lucide="gift" class="w-4 h-4"></i>
         </div>
         <!-- Primary View Switcher -->
-        <nav class="flex items-center bg-slate-100 p-0.5 rounded-lg min-w-0 overflow-x-auto no-scrollbar" aria-label="화면 전환">
+        <nav class="flex items-center bg-rose-50/90 border border-rose-100 p-0.5 rounded-lg min-w-0 overflow-x-auto no-scrollbar" aria-label="화면 전환">
           <button id="nav-list" type="button" class="px-2 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap">내 기프티콘</button>
           <button id="nav-analytics" type="button" class="px-2 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap">통계 분석</button>
           <button id="nav-settings" type="button" class="px-2 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap">설정</button>
@@ -78,11 +78,11 @@
           <i data-lucide="database" class="w-3.5 h-3.5"></i>
           <span class="hidden md:inline">백업</span>
         </button>
-        <button id="btn-open-batch" type="button" class="inline-flex items-center gap-1 p-1.5 sm:px-2.5 sm:py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors" title="여러 장 한꺼번에 등록">
+        <button id="btn-open-batch" type="button" class="inline-flex items-center gap-1 p-1.5 sm:px-2.5 sm:py-1.5 text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-100 transition-colors" title="여러 장 한꺼번에 등록">
           <i data-lucide="layers" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">일괄 등록</span>
         </button>
-        <button id="btn-open-add" type="button" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 transition-colors shadow-xs">
+        <button id="btn-open-add" type="button" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-rose-500 rounded-lg hover:bg-rose-600 transition-colors shadow-xs">
           <i data-lucide="plus" class="w-3.5 h-3.5"></i>
           <span>등록</span>
         </button>
@@ -93,7 +93,7 @@
   <main class="max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-4 space-y-3 sm:space-y-4">
     <!-- Slim KPI Summary Strip -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
-      <button id="kpi-unused-card" type="button" class="w-full min-w-0 text-left bg-white rounded-xl px-3.5 py-2.5 border border-slate-200/90 hover:border-sky-300 transition-colors flex items-center justify-between gap-2">
+      <button id="kpi-unused-card" type="button" class="w-full min-w-0 text-left bg-white rounded-xl px-3.5 py-2.5 border border-rose-100/90 border-l-4 border-l-sky-500 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-sky-300 hover:shadow-sm transition-colors flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="text-[11px] font-medium text-slate-500">미사용 잔액</div>
           <div id="kpi-unused-amount" class="text-base sm:text-lg font-bold text-sky-700 tabular-nums truncate">0원</div>
@@ -101,7 +101,7 @@
         <span id="kpi-unused-count" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 shrink-0">0건</span>
       </button>
 
-      <button id="kpi-expiring-card" type="button" class="w-full min-w-0 text-left bg-white rounded-xl px-3.5 py-2.5 border border-slate-200/90 hover:border-amber-300 transition-colors flex items-center justify-between gap-2">
+      <button id="kpi-expiring-card" type="button" class="w-full min-w-0 text-left bg-white rounded-xl px-3.5 py-2.5 border border-rose-100/90 border-l-4 border-l-amber-400 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-amber-300 hover:shadow-sm transition-colors flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div id="kpi-expiring-label" class="text-[11px] font-medium text-slate-500">만료 임박 (7일 내)</div>
           <div id="kpi-expiring-amount" class="text-base sm:text-lg font-bold text-amber-600 tabular-nums truncate">0원</div>
@@ -109,7 +109,7 @@
         <span id="kpi-expiring-count" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 shrink-0">0건</span>
       </button>
 
-      <div class="bg-white rounded-xl px-3.5 py-2.5 border border-slate-200/90 flex items-center justify-between gap-2">
+      <div class="bg-white rounded-xl px-3.5 py-2.5 border border-rose-100/90 border-l-4 border-l-slate-400 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="text-[11px] font-medium text-slate-500">총 누적 부수입</div>
           <div id="kpi-total-amount" class="text-base sm:text-lg font-bold text-slate-900 tabular-nums truncate">0원</div>
@@ -117,9 +117,9 @@
         <span id="kpi-total-count" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">0건</span>
       </div>
 
-      <div class="bg-white rounded-xl px-3.5 py-2.5 border border-slate-200/90 flex flex-col justify-center gap-0.5 min-w-0">
+      <div class="bg-white rounded-xl px-3.5 py-2.5 border border-rose-100/90 border-l-4 border-l-pink-400 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-center gap-0.5 min-w-0">
         <div class="text-[11px] font-medium text-slate-500">사용·현금화</div>
-        <div id="kpi-realized-amount" class="text-base sm:text-lg font-bold text-emerald-700 tabular-nums">0원</div>
+        <div id="kpi-realized-amount" class="text-base sm:text-lg font-bold text-rose-600 tabular-nums">0원</div>
         <div id="kpi-realized-detail" class="text-[10px] text-slate-400 leading-snug break-words">사용 0<br/>판매 0</div>
       </div>
     </section>
@@ -137,7 +137,7 @@
     </div>
 
     <!-- View 1: Gifticon List -->
-    <section id="panel-list" class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/80 shadow-xs space-y-3">
+    <section id="panel-list" class="bg-white rounded-2xl p-3 sm:p-4 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] space-y-3">
       <!-- Status Tabs + View Toggle -->
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div id="status-tabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
@@ -150,7 +150,7 @@
           <button type="button" data-status="archived" class="status-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">보관함</button>
         </div>
 
-        <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg shrink-0">
+        <div class="flex items-center gap-1 bg-rose-50/90 border border-rose-100 p-0.5 rounded-lg shrink-0">
           <button id="view-card" type="button" class="px-2 py-1 rounded-md text-xs font-medium flex items-center gap-1 transition-colors" title="카드 보기">
             <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
             <span>카드</span>
@@ -163,6 +163,10 @@
             <i data-lucide="list" class="w-3.5 h-3.5"></i>
             <span>표</span>
           </button>
+          <button id="view-calendar" type="button" class="px-2 py-1 rounded-md text-xs font-medium flex items-center gap-1 transition-colors" title="유효기간 달력 보기">
+            <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+            <span>달력</span>
+          </button>
         </div>
       </div>
 
@@ -170,18 +174,18 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
         <div class="relative col-span-2 lg:col-span-1">
           <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="search-input" type="text" placeholder="상품명, 사용처, 바코드, 메모 검색..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <input id="search-input" type="text" placeholder="상품명, 사용처, 바코드, 메모 검색..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
         </div>
 
-        <select id="filter-category" class="w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500">
+        <select id="filter-category" class="w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400">
           <option value="all">모든 1차 분류</option>
         </select>
 
-        <select id="filter-merchant" class="w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500">
+        <select id="filter-merchant" class="w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400">
           <option value="all">모든 사용처</option>
         </select>
 
-        <select id="sort-select" class="col-span-2 lg:col-span-1 w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500">
+        <select id="sort-select" class="col-span-2 lg:col-span-1 w-full px-2.5 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400">
           <option value="smart">사용가능·임박순</option>
           <option value="expiry-asc">만료일 임박순</option>
           <option value="acquired-desc">최근 획득순</option>
@@ -195,8 +199,8 @@
         <span id="filtered-summary">검색 결과 0건</span>
         <div class="flex items-center gap-3">
           <button id="btn-share-filtered" type="button" class="inline-flex items-center gap-1 text-sky-600 hover:text-sky-700 font-medium hidden"><i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>목록 공유</span></button>
-          <button id="btn-archive-completed" type="button" class="text-slate-600 hover:text-emerald-700 font-medium hidden">사용·만료 일괄 보관</button>
-          <button id="btn-reset-filters" type="button" class="text-emerald-600 hover:text-emerald-700 font-medium hidden">필터 초기화</button>
+          <button id="btn-archive-completed" type="button" class="text-slate-600 hover:text-rose-600 font-medium hidden">사용·만료 일괄 보관</button>
+          <button id="btn-reset-filters" type="button" class="text-rose-500 hover:text-rose-600 font-medium hidden">필터 초기화</button>
         </div>
       </div>
 
@@ -206,8 +210,17 @@
 
     <!-- View 2: Analytics & Charts Tab -->
     <section id="panel-analytics" class="hidden space-y-4">
+      <!-- Year Filter Bar -->
+      <div class="flex items-center justify-between gap-2 flex-wrap bg-white rounded-2xl px-4 py-3 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)]">
+        <div class="flex items-center gap-2">
+          <i data-lucide="calendar" class="w-4 h-4 text-rose-500"></i>
+          <span class="text-sm font-semibold text-slate-800">정산 연도</span>
+        </div>
+        <div id="analytics-year-pills" class="flex items-center gap-1.5 flex-wrap"></div>
+      </div>
+
       <!-- Cashout Rate Summary -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div>
           <span class="text-xs font-medium text-slate-500">판매 건수</span>
           <div id="stat-sold-count" class="text-lg font-bold text-slate-900 tabular-nums mt-0.5">0건</div>
@@ -222,12 +235,12 @@
         </div>
         <div>
           <span class="text-xs font-medium text-slate-500">평균 현금화율</span>
-          <div id="stat-cashout-rate" class="text-lg font-bold text-emerald-700 tabular-nums mt-0.5">-</div>
+          <div id="stat-cashout-rate" class="text-lg font-bold text-rose-600 tabular-nums mt-0.5">-</div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)]">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-sm sm:text-base font-semibold text-slate-800">카테고리별 부수입 비중</h2>
             <span class="text-xs text-slate-400">액면가 기준</span>
@@ -237,27 +250,37 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
-          <div class="flex items-center justify-between mb-3">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] flex flex-col gap-3">
+          <div class="flex items-center justify-between">
             <h2 class="text-sm sm:text-base font-semibold text-slate-800">월별 부수입 획득 추이</h2>
             <span class="text-xs text-slate-400">획득일 기준</span>
           </div>
           <div class="relative h-64">
             <canvas id="monthlyChart"></canvas>
           </div>
+          <div id="monthly-summary-table" class="overflow-x-auto border-t border-slate-100 pt-3"></div>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)]">
         <h2 class="text-sm sm:text-base font-semibold text-slate-800 mb-3">1차 분류별 누적 요약</h2>
         <div id="category-breakdown" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+      </div>
+
+      <!-- Top 5 Merchants Card -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm sm:text-base font-semibold text-slate-800">가장 많이 받은 사용처 TOP 5</h2>
+          <span id="top-merchants-subtitle" class="text-xs text-slate-400">획득 금액 기준</span>
+        </div>
+        <div id="top-merchants-list" class="space-y-2.5"></div>
       </div>
     </section>
 
     <!-- View 3: Settings Tab (2-Stage Category & Merchant Management) -->
     <section id="panel-settings" class="hidden space-y-4">
       <!-- Google Drive Cloud Sync Card -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs space-y-3.5">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] space-y-3.5">
         <div class="flex items-start justify-between gap-3 flex-wrap">
           <div>
             <div class="flex items-center gap-2">
@@ -270,13 +293,13 @@
         </div>
 
         <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-          <input id="gdrive-client-id" type="text" placeholder="Google OAuth 클라이언트 ID (예: 123456-abc.apps.googleusercontent.com)" class="flex-1 min-w-[220px] px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <input id="gdrive-client-id" type="text" placeholder="Google OAuth 클라이언트 ID (예: 123456-abc.apps.googleusercontent.com)" class="flex-1 min-w-[220px] px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
           <button id="btn-save-client-id" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg shrink-0 transition-colors">ID 저장</button>
         </div>
 
         <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
           <label for="gcal-target-name" class="text-xs font-medium text-slate-600 shrink-0">연동할 Google 캘린더 이름:</label>
-          <input id="gcal-target-name" type="text" value="기프티콘" placeholder="기프티콘" class="flex-1 min-w-[140px] px-3 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <input id="gcal-target-name" type="text" value="기프티콘" placeholder="기프티콘" class="flex-1 min-w-[140px] px-3 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
           <button id="btn-save-cal-name" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg shrink-0 transition-colors">저장</button>
         </div>
 
@@ -287,7 +310,7 @@
           </button>
 
           <div id="gdrive-actions-wrap" class="hidden flex items-center gap-2 flex-wrap">
-            <button id="btn-gdrive-push" type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors">
+            <button id="btn-gdrive-push" type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors">
               <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
               <span>드라이브에 지금 저장</span>
             </button>
@@ -300,7 +323,7 @@
         </div>
       </div>
       <!-- Expiry Threshold Settings Card -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs space-y-3">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] space-y-3">
         <div class="flex items-start justify-between gap-3 flex-wrap">
           <div>
             <h2 class="text-base font-bold text-slate-900">만료 임박 기준일(D-Day) 설정</h2>
@@ -312,19 +335,31 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end bg-slate-50/70 p-3 rounded-xl border border-slate-200/80">
           <div>
             <label for="pref-expiring-days" class="block text-xs font-semibold text-slate-700 mb-1">만료 임박 기준 (일)</label>
-            <input id="pref-expiring-days" type="number" inputmode="numeric" min="1" max="60" step="1" value="7" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+            <input id="pref-expiring-days" type="number" inputmode="numeric" min="1" max="60" step="1" value="7" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
           </div>
           <div>
             <label for="pref-urgent-days" class="block text-xs font-semibold text-slate-700 mb-1">긴급 배너 기준 (일)</label>
-            <input id="pref-urgent-days" type="number" inputmode="numeric" min="0" max="30" step="1" value="3" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+            <input id="pref-urgent-days" type="number" inputmode="numeric" min="0" max="30" step="1" value="3" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
           </div>
           <div>
-            <button id="btn-save-prefs" type="button" class="w-full sm:w-auto px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors">기준일 저장</button>
+            <button id="btn-save-prefs" type="button" class="w-full sm:w-auto px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-rose-500 hover:bg-rose-600 rounded-lg transition-colors">기준일 저장</button>
           </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 flex-wrap pt-2 border-t border-slate-100">
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+              <input id="pref-auto-clean-img" type="checkbox" class="rounded border-slate-300 text-rose-500 focus:ring-rose-400" />
+              <span>보관함 이미지 자동 정리</span>
+            </label>
+            <input id="pref-clean-days" type="number" inputmode="numeric" min="7" max="365" step="1" value="30" class="w-16 px-2 py-1 text-xs text-center border border-slate-200 rounded-lg bg-slate-50" />
+            <span class="text-xs text-slate-500">일 경과 후 (텍스트·통계 유지)</span>
+          </div>
+          <button id="btn-clean-archived-imgs" type="button" class="px-3 py-1.5 text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors shrink-0">보관함 이미지 지금 정리</button>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] space-y-4">
         <div class="flex items-start justify-between gap-3 flex-wrap">
           <div>
             <h2 class="text-base font-bold text-slate-900">사용처 2단계 분류 설정</h2>
@@ -346,8 +381,8 @@
             <option value="🚕">🚕</option>
             <option value="🎁">🎁</option>
           </select>
-          <input id="new-cat-name" type="text" required placeholder="새 1차 분류 이름 (예: 베이커리, 교통/주유)" class="flex-1 min-w-[180px] px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
-          <button type="submit" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shrink-0 transition-colors">1차 분류 추가</button>
+          <input id="new-cat-name" type="text" required placeholder="새 1차 분류 이름 (예: 베이커리, 교통/주유)" class="flex-1 min-w-[180px] px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
+          <button type="submit" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-rose-500 hover:bg-rose-600 rounded-lg shrink-0 transition-colors">1차 분류 추가</button>
         </form>
 
         <!-- Category & Merchant Cards -->
@@ -355,7 +390,7 @@
       </div>
 
       <!-- Product Price Dictionary Card -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs space-y-3.5">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] space-y-3.5">
         <div class="flex items-start justify-between gap-3 flex-wrap">
           <div>
             <h2 class="text-base font-bold text-slate-900">인기 상품 원가 사전 (자동 학습·입력용)</h2>
@@ -365,16 +400,16 @@
         </div>
 
         <form id="add-pricedict-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-          <input id="new-pd-merchant" type="text" placeholder="사용처 (선택, 예: 스타벅스)" class="px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
-          <input id="new-pd-keyword" type="text" required placeholder="상품명 키워드 (예: 아메리카노 T)" class="px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
-          <input id="new-pd-price" type="number" inputmode="numeric" min="1" step="1" required placeholder="원가 (예: 4500)" class="px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
-          <button type="submit" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors">원가 추가</button>
+          <input id="new-pd-merchant" type="text" placeholder="사용처 (선택, 예: 스타벅스)" class="px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
+          <input id="new-pd-keyword" type="text" required placeholder="상품명 키워드 (예: 아메리카노 T)" class="px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
+          <input id="new-pd-price" type="number" inputmode="numeric" min="1" step="1" required placeholder="원가 (예: 4500)" class="px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
+          <button type="submit" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-rose-500 hover:bg-rose-600 rounded-lg transition-colors">원가 추가</button>
         </form>
 
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="relative flex-1 min-w-[200px] max-w-xs">
             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="pricedict-search" type="text" placeholder="원가 사전 검색 (사용처, 상품명)..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+            <input id="pricedict-search" type="text" placeholder="원가 사전 검색 (사용처, 상품명)..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
           </div>
           <span id="pricedict-count-label" class="text-xs text-slate-400"></span>
         </div>
@@ -385,7 +420,7 @@
   </main>
 
   <!-- Mobile Floating Action Button -->
-  <button id="btn-fab-add" type="button" class="sm:hidden fixed bottom-5 right-5 z-30 px-4 py-3 rounded-full bg-emerald-600 text-white shadow-lg hover:bg-emerald-700 flex items-center gap-1.5 font-semibold text-sm">
+  <button id="btn-fab-add" type="button" class="sm:hidden fixed bottom-5 right-5 z-30 px-4 py-3 rounded-full bg-rose-500 text-white shadow-lg hover:bg-rose-600 flex items-center gap-1.5 font-semibold text-sm">
     <i data-lucide="plus" class="w-5 h-5"></i>
     <span>등록</span>
   </button>
@@ -407,10 +442,10 @@
         <div id="quick-presets-wrap">
           <span class="block text-[11px] font-medium text-slate-400 mb-1.5">빠른 입력 프리셋</span>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" data-preset='{"name":"스타벅스 아메리카노 T","merchant":"스타벅스","amount":4700,"category":"카페"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 rounded-lg transition-colors">☕ 스벅 아아 4,700</button>
-            <button type="button" data-preset='{"name":"GS25 상품권 5,000원","merchant":"GS25","amount":5000,"category":"편의점"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 rounded-lg transition-colors">🏪 GS25 5,000</button>
-            <button type="button" data-preset='{"name":"배달의민족 10,000원권","merchant":"배달의민족","amount":10000,"category":"배달/외식"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 rounded-lg transition-colors">🍔 배민 10,000</button>
-            <button type="button" data-preset='{"name":"네이버페이 포인트 5,000원","merchant":"네이버페이","amount":5000,"category":"기타"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 rounded-lg transition-colors">💚 네페 5,000</button>
+            <button type="button" data-preset='{"name":"스타벅스 아메리카노 T","merchant":"스타벅스","amount":4700,"category":"카페"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 rounded-lg transition-colors">☕ 스벅 아아 4,700</button>
+            <button type="button" data-preset='{"name":"GS25 상품권 5,000원","merchant":"GS25","amount":5000,"category":"편의점"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 rounded-lg transition-colors">🏪 GS25 5,000</button>
+            <button type="button" data-preset='{"name":"배달의민족 10,000원권","merchant":"배달의민족","amount":10000,"category":"배달/외식"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 rounded-lg transition-colors">🍔 배민 10,000</button>
+            <button type="button" data-preset='{"name":"네이버페이 포인트 5,000원","merchant":"네이버페이","amount":5000,"category":"기타"}' class="preset-chip px-2.5 py-1 text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 rounded-lg transition-colors">💚 네페 5,000</button>
           </div>
         </div>
 
@@ -418,23 +453,23 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50/80 p-3 rounded-xl border border-slate-200/80">
           <div>
             <label for="form-category" class="block text-xs font-semibold text-slate-700 mb-1">1차 분류 <span class="text-rose-500">*</span></label>
-            <select id="form-category" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"></select>
+            <select id="form-category" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400"></select>
           </div>
 
           <div>
             <div class="flex items-center justify-between mb-1">
               <label for="form-merchant" class="text-xs font-semibold text-slate-700">2차 사용처 <span class="text-rose-500">*</span></label>
-              <button id="btn-goto-settings-from-modal" type="button" class="text-[11px] font-medium text-emerald-600 hover:text-emerald-700">+ 사용처 추가</button>
+              <button id="btn-goto-settings-from-modal" type="button" class="text-[11px] font-medium text-rose-500 hover:text-rose-600">+ 사용처 추가</button>
             </div>
-            <select id="form-merchant" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"></select>
+            <select id="form-merchant" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400"></select>
           </div>
         </div>
 
         <!-- Merchant Price Dictionary Quick Presets -->
-        <div id="merchant-price-presets-wrap" class="hidden bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-2.5">
+        <div id="merchant-price-presets-wrap" class="hidden bg-rose-50/60 border border-rose-200/80 rounded-xl p-2.5">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span id="merchant-price-presets-label" class="text-[11px] font-semibold text-emerald-800"></span>
-            <span class="text-[10px] text-emerald-600">탭하면 상품명·액면가 자동 입력</span>
+            <span id="merchant-price-presets-label" class="text-[11px] font-semibold text-rose-700"></span>
+            <span class="text-[10px] text-rose-500">탭하면 상품명·액면가 자동 입력</span>
           </div>
           <div id="merchant-price-presets-list" class="flex flex-wrap gap-1.5"></div>
         </div>
@@ -442,7 +477,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="form-name" class="block text-xs font-semibold text-slate-700 mb-1">상품명 <span class="text-rose-500">*</span></label>
-            <input id="form-name" type="text" required placeholder="예: 아메리카노 T, 5,000원권" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+            <input id="form-name" type="text" required placeholder="예: 아메리카노 T, 5,000원권" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
           </div>
 
           <div>
@@ -453,13 +488,13 @@
                 <span>정가 검색</span>
               </button>
             </div>
-            <input id="form-amount" type="number" inputmode="numeric" min="0" step="1" required placeholder="4500" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+            <input id="form-amount" type="number" inputmode="numeric" min="0" step="1" required placeholder="4500" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
           </div>
         </div>
 
         <div>
           <label for="form-status" class="block text-xs font-semibold text-slate-700 mb-1">상태</label>
-          <select id="form-status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500">
+          <select id="form-status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400">
             <option value="unused">미사용</option>
             <option value="used">사용완료</option>
             <option value="sold">판매완료 (현금화)</option>
@@ -472,13 +507,13 @@
             <label for="form-sold-price" class="text-xs font-semibold text-slate-700">실제 판매가 / 현금화 금액 (원)</label>
             <span id="form-sold-rate-preview" class="text-[11px] font-semibold text-violet-700"></span>
           </div>
-          <input id="form-sold-price" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 3800" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <input id="form-sold-price" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 3800" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="form-acquired" class="block text-xs font-semibold text-slate-700 mb-1">획득일 <span class="text-rose-500">*</span></label>
-            <input id="form-acquired" type="date" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+            <input id="form-acquired" type="date" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
           </div>
 
           <div>
@@ -490,13 +525,13 @@
                 <button type="button" data-add-days="365" class="expiry-quick px-1.5 py-0.5 text-[10px] font-medium bg-slate-100 hover:bg-slate-200 rounded text-slate-600">+1년</button>
               </div>
             </div>
-            <input id="form-expiry" type="date" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+            <input id="form-expiry" type="date" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
           </div>
         </div>
 
         <div>
           <label for="form-code" class="block text-xs font-semibold text-slate-700 mb-1">쿠폰 / 바코드 번호 (선택)</label>
-          <input id="form-code" type="text" placeholder="예: 1234-5678-9012" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <input id="form-code" type="text" placeholder="예: 1234-5678-9012" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
         </div>
 
         <div>
@@ -507,13 +542,13 @@
               <span>이미지 선택 (자동 스캔)</span>
               <input id="form-image" type="file" accept="image/*" class="hidden" />
             </label>
-            <button id="btn-rescan-image" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors">
+            <button id="btn-rescan-image" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors">
               <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
               <span>다시 스캔</span>
             </button>
             <button id="btn-remove-image" type="button" class="hidden px-2.5 py-1.5 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors">이미지 삭제</button>
           </div>
-          <p id="scan-status-text" class="hidden text-[11px] font-medium text-emerald-700 mt-1.5"></p>
+          <p id="scan-status-text" class="hidden text-[11px] font-medium text-rose-600 mt-1.5"></p>
           <div id="form-image-preview-wrap" class="hidden mt-2 p-2 bg-slate-50 border border-slate-200 rounded-xl text-center">
             <img id="form-image-preview" src="" alt="기프티콘 미리보기" class="max-h-40 w-auto mx-auto rounded-lg object-contain" />
           </div>
@@ -521,17 +556,17 @@
 
         <div>
           <label for="form-memo" class="block text-xs font-semibold text-slate-700 mb-1">메모 (선택)</label>
-          <textarea id="form-memo" rows="2" placeholder="교환처 유의사항, 기프티콘 앱 위치 등" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"></textarea>
+          <textarea id="form-memo" rows="2" placeholder="교환처 유의사항, 기프티콘 앱 위치 등" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400"></textarea>
         </div>
 
         <label id="form-auto-cal-wrap" class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
-          <input id="form-auto-calendar" type="checkbox" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+          <input id="form-auto-calendar" type="checkbox" class="rounded border-slate-300 text-rose-500 focus:ring-rose-400" />
           <span>저장 시 Google '기프티콘' 캘린더에 만료일 자동 등록 (연결 시)</span>
         </label>
 
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
           <button id="btn-cancel-modal" type="button" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">취소</button>
-          <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors">저장하기</button>
+          <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-rose-500 hover:bg-rose-600 rounded-lg transition-colors">저장하기</button>
         </div>
       </form>
     </div>
@@ -551,16 +586,16 @@
       </div>
 
       <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
-        <label id="batch-dropzone" class="flex flex-col items-center justify-center gap-1.5 p-5 border-2 border-dashed border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50 rounded-xl cursor-pointer transition-colors text-center">
-          <i data-lucide="images" class="w-7 h-7 text-emerald-600"></i>
-          <span class="text-sm font-semibold text-emerald-800">기프티콘 이미지 여러 장 선택하기</span>
+        <label id="batch-dropzone" class="flex flex-col items-center justify-center gap-1.5 p-5 border-2 border-dashed border-emerald-300 bg-rose-50/40 hover:bg-rose-50 rounded-xl cursor-pointer transition-colors text-center">
+          <i data-lucide="images" class="w-7 h-7 text-rose-500"></i>
+          <span class="text-sm font-semibold text-rose-700">기프티콘 이미지 여러 장 선택하기</span>
           <span class="text-[11px] text-slate-500">갤러리에서 한 번에 여러 장을 고르거나 이미지를 여기에 끌어다 놓으세요</span>
           <input id="batch-images-input" type="file" accept="image/*" multiple class="hidden" />
         </label>
 
         <div id="batch-progress-wrap" class="hidden bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
           <span id="batch-progress-text" class="text-xs font-medium text-slate-700">스캔 준비 중...</span>
-          <span id="batch-progress-count" class="text-xs font-bold text-emerald-700 tabular-nums">0 / 0</span>
+          <span id="batch-progress-count" class="text-xs font-bold text-rose-600 tabular-nums">0 / 0</span>
         </div>
 
         <div id="batch-rows-container" class="space-y-2.5"></div>
@@ -568,12 +603,12 @@
 
       <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-3 flex-wrap shrink-0">
         <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
-          <input id="batch-auto-calendar" type="checkbox" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+          <input id="batch-auto-calendar" type="checkbox" class="rounded border-slate-300 text-rose-500 focus:ring-rose-400" />
           <span>Google '기프티콘' 캘린더 자동 등록</span>
         </label>
         <div class="flex items-center gap-2 ml-auto">
           <button id="btn-cancel-batch" type="button" class="px-4 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors">취소</button>
-          <button id="btn-save-batch" type="button" disabled class="px-4 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg transition-colors">0건 한꺼번에 저장</button>
+          <button id="btn-save-batch" type="button" disabled class="px-4 py-2 text-sm font-semibold text-white bg-rose-500 hover:bg-rose-600 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg transition-colors">0건 한꺼번에 저장</button>
         </div>
       </div>
     </div>
@@ -591,7 +626,7 @@
 
       <div>
         <h3 id="pay-item-name" class="text-lg font-bold text-slate-900"></h3>
-        <p id="pay-item-amount" class="text-xl font-bold text-emerald-700 tabular-nums mt-0.5"></p>
+        <p id="pay-item-amount" class="text-xl font-bold text-rose-600 tabular-nums mt-0.5"></p>
         <p id="pay-item-expiry" class="text-xs text-slate-500 mt-1"></p>
       </div>
 
@@ -611,7 +646,7 @@
         <button id="btn-pay-share" type="button" class="flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition-colors">공유</button>
         <button id="btn-pay-copy" type="button" class="flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-xl transition-colors">번호 복사</button>
         <button id="btn-pay-partial" type="button" class="flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-xl transition-colors">부분사용</button>
-        <button id="btn-pay-used" type="button" class="flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors">사용완료</button>
+        <button id="btn-pay-used" type="button" class="flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold text-white bg-rose-500 hover:bg-rose-600 rounded-xl transition-colors">사용완료</button>
       </div>
     </div>
   </div>
@@ -641,7 +676,7 @@
             </div>
           </div>
           <input id="partial-spend-input" type="number" inputmode="numeric" min="1" step="1" required placeholder="예: 4500" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500" />
-          <p id="partial-after-preview" class="text-xs font-medium text-emerald-700 mt-1.5"></p>
+          <p id="partial-after-preview" class="text-xs font-medium text-rose-600 mt-1.5"></p>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button id="btn-cancel-partial" type="button" class="px-3.5 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">취소</button>
@@ -668,7 +703,7 @@
             <label for="sell-price-input" class="text-xs font-semibold text-slate-700">실제 판매 금액 (원)</label>
             <span id="sell-rate-preview" class="text-xs font-semibold text-violet-700"></span>
           </div>
-          <input id="sell-price-input" type="number" inputmode="numeric" min="0" step="1" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          <input id="sell-price-input" type="number" inputmode="numeric" min="0" step="1" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button id="btn-cancel-sell" type="button" class="px-3.5 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">취소</button>
@@ -696,7 +731,7 @@
           <span>JSON 백업 다운로드</span>
         </button>
 
-        <label class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl cursor-pointer transition-colors">
+        <label class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl cursor-pointer transition-colors">
           <i data-lucide="file-up" class="w-4 h-4"></i>
           <span>JSON 백업 불러오기</span>
           <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
@@ -720,9 +755,9 @@
         </button>
       </div>
       <p class="text-xs text-slate-500">현재 브라우저 환경에서 자동 복사가 제한되어 있어요. 아래 내용을 선택해 <kbd class="px-1.5 py-0.5 bg-slate-100 rounded text-[11px]">Ctrl+C</kbd> 또는 길게 눌러 복사해 주세요.</p>
-      <textarea id="copy-fallback-textarea" rows="5" readonly class="w-full p-2.5 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30"></textarea>
+      <textarea id="copy-fallback-textarea" rows="5" readonly class="w-full p-2.5 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-400/30"></textarea>
       <div class="flex justify-end">
-        <button id="btn-ok-copy-fallback" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg">닫기</button>
+        <button id="btn-ok-copy-fallback" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-rose-500 hover:bg-rose-600 rounded-lg">닫기</button>
       </div>
     </div>
   </div>
@@ -793,7 +828,7 @@
       { name: '카페', emoji: '☕', badge: 'bg-amber-50 text-amber-700 border-amber-200', merchants: ['스타벅스', '투썸플레이스', '이디야', '메가MGC커피', '컴포즈커피', '배스킨라빈스', '할리스', '빽다방'] },
       { name: '편의점', emoji: '🏪', badge: 'bg-sky-50 text-sky-700 border-sky-200', merchants: ['GS25', 'CU', '세븐일레븐', '이마트24'] },
       { name: '배달/외식', emoji: '🍔', badge: 'bg-orange-50 text-orange-700 border-orange-200', merchants: ['배달의민족', '요기요', '쿠팡이츠', '맥도날드', '버거킹', 'BHC', '교촌치킨'] },
-      { name: '마트/백화점', emoji: '🛒', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', merchants: ['신세계/이마트', '롯데마트', '홈플러스', '다이소'] },
+      { name: '마트/백화점', emoji: '🛒', badge: 'bg-rose-50 text-rose-600 border-rose-200', merchants: ['신세계/이마트', '롯데마트', '홈플러스', '다이소'] },
       { name: '뷰티/문화', emoji: '✨', badge: 'bg-pink-50 text-pink-700 border-pink-200', merchants: ['올리브영', 'CGV', '메가박스', '롯데시네마', '교보문고'] },
       { name: '기타', emoji: '🎁', badge: 'bg-slate-100 text-slate-700 border-slate-200', merchants: ['네이버페이', '카카오페이', '해피머니', '문화상품권'] }
     ];
@@ -943,7 +978,10 @@
       items: [],
       categoryTree: [],
       priceDict: [],
-      prefs: { expiringDays: 7, urgentDays: 3 },
+      prefs: { expiringDays: 7, urgentDays: 3, autoCleanImages: true, cleanAfterDays: 30 },
+      analyticsYear: 'all',
+      calendarYear: new Date().getFullYear(),
+      calendarMonth: new Date().getMonth(),
 
       activeTab: 'list',
       statusFilter: 'all',
@@ -1088,7 +1126,7 @@
       el.textContent = msg;
       el.className = isError
         ? 'text-[11px] font-medium text-amber-700 mt-1.5'
-        : 'text-[11px] font-medium text-emerald-700 mt-1.5';
+        : 'text-[11px] font-medium text-rose-600 mt-1.5';
       el.classList.remove('hidden');
     }
 
@@ -1541,11 +1579,13 @@
           const p = JSON.parse(raw);
           const exp = Math.min(60, Math.max(1, parseInt(p?.expiringDays ?? 7, 10) || 7));
           const urg = Math.min(30, Math.max(0, Number.isFinite(Number(p?.urgentDays)) ? parseInt(p.urgentDays, 10) : 3));
-          state.prefs = { expiringDays: exp, urgentDays: urg };
+          const autoClean = p?.autoCleanImages !== false;
+          const cleanDays = Math.min(365, Math.max(7, parseInt(p?.cleanAfterDays ?? 30, 10) || 30));
+          state.prefs = { expiringDays: exp, urgentDays: urg, autoCleanImages: autoClean, cleanAfterDays: cleanDays };
           return;
         }
       } catch (e) {}
-      state.prefs = { expiringDays: 7, urgentDays: 3 };
+      state.prefs = { expiringDays: 7, urgentDays: 3, autoCleanImages: true, cleanAfterDays: 30 };
     }
 
     function savePrefs(skipSync = false) {
@@ -1636,7 +1676,7 @@
       if (!badge) return;
       if (connected) {
         badge.textContent = '연결됨';
-        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600';
         actions.classList.remove('hidden');
         connectBtn.classList.add('hidden');
       } else {
@@ -2348,11 +2388,43 @@ ${payload}
 
       label.textContent = `${merchantName} 원가 사전 (${entries.length}건)`;
       listEl.innerHTML = entries.map(e => `
-        <button type="button" data-dict-kw="${escapeHtml(e.keyword)}" data-dict-price="${Number(e.price)}" class="px-2.5 py-1 text-xs font-medium bg-white hover:bg-emerald-600 hover:text-white text-slate-700 border border-emerald-200 rounded-lg transition-colors">
+        <button type="button" data-dict-kw="${escapeHtml(e.keyword)}" data-dict-price="${Number(e.price)}" class="px-2.5 py-1 text-xs font-medium bg-white hover:bg-rose-500 hover:text-white text-slate-700 border border-rose-200 rounded-lg transition-colors">
           ${escapeHtml(e.keyword)} · ${Number(e.price).toLocaleString()}원
         </button>
       `).join('');
       wrap.classList.remove('hidden');
+    }
+
+    function cleanupArchivedImages(forceAll = false) {
+      const nowMs = Date.now();
+      const thresholdMs = Math.max(7, Number(state.prefs.cleanAfterDays || 30)) * 86400000;
+      let cleaned = 0;
+      state.items.forEach(item => {
+        if (!item.archived) return;
+        const hasImg = Boolean(item.hasImage || item.imageData || imageCache[item.id]);
+        if (!hasImg) return;
+        if (!forceAll) {
+          const refStr = item.archivedAt || item.expiryDate || item.acquiredDate;
+          if (!refStr) return;
+          const refMs = new Date(refStr).getTime();
+          if (Number.isNaN(refMs) || (nowMs - refMs) < thresholdMs) return;
+        }
+        idbSetImage(item.id, null);
+        delete item.imageData;
+        item.hasImage = false;
+        cleaned++;
+      });
+      if (cleaned > 0) saveItems();
+      return cleaned;
+    }
+
+    function updateAppBadge(count) {
+      try {
+        if ('setAppBadge' in navigator && 'clearAppBadge' in navigator) {
+          if (count > 0) navigator.setAppBadge(count).catch(() => {});
+          else navigator.clearAppBadge().catch(() => {});
+        }
+      } catch (e) {}
     }
 
     function renderKPIs() {
@@ -2377,6 +2449,7 @@ ${payload}
       if (expLabel) expLabel.textContent = `만료 임박 (${state.prefs.expiringDays}일 내)`;
       document.getElementById('kpi-expiring-amount').textContent = formatWon(expiringAmount);
       document.getElementById('kpi-expiring-count').textContent = `${expiringItems.length}건`;
+      updateAppBadge(expiringItems.length);
 
       document.getElementById('kpi-realized-amount').textContent = formatWon(usedAmount + soldAmount);
       const soldItemsList = unusedItems.length === state.items.length ? [] : state.items.filter(i => getEffectiveStatus(i) === 'sold');
@@ -2405,7 +2478,27 @@ ${payload}
     function renderCharts() {
       if (state.activeTab !== 'analytics') return;
 
-      const soldItems = state.items.filter(i => getEffectiveStatus(i) === 'sold');
+      const yearsSet = new Set();
+      scopedItems.forEach(i => {
+        if (i.acquiredDate && /^\d{4}/.test(i.acquiredDate)) yearsSet.add(i.acquiredDate.slice(0, 4));
+      });
+      const years = [...yearsSet].sort((a, b) => b.localeCompare(a));
+      if (state.analyticsYear !== 'all' && !yearsSet.has(state.analyticsYear)) {
+        state.analyticsYear = 'all';
+      }
+      const yearPillsEl = document.getElementById('analytics-year-pills');
+      if (yearPillsEl) {
+        const opts = [{ val: 'all', label: '전체' }, ...years.map(y => ({ val: y, label: `${y}년` }))];
+        yearPillsEl.innerHTML = opts.map(o => `
+          <button type="button" data-analytics-year="${o.val}" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${state.analyticsYear === o.val ? 'bg-rose-500 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${o.label}</button>
+        `).join('');
+      }
+
+      const scopedItems = state.analyticsYear === 'all'
+        ? state.items
+        : state.items.filter(i => (i.acquiredDate || '').startsWith(state.analyticsYear));
+
+      const soldItems = scopedItems.filter(i => getEffectiveStatus(i) === 'sold');
       const soldFace = soldItems.reduce((s, i) => s + Number(i.amount || 0), 0);
       const soldRealized = soldItems.reduce((s, i) => s + Number(i.soldPrice != null ? i.soldPrice : i.amount || 0), 0);
       const avgRate = getCashoutRate(soldFace, soldRealized);
@@ -2415,7 +2508,7 @@ ${payload}
       document.getElementById('stat-cashout-rate').textContent = formatRate(avgRate);
 
       const catChartMap = {};
-      state.items.forEach(item => {
+      scopedItems.forEach(item => {
         const key = item.category || '기타';
         catChartMap[key] = (catChartMap[key] || 0) + Number(item.amount || 0);
       });
@@ -2455,10 +2548,21 @@ ${payload}
       });
 
       const monthMap = {};
-      state.items.forEach(item => {
+      const monthDetail = {};
+      scopedItems.forEach(item => {
         if (!item.acquiredDate) return;
         const ym = item.acquiredDate.slice(0, 7);
-        monthMap[ym] = (monthMap[ym] || 0) + Number(item.amount || 0);
+        const amt = Number(item.amount || 0);
+        monthMap[ym] = (monthMap[ym] || 0) + amt;
+        if (!monthDetail[ym]) monthDetail[ym] = { count: 0, amount: 0, realized: 0 };
+        monthDetail[ym].count += 1;
+        monthDetail[ym].amount += amt;
+        const eff = getEffectiveStatus(item);
+        if (eff === 'sold') {
+          monthDetail[ym].realized += Number(item.soldPrice != null ? item.soldPrice : amt);
+        } else {
+          monthDetail[ym].realized += getPartialUsedAmount(item);
+        }
       });
       const months = Object.keys(monthMap).sort();
       const monthValues = months.map(m => monthMap[m]);
@@ -2472,7 +2576,7 @@ ${payload}
           datasets: [{
             label: '획득 금액',
             data: monthValues.length ? monthValues : [0],
-            backgroundColor: '#10b981',
+            backgroundColor: '#f472b6',
             borderRadius: 6,
             maxBarThickness: 40
           }]
@@ -2492,7 +2596,7 @@ ${payload}
             y: {
               beginAtZero: true,
               ticks: {
-                callback: (val) => val >= 1000 ? `${(val / 1000).toLocaleString()}천` : val
+                callback: (val) => { if (val >= 10000) { const man = val / 10000; return `${Number.isInteger(man) ? man.toLocaleString() : man.toFixed(1)}만`; } return val === 0 ? '0' : `${Number(val).toLocaleString()}원`; }
               },
               grid: { color: '#f1f5f9' }
             },
@@ -2503,9 +2607,64 @@ ${payload}
         }
       });
 
+      const monthlyTableEl = document.getElementById('monthly-summary-table');
+      if (monthlyTableEl) {
+        if (months.length === 0) {
+          monthlyTableEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-2">표시할 월별 데이터가 없습니다.</p>';
+        } else {
+          const totalCnt = months.reduce((s, m) => s + monthDetail[m].count, 0);
+          const totalAmt = months.reduce((s, m) => s + monthDetail[m].amount, 0);
+          const totalReal = months.reduce((s, m) => s + monthDetail[m].realized, 0);
+          const rowsHtml = [...months].reverse().map(m => {
+            const idx = months.indexOf(m);
+            const cur = monthDetail[m];
+            const prevAmt = idx > 0 ? monthDetail[months[idx - 1]].amount : null;
+            let diffHtml = '<span class="text-slate-300">-</span>';
+            if (prevAmt !== null) {
+              const diff = cur.amount - prevAmt;
+              if (diff > 0) diffHtml = `<span class="text-rose-500 font-medium">+${formatWon(diff)}</span>`;
+              else if (diff < 0) diffHtml = `<span class="text-rose-500 font-medium">${formatWon(diff)}</span>`;
+              else diffHtml = '<span class="text-slate-400">0원</span>';
+            }
+            return `
+              <tr class="border-b border-slate-100 last:border-b-0">
+                <td class="py-1.5 pr-2 font-medium text-slate-700 tabular-nums whitespace-nowrap">${escapeHtml(m)}</td>
+                <td class="py-1.5 px-2 text-right text-slate-500 tabular-nums whitespace-nowrap">${cur.count}건</td>
+                <td class="py-1.5 px-2 text-right font-semibold text-slate-900 tabular-nums whitespace-nowrap">${formatWon(cur.amount)}</td>
+                <td class="py-1.5 px-2 text-right text-rose-600 tabular-nums whitespace-nowrap">${formatWon(cur.realized)}</td>
+                <td class="py-1.5 pl-2 text-right tabular-nums whitespace-nowrap">${diffHtml}</td>
+              </tr>
+            `;
+          }).join('');
+          monthlyTableEl.innerHTML = `
+            <table class="w-full text-xs border-collapse min-w-[320px]">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-semibold text-slate-500">
+                  <th class="py-1.5 pr-2 text-left">월</th>
+                  <th class="py-1.5 px-2 text-right">건수</th>
+                  <th class="py-1.5 px-2 text-right">획득 금액</th>
+                  <th class="py-1.5 px-2 text-right">사용·판매</th>
+                  <th class="py-1.5 pl-2 text-right">전월 대비</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+              <tfoot>
+                <tr class="border-t border-slate-200 bg-slate-50/70 font-bold text-slate-800">
+                  <td class="py-1.5 pr-2">합계</td>
+                  <td class="py-1.5 px-2 text-right tabular-nums">${totalCnt}건</td>
+                  <td class="py-1.5 px-2 text-right tabular-nums">${formatWon(totalAmt)}</td>
+                  <td class="py-1.5 px-2 text-right text-rose-600 tabular-nums">${formatWon(totalReal)}</td>
+                  <td class="py-1.5 pl-2 text-right text-slate-300">-</td>
+                </tr>
+              </tfoot>
+            </table>
+          `;
+        }
+      }
+
       const catMap = {};
       state.categoryTree.forEach(c => { catMap[c.name] = { count: 0, amount: 0, emoji: c.emoji }; });
-      state.items.forEach(i => {
+      scopedItems.forEach(i => {
         const k = catMap[i.category] ? i.category : '기타';
         if (!catMap[k]) catMap[k] = { count: 0, amount: 0, emoji: '🎁' };
         catMap[k].count += 1;
@@ -2518,6 +2677,43 @@ ${payload}
           <div class="text-[11px] text-slate-400">${v.count}건</div>
         </div>
       `).join('');
+
+      const topEl = document.getElementById('top-merchants-list');
+      const topSub = document.getElementById('top-merchants-subtitle');
+      if (topEl) {
+        if (topSub) topSub.textContent = state.analyticsYear === 'all' ? '전체 기간 · 획득 금액 기준' : `${state.analyticsYear}년 · 획득 금액 기준`;
+        const mMap = {};
+        scopedItems.forEach(i => {
+          const m = getMerchant(i);
+          if (!mMap[m]) mMap[m] = { count: 0, amount: 0, emoji: getCategoryMeta(i.category).emoji };
+          mMap[m].count += 1;
+          mMap[m].amount += Number(i.amount || 0);
+        });
+        const top5 = Object.entries(mMap).sort((a, b) => b[1].amount - a[1].amount).slice(0, 5);
+        if (top5.length === 0) {
+          topEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">집계할 사용처 내역이 없습니다.</p>';
+        } else {
+          const maxAmt = Math.max(1, top5[0][1].amount);
+          topEl.innerHTML = top5.map(([name, info], idx) => {
+            const pct = Math.max(6, Math.round((info.amount / maxAmt) * 100));
+            return `
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-slate-800 flex items-center gap-1.5">
+                    <span class="w-4 h-4 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold inline-flex items-center justify-center">${idx + 1}</span>
+                    <span>${info.emoji} ${escapeHtml(name)}</span>
+                    <span class="text-[11px] font-normal text-slate-400">${info.count}건</span>
+                  </span>
+                  <span class="font-bold text-slate-900 tabular-nums">${formatWon(info.amount)}</span>
+                </div>
+                <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-rose-400 to-pink-500 transition-all" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
     }
 
     function renderSettings() {
@@ -2525,6 +2721,10 @@ ${payload}
       const urgInput = document.getElementById('pref-urgent-days');
       if (expInput) expInput.value = state.prefs.expiringDays;
       if (urgInput) urgInput.value = state.prefs.urgentDays;
+      const autoCleanEl = document.getElementById('pref-auto-clean-img');
+      const cleanDaysEl = document.getElementById('pref-clean-days');
+      if (autoCleanEl) autoCleanEl.checked = state.prefs.autoCleanImages !== false;
+      if (cleanDaysEl) cleanDaysEl.value = state.prefs.cleanAfterDays || 30;
       const container = document.getElementById('settings-categories-list');
       container.innerHTML = state.categoryTree.map(cat => `
         <div class="rounded-xl border border-slate-200 p-3.5 space-y-3 bg-slate-50/30">
@@ -2549,8 +2749,8 @@ ${payload}
           </div>
 
           <form class="add-merchant-form flex gap-1.5" data-category="${escapeHtml(cat.name)}">
-            <input type="text" required placeholder="2차 사용처 추가 (예: 투썸플레이스)" class="flex-1 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
-            <button type="submit" class="px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors shrink-0">추가</button>
+            <input type="text" required placeholder="2차 사용처 추가 (예: 투썸플레이스)" class="flex-1 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
+            <button type="submit" class="px-3 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors shrink-0">추가</button>
           </form>
         </div>
       `).join('');
@@ -2628,7 +2828,7 @@ ${payload}
                               <div class="pl-8 pr-3.5 py-1.5 flex items-center justify-between gap-2 text-xs hover:bg-slate-100/60">
                                 <span class="text-slate-700 truncate">${escapeHtml(entry.keyword)}</span>
                                 <div class="flex items-center gap-2.5 shrink-0">
-                                  <span class="font-bold text-emerald-700 tabular-nums">${formatWon(entry.price)}</span>
+                                  <span class="font-bold text-rose-600 tabular-nums">${formatWon(entry.price)}</span>
                                   <button type="button" data-pd-delete="${idx}" class="p-0.5 text-slate-400 hover:text-rose-600 rounded" title="삭제">×</button>
                                 </div>
                               </div>
@@ -2725,7 +2925,8 @@ ${payload}
       const viewMap = {
         card: document.getElementById('view-card'),
         group: document.getElementById('view-group'),
-        table: document.getElementById('view-table')
+        table: document.getElementById('view-table'),
+        calendar: document.getElementById('view-calendar')
       };
       Object.entries(viewMap).forEach(([mode, btn]) => {
         btn.className = state.viewMode === mode
@@ -2812,6 +3013,65 @@ ${payload}
             </div>
           `;
         }).join('')}</div>`;
+      } else if (state.viewMode === 'calendar') {
+        const y = state.calendarYear;
+        const m = state.calendarMonth;
+        const firstDay = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const todayStr = formatDateStr(new Date());
+        const byDate = {};
+        list.forEach(item => {
+          if (!item.expiryDate) return;
+          if (!byDate[item.expiryDate]) byDate[item.expiryDate] = [];
+          byDate[item.expiryDate].push(item);
+        });
+        const weekHeaders = ['일', '월', '화', '수', '목', '금', '토']
+          .map((d, idx) => `<div class="py-1.5 text-center text-[11px] font-semibold ${idx === 0 ? 'text-rose-500' : idx === 6 ? 'text-sky-600' : 'text-slate-500'}">${d}</div>`).join('');
+        let cells = '';
+        for (let i = 0; i < firstDay; i++) {
+          cells += '<div class="min-h-[72px] sm:min-h-[88px] bg-slate-50/50 border-t border-l border-slate-100"></div>';
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const items = byDate[iso] || [];
+          const isToday = iso === todayStr;
+          const pills = items.slice(0, 3).map(it => {
+            const eff = getEffectiveStatus(it);
+            const dLeft = getDaysLeft(it.expiryDate);
+            let cls = 'bg-sky-50 text-sky-800 border-sky-200';
+            if (eff === 'used' || eff === 'sold' || eff === 'expired') cls = 'bg-slate-100 text-slate-500 border-slate-200 line-through';
+            else if (dLeft !== null && dLeft >= 0 && dLeft <= state.prefs.urgentDays) cls = 'bg-rose-50 text-rose-700 border-rose-200 font-semibold';
+            else if (isExpiringSoon(it)) cls = 'bg-amber-50 text-amber-800 border-amber-200 font-semibold';
+            return `<button type="button" data-action="pay" data-id="${it.id}" class="w-full text-left truncate px-1 py-0.5 text-[10px] rounded border ${cls} hover:opacity-80" title="${escapeHtml(getMerchant(it))} ${escapeHtml(it.name)}">${escapeHtml(getMerchant(it))}</button>`;
+          }).join('');
+          const more = items.length > 3 ? `<div class="text-[9px] text-slate-400 px-1">+${items.length - 3}건</div>` : '';
+          cells += `
+            <div class="min-h-[72px] sm:min-h-[88px] p-1 border-t border-l border-slate-100 ${isToday ? 'bg-rose-50/40' : 'bg-white'} space-y-0.5 min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] tabular-nums ${isToday ? 'w-5 h-5 rounded-full bg-rose-500 text-white font-bold inline-flex items-center justify-center' : 'text-slate-600 font-medium px-0.5'}">${day}</span>
+                ${items.length > 0 ? `<span class="text-[9px] font-semibold text-slate-400">${items.length}</span>` : ''}
+              </div>
+              <div class="space-y-0.5">${pills}${more}</div>
+            </div>
+          `;
+        }
+        container.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <button id="cal-prev-month" type="button" class="px-2.5 py-1 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">‹ 이전 달</button>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">${y}년 ${m + 1}월</span>
+                <button id="cal-today-btn" type="button" class="px-2 py-0.5 text-[11px] font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-md">오늘</button>
+              </div>
+              <button id="cal-next-month" type="button" class="px-2.5 py-1 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">다음 달 ›</button>
+            </div>
+            <div class="rounded-xl border border-slate-200 overflow-hidden">
+              <div class="grid grid-cols-7 bg-slate-50">${weekHeaders}</div>
+              <div class="grid grid-cols-7 -ml-px">${cells}</div>
+            </div>
+            <p class="text-[11px] text-slate-400 text-center">날짜 위 기프티콘을 탭하면 바코드 결제 창이 바로 열립니다.</p>
+          </div>
+        `;
       } else {
         container.innerHTML = `
           <div class="overflow-x-auto -mx-3 sm:mx-0">
@@ -2861,7 +3121,7 @@ ${payload}
               </div>
               <div class="flex items-center gap-0.5 shrink-0">
                 <button type="button" data-action="share" data-id="${item.id}" class="p-1 text-slate-400 hover:text-indigo-600 rounded-md hover:bg-indigo-50" title="텍스트로 공유"><i data-lucide="share-2" class="w-3.5 h-3.5"></i></button>
-                ${eff === 'unused' ? (item.calendarAdded ? `<button type="button" data-action="calendar" data-id="${item.id}" class="p-1 text-emerald-600 rounded-md bg-emerald-50" title="캘린더 등록 완료"><i data-lucide="calendar-check" class="w-3.5 h-3.5"></i></button>` : `<button type="button" data-action="calendar" data-id="${item.id}" class="p-1 text-slate-400 hover:text-sky-600 rounded-md hover:bg-sky-50" title="Google 캘린더에 만료일 등록"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i></button>`) : ''}
+                ${eff === 'unused' ? (item.calendarAdded ? `<button type="button" data-action="calendar" data-id="${item.id}" class="p-1 text-rose-500 rounded-md bg-rose-50" title="캘린더 등록 완료"><i data-lucide="calendar-check" class="w-3.5 h-3.5"></i></button>` : `<button type="button" data-action="calendar" data-id="${item.id}" class="p-1 text-slate-400 hover:text-sky-600 rounded-md hover:bg-sky-50" title="Google 캘린더에 만료일 등록"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i></button>`) : ''}
                 <button type="button" data-action="edit" data-id="${item.id}" class="p-1 text-slate-400 hover:text-slate-700 rounded-md hover:bg-slate-100" title="수정">
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                 </button>
@@ -2874,7 +3134,7 @@ ${payload}
             <div class="flex items-baseline justify-between gap-2 min-w-0">
               <h3 class="min-w-0 flex-1 font-bold text-slate-900 text-sm leading-snug truncate ${(eff === 'expired' || eff === 'used') ? 'line-through text-slate-500' : ''}">${escapeHtml(item.name)}</h3>
               <div class="text-right shrink-0">
-                <span class="text-base font-bold text-emerald-700 tabular-nums">${formatWon(eff === 'unused' ? getRemainingAmount(item) : item.amount)}</span>
+                <span class="text-base font-bold text-rose-600 tabular-nums">${formatWon(eff === 'unused' ? getRemainingAmount(item) : item.amount)}</span>
                 ${eff === 'unused' && getRemainingAmount(item) < Number(item.amount) ? `<div class="text-[10px] font-medium text-amber-600 tabular-nums">총 ${formatWon(item.amount)} 중 잔액</div>` : ''}
                 ${eff === 'sold' && item.soldPrice != null ? `<div class="text-[11px] font-medium text-violet-600 tabular-nums">판매 ${formatWon(item.soldPrice)} (${formatRate(getCashoutRate(item.amount, item.soldPrice))})</div>` : ''}
               </div>
@@ -2886,7 +3146,7 @@ ${payload}
                 <span class="tabular-nums">만료 ${escapeHtml(item.expiryDate)}</span>
               </div>
               <div class="flex items-center justify-between bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200/70">
-                <button type="button" data-action="pay" data-id="${item.id}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 truncate">
+                <button type="button" data-action="pay" data-id="${item.id}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 truncate">
                   <i data-lucide="scan-barcode" class="w-4 h-4 shrink-0"></i>
                   <span class="truncate">${getItemImage(item) ? '바코드 이미지 보기' : item.code ? escapeHtml(item.code) : '바코드 보기'}</span>
                 </button>
@@ -2900,7 +3160,7 @@ ${payload}
             ${item.archived ? `
               <button type="button" data-action="unarchive" data-id="${item.id}" class="flex-1 py-1.5 px-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">보관 해제</button>
             ` : eff === 'unused' ? `
-              <button type="button" data-action="mark-used" data-id="${item.id}" class="flex-1 py-1.5 px-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors">사용완료</button>
+              <button type="button" data-action="mark-used" data-id="${item.id}" class="flex-1 py-1.5 px-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors">사용완료</button>
               <button type="button" data-action="partial-use" data-id="${item.id}" class="py-1.5 px-2.5 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors">부분사용</button>
               <button type="button" data-action="mark-sold" data-id="${item.id}" class="py-1.5 px-2.5 text-xs font-semibold text-violet-700 bg-violet-50 hover:bg-violet-100 rounded-lg transition-colors">판매</button>
             ` : `
@@ -2945,11 +3205,11 @@ ${payload}
           </td>
           <td class="py-2.5 px-3 text-right whitespace-nowrap">
             <div class="inline-flex items-center gap-1">
-              <button type="button" data-action="pay" data-id="${item.id}" class="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-md"><i data-lucide="scan-barcode" class="w-3.5 h-3.5"></i>바코드</button>
+              <button type="button" data-action="pay" data-id="${item.id}" class="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-md"><i data-lucide="scan-barcode" class="w-3.5 h-3.5"></i>바코드</button>
               <button type="button" data-action="share" data-id="${item.id}" class="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-md" title="텍스트로 공유"><i data-lucide="share-2" class="w-3.5 h-3.5"></i></button>
-              ${eff === 'unused' ? (item.calendarAdded ? `<button type="button" data-action="calendar" data-id="${item.id}" class="p-1.5 text-emerald-600 bg-emerald-50 rounded-md" title="캘린더 등록 완료"><i data-lucide="calendar-check" class="w-3.5 h-3.5"></i></button>` : `<button type="button" data-action="calendar" data-id="${item.id}" class="p-1.5 text-slate-400 hover:text-sky-600 hover:bg-sky-50 rounded-md" title="Google 캘린더 등록"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i></button>`) : ''}
+              ${eff === 'unused' ? (item.calendarAdded ? `<button type="button" data-action="calendar" data-id="${item.id}" class="p-1.5 text-rose-500 bg-rose-50 rounded-md" title="캘린더 등록 완료"><i data-lucide="calendar-check" class="w-3.5 h-3.5"></i></button>` : `<button type="button" data-action="calendar" data-id="${item.id}" class="p-1.5 text-slate-400 hover:text-sky-600 hover:bg-sky-50 rounded-md" title="Google 캘린더 등록"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i></button>`) : ''}
               ${item.code ? `<button type="button" data-action="copy" data-code="${escapeHtml(item.code)}" class="p-1.5 text-sky-600 hover:bg-sky-50 rounded-md" title="쿠폰번호 복사"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>` : ''}
-              ${eff === 'unused' ? `<button type="button" data-action="mark-used" data-id="${item.id}" class="px-2 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-md">사용</button>` : ''}
+              ${eff === 'unused' ? `<button type="button" data-action="mark-used" data-id="${item.id}" class="px-2 py-1 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-md">사용</button>` : ''}
               <button type="button" data-action="edit" data-id="${item.id}" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md" title="수정"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
               <button type="button" data-action="delete" data-id="${item.id}" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-md" title="삭제"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
             </div>
@@ -3037,7 +3297,7 @@ ${payload}
             <img src="${row.imageData}" alt="미리보기" class="w-16 h-20 object-cover rounded-lg border border-slate-200 shrink-0 bg-slate-50" />
             <div class="flex-1 min-w-0 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-medium ${dupMsg ? 'text-rose-600' : (row.scanning ? 'text-amber-600' : 'text-emerald-700')} truncate">${escapeHtml(dupMsg || row.statusMsg || '대기 중')}</span>
+                <span class="text-[11px] font-medium ${dupMsg ? 'text-rose-600' : (row.scanning ? 'text-amber-600' : 'text-rose-600')} truncate">${escapeHtml(dupMsg || row.statusMsg || '대기 중')}</span>
                 <button type="button" data-batch-remove="${idx}" class="text-xs text-slate-400 hover:text-rose-600 shrink-0">삭제</button>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -3058,7 +3318,7 @@ ${payload}
                 <div class="flex flex-wrap items-center gap-1 pt-0.5">
                   <span class="text-[10px] font-medium text-slate-400 mr-0.5">원가 사전:</span>
                   ${merchantPresets.map(p => `
-                    <button type="button" data-batch-preset-idx="${idx}" data-batch-kw="${escapeHtml(p.keyword)}" data-batch-price="${Number(p.price)}" class="px-2 py-0.5 text-[11px] bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 rounded-md transition-colors">${escapeHtml(p.keyword)} · ${Number(p.price).toLocaleString()}원</button>
+                    <button type="button" data-batch-preset-idx="${idx}" data-batch-kw="${escapeHtml(p.keyword)}" data-batch-price="${Number(p.price)}" class="px-2 py-0.5 text-[11px] bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-700 border border-rose-200 rounded-md transition-colors">${escapeHtml(p.keyword)} · ${Number(p.price).toLocaleString()}원</button>
                   `).join('')}
                 </div>
               ` : ''}
@@ -3904,15 +4164,24 @@ ${payload}
         const urgRaw = parseInt(document.getElementById('pref-urgent-days').value, 10);
         const exp = Math.min(60, Math.max(1, Number.isFinite(expRaw) ? expRaw : 7));
         const urg = Math.min(30, Math.max(0, Number.isFinite(urgRaw) ? urgRaw : 3));
-        state.prefs = { expiringDays: exp, urgentDays: urg };
+        const autoClean = document.getElementById('pref-auto-clean-img')?.checked !== false;
+        const cleanDaysRaw = parseInt(document.getElementById('pref-clean-days')?.value, 10);
+        const cleanDays = Math.min(365, Math.max(7, Number.isFinite(cleanDaysRaw) ? cleanDaysRaw : 30));
+        state.prefs = { expiringDays: exp, urgentDays: urg, autoCleanImages: autoClean, cleanAfterDays: cleanDays };
         urgentBannerDismissed = false;
         savePrefs();
         renderAll();
-        showToast(`만료 임박 기준을 ${exp}일 / 긴급 알림을 ${urg}일로 저장했습니다.`);
+        showToast(`설정을 저장했습니다. (임박 ${exp}일 / 긴급 ${urg}일 / 자동정리 ${cleanDays}일)`);
+      });
+
+      document.getElementById('btn-clean-archived-imgs').addEventListener('click', () => {
+        const count = cleanupArchivedImages(true);
+        renderAll();
+        showToast(count > 0 ? `보관함 이미지 ${count}장을 정리해 용량을 줄였습니다.` : '정리할 보관함 이미지가 없습니다.');
       });
 
       document.getElementById('btn-reset-prefs').addEventListener('click', () => {
-        state.prefs = { expiringDays: 7, urgentDays: 3 };
+        state.prefs = { expiringDays: 7, urgentDays: 3, autoCleanImages: true, cleanAfterDays: 30 };
         urgentBannerDismissed = false;
         savePrefs();
         renderAll();
@@ -3965,6 +4234,38 @@ ${payload}
         renderNavigationAndFilters();
         renderList();
       });
+      document.getElementById('view-calendar').addEventListener('click', () => {
+        state.viewMode = 'calendar';
+        renderNavigationAndFilters();
+        renderList();
+      });
+
+      document.getElementById('items-container').addEventListener('click', (e) => {
+        if (e.target.closest('#cal-prev-month')) {
+          state.calendarMonth -= 1;
+          if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear -= 1; }
+          renderList();
+        } else if (e.target.closest('#cal-next-month')) {
+          state.calendarMonth += 1;
+          if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear += 1; }
+          renderList();
+        } else if (e.target.closest('#cal-today-btn')) {
+          const now = new Date();
+          state.calendarYear = now.getFullYear();
+          state.calendarMonth = now.getMonth();
+          renderList();
+        }
+      });
+
+      const yearPillsWrap = document.getElementById('analytics-year-pills');
+      if (yearPillsWrap) {
+        yearPillsWrap.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-analytics-year]');
+          if (!btn) return;
+          state.analyticsYear = btn.dataset.analyticsYear;
+          renderCharts();
+        });
+      }
 
       document.getElementById('search-input').addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
@@ -4080,7 +4381,7 @@ ${payload}
           item.status = 'used';
           item.soldPrice = null;
           item.remainingAmount = 0;
-          item.archived = true;
+          item.archived = true; item.archivedAt = formatDateStr(new Date());
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
@@ -4103,7 +4404,7 @@ ${payload}
           syncCalendarStatusForItem(item);
           showToast('미사용 상태로 되돌렸습니다.');
         } else if (action === 'archive') {
-          item.archived = true;
+          item.archived = true; item.archivedAt = formatDateStr(new Date());
           saveItems();
           renderAll();
           showToast('보관함으로 이동했습니다.');
@@ -4166,7 +4467,7 @@ ${payload}
           item.remainingAmount = nextRem;
           if (nextRem === 0) {
             item.status = 'used';
-            item.archived = true;
+            item.archived = true; item.archivedAt = formatDateStr(new Date());
             showToast('전액 사용되어 보관함으로 이동했습니다.');
           } else {
             showToast(`${formatWon(spend)} 차감 완료 (남은 잔액 ${formatWon(nextRem)})`);
@@ -4184,7 +4485,7 @@ ${payload}
           item.status = 'used';
           item.soldPrice = null;
           item.remainingAmount = 0;
-          item.archived = true;
+          item.archived = true; item.archivedAt = formatDateStr(new Date());
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
@@ -4204,7 +4505,7 @@ ${payload}
         if (item) {
           item.status = 'sold';
           item.soldPrice = price;
-          item.archived = true;
+          item.archived = true; item.archivedAt = formatDateStr(new Date());
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
@@ -4418,7 +4719,7 @@ ${payload}
       loadItems();
       initEvents();
       renderAll();
-      loadAllImagesFromIDB().then(() => migrateLegacyImagesToIDB()).then(() => renderList());
+      loadAllImagesFromIDB().then(() => migrateLegacyImagesToIDB()).then(() => { if (state.prefs.autoCleanImages) cleanupArchivedImages(false); renderAll(); });
     });
   </script>
 </body>
