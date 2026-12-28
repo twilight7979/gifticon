@@ -26,77 +26,393 @@
     body {
       font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
       letter-spacing: -0.015em;
-      background-color: #fff7f9;
+      background-color: #faf7f8;
       background-image:
-        radial-gradient(at 0% 0%, rgba(251, 207, 232, 0.48) 0px, transparent 48%),
-        radial-gradient(at 100% 0%, rgba(254, 205, 211, 0.45) 0px, transparent 44%),
-        radial-gradient(at 100% 100%, rgba(224, 242, 254, 0.36) 0px, transparent 45%),
-        radial-gradient(at 0% 100%, rgba(252, 231, 243, 0.4) 0px, transparent 48%);
+        radial-gradient(at 0% 0%, rgba(252, 231, 243, 0.42) 0px, transparent 42%),
+        radial-gradient(at 100% 0%, rgba(255, 228, 230, 0.34) 0px, transparent 40%);
       background-attachment: fixed;
+      color: #0f172a;
     }
     header {
-      background: rgba(255, 255, 255, 0.78) !important;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: rgba(226, 232, 240, 0.8) !important;
     }
     .kpi-card {
       position: relative;
       overflow: hidden;
-      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
     }
     .kpi-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px -8px rgba(244, 63, 94, 0.18);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.14);
     }
     #items-container article {
-      border-radius: 1.125rem;
-      border-color: rgba(251, 207, 232, 0.65);
-      box-shadow: 0 3px 12px -4px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(244, 63, 94, 0.04);
-      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+      border-radius: 1rem;
+      border-color: rgba(226, 232, 240, 0.9);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
     }
     #items-container article:hover {
-      transform: translateY(-2px);
-      border-color: rgba(244, 114, 182, 0.55);
-      box-shadow: 0 12px 26px -10px rgba(244, 63, 94, 0.18), 0 2px 6px rgba(15, 23, 42, 0.04);
+      transform: translateY(-1px);
+      border-color: rgba(244, 114, 182, 0.42);
+      box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.14);
     }
     #panel-list, #panel-analytics > div, #panel-settings > div {
       border-radius: 1.25rem;
-      border-color: rgba(254, 205, 211, 0.75);
-      box-shadow: 0 8px 28px -12px rgba(244, 63, 94, 0.12), 0 1px 3px rgba(15, 23, 42, 0.03);
+      border-color: rgba(226, 232, 240, 0.85);
+      box-shadow: 0 4px 20px -12px rgba(15, 23, 42, 0.08);
     }
     @keyframes modalPop {
-      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     [id$="-modal"]:not(.hidden) > div {
-      animation: modalPop 200ms cubic-bezier(0.22, 1, 0.36, 1);
-      border-radius: 1.5rem;
-      border-color: rgba(254, 205, 211, 0.75);
-      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.22), 0 4px 16px rgba(244, 63, 94, 0.08);
+      animation: modalPop 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 1.25rem;
+      border-color: rgba(226, 232, 240, 0.9);
+      box-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.22);
     }
     #btn-open-add, #btn-fab-add {
-      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 52%, #ec4899 100%) !important;
-      box-shadow: 0 6px 16px -4px rgba(244, 63, 94, 0.45);
+      background: #e11d48 !important;
+      box-shadow: 0 4px 12px -4px rgba(225, 29, 72, 0.35);
     }
     #btn-open-add:hover, #btn-fab-add:hover {
-      filter: brightness(1.04);
+      background: #be123c !important;
       transform: translateY(-1px);
     }
     #btn-open-batch {
-      background: linear-gradient(135deg, #fff1f2 0%, #fce7f3 100%) !important;
-      border-color: rgba(244, 114, 182, 0.4) !important;
+      background: #fff1f2 !important;
+      border-color: #fecdd3 !important;
       color: #be123c !important;
     }
     .status-tab.bg-slate-900 {
-      background: linear-gradient(135deg, #fb7185 0%, #ec4899 100%) !important;
-      color: #fff !important;
-      box-shadow: 0 4px 12px -2px rgba(244, 63, 94, 0.38);
+      background: #1e293b !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
     }
     #urgent-expiry-banner {
-      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
-      border-color: #fda4af !important;
-      box-shadow: 0 6px 18px -8px rgba(244, 63, 94, 0.25);
+      background: #fff5f6 !important;
+      border-color: #fecdd3 !important;
+      box-shadow: 0 2px 10px -6px rgba(225, 29, 72, 0.16);
     }
+
+    /* ===== Multi-Theme Support (Calm & Refined) ===== */
+    html[data-theme="lavender"] body {
+      background-color: #f8f7fc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(233, 213, 255, 0.38) 0px, transparent 42%),
+        radial-gradient(at 100% 0%, rgba(224, 231, 255, 0.34) 0px, transparent 40%);
+    }
+    html[data-theme="lavender"] #btn-open-add,
+    html[data-theme="lavender"] #btn-fab-add {
+      background: #7c3aed !important;
+      box-shadow: 0 4px 12px -4px rgba(124, 58, 237, 0.34);
+    }
+    html[data-theme="lavender"] #btn-open-batch {
+      background: #f5f3ff !important;
+      border-color: #ddd6fe !important;
+      color: #6d28d9 !important;
+    }
+    html[data-theme="lavender"] #kpi-realized-card {
+      border-color: #ddd6fe !important;
+    }
+    html[data-theme="lavender"] #kpi-sold-rate-badge {
+      background: #f5f3ff !important;
+      color: #6d28d9 !important;
+      border-color: #ddd6fe !important;
+    }
+
+    html[data-theme="mint"] body {
+      background-color: #f5fbf9;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(209, 250, 229, 0.38) 0px, transparent 42%),
+        radial-gradient(at 100% 0%, rgba(204, 251, 241, 0.32) 0px, transparent 40%);
+    }
+    html[data-theme="mint"] #btn-open-add,
+    html[data-theme="mint"] #btn-fab-add {
+      background: #059669 !important;
+      box-shadow: 0 4px 12px -4px rgba(5, 150, 105, 0.34);
+    }
+    html[data-theme="mint"] #btn-open-batch {
+      background: #ecfdf5 !important;
+      border-color: #a7f3d0 !important;
+      color: #047857 !important;
+    }
+    html[data-theme="mint"] #kpi-realized-card {
+      border-color: #a7f3d0 !important;
+    }
+    html[data-theme="mint"] #kpi-sold-rate-badge {
+      background: #ecfdf5 !important;
+      color: #047857 !important;
+      border-color: #a7f3d0 !important;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+    }
+    html[data-theme="dark"] body {
+      background-color: #0b1120;
+      background-image: none;
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] header {
+      background: rgba(15, 23, 42, 0.9) !important;
+      border-bottom-color: rgba(51, 65, 85, 0.8) !important;
+    }
+    html[data-theme="dark"] .bg-white,
+    html[data-theme="dark"] #panel-list,
+    html[data-theme="dark"] #panel-analytics > div,
+    html[data-theme="dark"] #panel-settings > div,
+    html[data-theme="dark"] #items-container article,
+    html[data-theme="dark"] [id$="-modal"] > div,
+    html[data-theme="dark"] #kpi-unused-card,
+    html[data-theme="dark"] #kpi-expiring-card,
+    html[data-theme="dark"] #kpi-total-card,
+    html[data-theme="dark"] #kpi-used-card,
+    html[data-theme="dark"] #kpi-realized-card {
+      background-color: #131c31 !important;
+      background-image: none !important;
+      border-color: rgba(71, 85, 105, 0.55) !important;
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] #kpi-realized-card {
+      border-color: rgba(244, 63, 94, 0.38) !important;
+    }
+    html[data-theme="dark"] #kpi-sold-amount {
+      color: #f8fafc !important;
+    }
+    html[data-theme="dark"] #kpi-sold-rate-badge {
+      background: rgba(244, 63, 94, 0.16) !important;
+      color: #fda4af !important;
+      border-color: rgba(244, 63, 94, 0.3) !important;
+    }
+    html[data-theme="dark"] .bg-slate-50,
+    html[data-theme="dark"] .bg-slate-50\/70,
+    html[data-theme="dark"] .bg-slate-50\/80,
+    html[data-theme="dark"] .bg-slate-100 {
+      background-color: #0f172a !important;
+      border-color: rgba(71, 85, 105, 0.55) !important;
+    }
+    html[data-theme="dark"] .text-slate-900,
+    html[data-theme="dark"] .text-slate-800,
+    html[data-theme="dark"] .text-sky-900 {
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] .text-slate-700,
+    html[data-theme="dark"] .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html[data-theme="dark"] .text-slate-500,
+    html[data-theme="dark"] .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] textarea {
+      background-color: #0f172a !important;
+      border-color: #475569 !important;
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] .border-slate-100,
+    html[data-theme="dark"] .border-slate-200,
+    html[data-theme="dark"] .border-rose-100 {
+      border-color: rgba(71, 85, 105, 0.55) !important;
+    }
+    html[data-theme="dark"] #pay-code-box {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] #pay-code-text {
+      color: #0f172a !important;
+    }
+    html[data-theme="dark"] #btn-open-batch {
+      background: rgba(244, 63, 94, 0.14) !important;
+      border-color: rgba(251, 113, 133, 0.3) !important;
+      color: #fda4af !important;
+    }
+    html[data-theme="dark"] table thead th {
+      background-color: #0f172a !important;
+      color: #cbd5e1 !important;
+    }
+    html[data-theme="dark"] tr:hover {
+      background-color: rgba(51, 65, 85, 0.3) !important;
+    }
+    html[data-theme="dark"] #outing-strip {
+      background: #131c31 !important;
+      border-color: rgba(129, 140, 248, 0.3) !important;
+    }
+    html[data-theme="dark"] #outing-strip-text {
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .status-tab.bg-slate-900 {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    .theme-swatch-btn.active {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #e11d48;
+    }
+    html[data-theme="lavender"] .theme-swatch-btn.active {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #7c3aed;
+    }
+    html[data-theme="mint"] .theme-swatch-btn.active {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #059669;
+    }
+    html[data-theme="dark"] .theme-swatch-btn.active {
+      box-shadow: 0 0 0 2px #131c31, 0 0 0 4px #fb7185;
+    }
+
+
+    /* Complete Dark Mode Text & Surface Contrast Fix */
+    html[data-theme="dark"] .bg-slate-200 {
+      background-color: #1e293b !important;
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .bg-slate-50\/30,
+    html[data-theme="dark"] .bg-slate-50\/40,
+    html[data-theme="dark"] .bg-slate-50\/50,
+    html[data-theme="dark"] .bg-slate-100\/60,
+    html[data-theme="dark"] .bg-slate-100\/80 {
+      background-color: rgba(15, 23, 42, 0.72) !important;
+    }
+    html[data-theme="dark"] .bg-rose-50,
+    html[data-theme="dark"] .bg-rose-50\/25,
+    html[data-theme="dark"] .bg-rose-50\/40,
+    html[data-theme="dark"] .bg-rose-50\/60,
+    html[data-theme="dark"] .bg-rose-50\/90,
+    html[data-theme="dark"] .bg-rose-100,
+    html[data-theme="dark"] .bg-pink-50,
+    html[data-theme="dark"] #urgent-expiry-banner {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+      border-color: rgba(251, 113, 133, 0.35) !important;
+    }
+    html[data-theme="dark"] .bg-sky-50,
+    html[data-theme="dark"] .bg-sky-100 {
+      background-color: rgba(14, 165, 233, 0.16) !important;
+      border-color: rgba(56, 189, 248, 0.32) !important;
+    }
+    html[data-theme="dark"] .bg-amber-50,
+    html[data-theme="dark"] .bg-amber-50\/20,
+    html[data-theme="dark"] .bg-amber-100,
+    html[data-theme="dark"] .bg-orange-50 {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+      border-color: rgba(251, 191, 36, 0.32) !important;
+    }
+    html[data-theme="dark"] .bg-indigo-50,
+    html[data-theme="dark"] .bg-indigo-50\/25,
+    html[data-theme="dark"] .bg-indigo-50\/70,
+    html[data-theme="dark"] .bg-indigo-100,
+    html[data-theme="dark"] .bg-indigo-100\/80,
+    html[data-theme="dark"] .bg-indigo-200\/80 {
+      background-color: rgba(99, 102, 241, 0.2) !important;
+      border-color: rgba(129, 140, 248, 0.36) !important;
+    }
+    html[data-theme="dark"] .bg-violet-50,
+    html[data-theme="dark"] .bg-violet-50\/25,
+    html[data-theme="dark"] .bg-violet-50\/80,
+    html[data-theme="dark"] .bg-violet-100 {
+      background-color: rgba(139, 92, 246, 0.2) !important;
+      border-color: rgba(167, 139, 250, 0.36) !important;
+    }
+    html[data-theme="dark"] .bg-emerald-50,
+    html[data-theme="dark"] .bg-emerald-100\/70 {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+      border-color: rgba(52, 211, 153, 0.32) !important;
+    }
+    /* High-contrast readable colored text in Dark Mode */
+    html[data-theme="dark"] .text-rose-600,
+    html[data-theme="dark"] .text-rose-700,
+    html[data-theme="dark"] .text-rose-800,
+    html[data-theme="dark"] .text-pink-700 {
+      color: #fda4af !important;
+    }
+    html[data-theme="dark"] .text-sky-600,
+    html[data-theme="dark"] .text-sky-700,
+    html[data-theme="dark"] .text-sky-800 {
+      color: #7dd3fc !important;
+    }
+    html[data-theme="dark"] .text-amber-600,
+    html[data-theme="dark"] .text-amber-700,
+    html[data-theme="dark"] .text-amber-800,
+    html[data-theme="dark"] .text-orange-700 {
+      color: #fcd34d !important;
+    }
+    html[data-theme="dark"] .text-indigo-600,
+    html[data-theme="dark"] .text-indigo-700 {
+      color: #a5b4fc !important;
+    }
+    html[data-theme="dark"] .text-violet-600,
+    html[data-theme="dark"] .text-violet-700 {
+      color: #c4b5fd !important;
+    }
+    html[data-theme="dark"] .text-emerald-700 {
+      color: #6ee7b7 !important;
+    }
+    /* Keep hover states visible */
+    html[data-theme="dark"] button:hover.bg-slate-100,
+    html[data-theme="dark"] button.hover\:bg-slate-100:hover,
+    html[data-theme="dark"] button.hover\:bg-slate-200:hover {
+      background-color: #1e293b !important;
+    }
+    html[data-theme="dark"] input::placeholder,
+    html[data-theme="dark"] textarea::placeholder {
+      color: #64748b !important;
+    }
+    /* Keep Theme Swatch Preview Buttons Readable in Dark Mode */
+    html[data-theme="dark"] .theme-swatch-btn[data-theme-choice="pink"] {
+      background: linear-gradient(to right, #fff1f2, #fce7f3) !important;
+      color: #be123c !important;
+      border-color: #fecdd3 !important;
+    }
+    html[data-theme="dark"] .theme-swatch-btn[data-theme-choice="lavender"] {
+      background: linear-gradient(to right, #f5f3ff, #f3e8ff) !important;
+      color: #6d28d9 !important;
+      border-color: #ddd6fe !important;
+    }
+    html[data-theme="dark"] .theme-swatch-btn[data-theme-choice="mint"] {
+      background: linear-gradient(to right, #ecfdf5, #f0fdfa) !important;
+      color: #047857 !important;
+      border-color: #a7f3d0 !important;
+    }
+    /* Keep Barcode Scanner Box strictly high-contrast black on white */
+    html[data-theme="dark"] #pay-code-box,
+    html[data-theme="dark"] #pay-image-wrap {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] #pay-code-text {
+      color: #0f172a !important;
+    }
+    /* Calendar border lines subtle in dark mode */
+    html[data-theme="dark"] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: rgba(71, 85, 105, 0.45) !important;
+    }
+    html[data-theme="dark"] .border-t,
+    html[data-theme="dark"] .border-b,
+    html[data-theme="dark"] .border-l {
+      border-color: rgba(71, 85, 105, 0.45) !important;
+    }
+    /* Active mode pill buttons inside pay modal */
+    html[data-theme="dark"] #btn-pay-mode-img.bg-white,
+    html[data-theme="dark"] #btn-pay-mode-code.bg-white {
+      background-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    /* Keep white text on solid accent buttons crisp */
+    html[data-theme="dark"] .bg-rose-500,
+    html[data-theme="dark"] .bg-rose-600,
+    html[data-theme="dark"] .bg-indigo-600,
+    html[data-theme="dark"] .bg-amber-600,
+    html[data-theme="dark"] .bg-sky-600,
+    html[data-theme="dark"] .bg-emerald-600 {
+      color: #ffffff !important;
+    }
+    html[data-theme="dark"] .bg-slate-900 {
+      background-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
@@ -163,48 +479,73 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-4 space-y-3 sm:space-y-4">
-    <!-- Refined Pastel KPI Summary Strip -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-      <button id="kpi-unused-card" type="button" class="kpi-card w-full min-w-0 text-left bg-gradient-to-br from-white via-white to-sky-50/85 rounded-2xl px-4 py-3.5 border border-sky-100 shadow-[0_4px_16px_-8px_rgba(14,165,233,0.22)] flex flex-col justify-between gap-1.5">
-        <div class="flex items-center justify-between gap-2 w-full">
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-700/80">
-            <span class="w-5 h-5 rounded-lg bg-sky-100 text-sky-600 inline-flex items-center justify-center"><i data-lucide="wallet" class="w-3 h-3"></i></span>
-            <span>미사용 잔액</span>
+    <!-- Refined Clean KPI Summary Strip (Calm White Surfaces + Larger Cashout) -->
+    <section class="space-y-2.5 sm:space-y-3">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+        <button id="kpi-unused-card" type="button" class="kpi-card w-full min-w-0 text-left bg-white rounded-2xl px-4 py-3.5 border border-slate-200/85 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+              <span class="w-5 h-5 rounded-md bg-sky-50 text-sky-600 inline-flex items-center justify-center"><i data-lucide="wallet" class="w-3 h-3"></i></span>
+              <span>미사용 잔액</span>
+            </div>
+            <span id="kpi-unused-count" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0 tabular-nums">0건</span>
           </div>
-          <span id="kpi-unused-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100/90 text-sky-700 shrink-0">0건</span>
-        </div>
-        <div id="kpi-unused-amount" class="text-lg sm:text-xl font-extrabold text-sky-900 tabular-nums tracking-tight truncate">0원</div>
-      </button>
+          <div id="kpi-unused-amount" class="text-lg sm:text-xl font-bold text-slate-900 tabular-nums tracking-tight truncate">0원</div>
+        </button>
 
-      <button id="kpi-expiring-card" type="button" class="kpi-card w-full min-w-0 text-left bg-gradient-to-br from-white via-white to-amber-50/85 rounded-2xl px-4 py-3.5 border border-amber-100 shadow-[0_4px_16px_-8px_rgba(245,158,11,0.25)] flex flex-col justify-between gap-1.5">
-        <div class="flex items-center justify-between gap-2 w-full">
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-700/85 min-w-0">
-            <span class="w-5 h-5 rounded-lg bg-amber-100 text-amber-600 inline-flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-3 h-3"></i></span>
-            <span id="kpi-expiring-label" class="truncate">만료 임박 (7일 내)</span>
+        <button id="kpi-expiring-card" type="button" class="kpi-card w-full min-w-0 text-left bg-white rounded-2xl px-4 py-3.5 border border-slate-200/85 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 min-w-0">
+              <span class="w-5 h-5 rounded-md bg-amber-50 text-amber-600 inline-flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-3 h-3"></i></span>
+              <span id="kpi-expiring-label" class="truncate">만료 임박 (7일 내)</span>
+            </div>
+            <span id="kpi-expiring-count" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 shrink-0 tabular-nums">0건</span>
           </div>
-          <span id="kpi-expiring-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100/90 text-amber-700 shrink-0">0건</span>
-        </div>
-        <div id="kpi-expiring-amount" class="text-lg sm:text-xl font-extrabold text-amber-700 tabular-nums tracking-tight truncate">0원</div>
-      </button>
+          <div id="kpi-expiring-amount" class="text-lg sm:text-xl font-bold text-amber-700 tabular-nums tracking-tight truncate">0원</div>
+        </button>
 
-      <div class="kpi-card w-full min-w-0 bg-gradient-to-br from-white via-white to-rose-50/80 rounded-2xl px-4 py-3.5 border border-rose-100 shadow-[0_4px_16px_-8px_rgba(244,63,94,0.18)] flex flex-col justify-between gap-1.5">
-        <div class="flex items-center justify-between gap-2 w-full">
-          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
-            <span class="w-5 h-5 rounded-lg bg-rose-100 text-rose-500 inline-flex items-center justify-center"><i data-lucide="sparkles" class="w-3 h-3"></i></span>
-            <span>총 누적 부수입</span>
+        <div id="kpi-total-card" class="kpi-card col-span-2 sm:col-span-1 w-full min-w-0 bg-white rounded-2xl px-4 py-3.5 border border-slate-200/85 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+              <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 inline-flex items-center justify-center"><i data-lucide="sparkles" class="w-3 h-3"></i></span>
+              <span>총 누적 부수입</span>
+            </div>
+            <span id="kpi-total-count" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0 tabular-nums">0건</span>
           </div>
-          <span id="kpi-total-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100/80 text-rose-600 shrink-0">0건</span>
+          <div id="kpi-total-amount" class="text-lg sm:text-xl font-bold text-slate-900 tabular-nums tracking-tight truncate">0원</div>
         </div>
-        <div id="kpi-total-amount" class="text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums tracking-tight truncate">0원</div>
       </div>
 
-      <div class="kpi-card w-full min-w-0 bg-gradient-to-br from-rose-500 via-rose-500 to-pink-500 rounded-2xl px-4 py-3.5 border border-rose-400/50 shadow-[0_8px_22px_-8px_rgba(244,63,94,0.55)] flex flex-col justify-between gap-1 text-white">
-        <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-100">
-          <span class="w-5 h-5 rounded-lg bg-white/20 text-white inline-flex items-center justify-center"><i data-lucide="trending-up" class="w-3 h-3"></i></span>
-          <span>사용·현금화</span>
-        </div>
-        <div id="kpi-realized-amount" class="text-lg sm:text-xl font-extrabold text-white tabular-nums tracking-tight">0원</div>
-        <div id="kpi-realized-detail" class="text-[10px] font-medium text-rose-100 leading-snug break-words">사용 0<br/>판매 0</div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+        <button id="kpi-used-card" type="button" class="kpi-card w-full min-w-0 text-left bg-white rounded-2xl px-4 py-4 border border-slate-200/85 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.08)] flex flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+              <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 inline-flex items-center justify-center"><i data-lucide="check-circle-2" class="w-3 h-3"></i></span>
+              <span>사용 완료</span>
+            </div>
+            <span id="kpi-used-count" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0 tabular-nums">0건</span>
+          </div>
+          <div id="kpi-used-amount" class="text-xl font-bold text-slate-800 tabular-nums tracking-tight truncate">0원</div>
+          <div class="text-[11px] text-slate-400">직접 사용한 기프티콘</div>
+        </button>
+
+        <button id="kpi-realized-card" type="button" class="kpi-card sm:col-span-2 w-full min-w-0 text-left bg-white rounded-2xl px-5 py-4 border border-rose-200/80 shadow-[0_4px_18px_-10px_rgba(225,29,72,0.16)] flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600">
+              <span class="w-6 h-6 rounded-lg bg-rose-50 text-rose-500 inline-flex items-center justify-center"><i data-lucide="banknote" class="w-3.5 h-3.5"></i></span>
+              <span>현금화 (판매 수익)</span>
+            </div>
+            <span id="kpi-sold-count" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0 tabular-nums">0건</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-3 flex-wrap">
+            <div id="kpi-sold-amount" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums tracking-tight">0원</div>
+            <div id="kpi-sold-rate-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-100 tabular-nums"></div>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+            <span id="kpi-sold-detail">판매한 액면가 합계 0원</span>
+            <span class="text-slate-400 hidden sm:inline">클릭해 판매 내역 보기 →</span>
+          </div>
+        </button>
       </div>
     </section>
 
@@ -220,6 +561,22 @@
       </div>
     </div>
 
+    <!-- Military Outing / Leave Planner Strip -->
+    <div id="outing-strip" class="rounded-2xl border border-slate-200/85 bg-white px-4 py-2.5 flex items-center justify-between gap-2 flex-wrap shadow-[0_2px_10px_-6px_rgba(15,23,42,0.06)]">
+      <div class="flex items-center gap-2 min-w-0 flex-wrap">
+        <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-600 inline-flex items-center justify-center shrink-0">
+          <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
+        </span>
+        <div id="outing-strip-text" class="text-xs sm:text-sm font-semibold text-slate-700">다음 출타일을 설정하면 꼭 써야 할 기프티콘을 표시해 드려요.</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+        <button id="btn-outing-filter" type="button" class="hidden px-2.5 py-1 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors">대상 보기</button>
+        <button id="btn-outing-share" type="button" class="hidden px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-white border border-indigo-200 hover:bg-indigo-50 rounded-lg transition-colors">플랜 공유</button>
+        <button id="btn-outing-open" type="button" class="px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-100/80 hover:bg-indigo-200/80 rounded-lg transition-colors">출타일 설정</button>
+        <button id="btn-outing-clear" type="button" class="hidden px-2 py-1 text-xs font-medium text-slate-500 hover:text-rose-600 rounded-lg transition-colors">해제</button>
+      </div>
+    </div>
+
     <!-- View 1: Gifticon List -->
     <section id="panel-list" class="bg-white rounded-2xl p-3 sm:p-4 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] space-y-3">
       <!-- Status Tabs + View Toggle -->
@@ -228,6 +585,7 @@
           <button type="button" data-status="all" class="status-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">전체</button>
           <button type="button" data-status="unused" class="status-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">미사용</button>
           <button type="button" data-status="expiring" class="status-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">만료임박</button>
+          <button type="button" data-status="outing" class="status-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">출타필수</button>
           <button type="button" data-status="used" class="status-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">사용완료</button>
           <button type="button" data-status="sold" class="status-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">판매완료</button>
           <button type="button" data-status="expired" class="status-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">기간만료</button>
@@ -302,6 +660,9 @@
         </div>
         <div id="analytics-year-pills" class="flex items-center gap-1.5 flex-wrap"></div>
       </div>
+
+
+
 
       <!-- Cashout Rate Summary -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -406,6 +767,33 @@
           </div>
         </div>
       </div>
+      <!-- Theme Settings Card -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] space-y-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">컬러 테마 설정</h2>
+          <p class="text-xs text-slate-500 mt-0.5">취향에 맞는 컬러 테마를 선택하면 바로 적용되고 Google 드라이브에 동기화됩니다.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-theme-choice="pink" class="theme-swatch-btn flex items-center gap-2 px-3 py-2.5 rounded-xl border border-rose-200 bg-gradient-to-r from-rose-50 to-pink-50 text-xs font-semibold text-rose-700 transition-all">
+            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-rose-400 to-pink-500 shrink-0"></span>
+            <span>핑크 로즈</span>
+          </button>
+          <button type="button" data-theme-choice="lavender" class="theme-swatch-btn flex items-center gap-2 px-3 py-2.5 rounded-xl border border-violet-200 bg-gradient-to-r from-violet-50 to-purple-50 text-xs font-semibold text-violet-700 transition-all">
+            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-violet-400 to-purple-500 shrink-0"></span>
+            <span>라벤더</span>
+          </button>
+          <button type="button" data-theme-choice="mint" class="theme-swatch-btn flex items-center gap-2 px-3 py-2.5 rounded-xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 text-xs font-semibold text-emerald-700 transition-all">
+            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 shrink-0"></span>
+            <span>민트</span>
+          </button>
+          <button type="button" data-theme-choice="dark" class="theme-swatch-btn flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-600 bg-gradient-to-r from-slate-800 to-slate-900 text-xs font-semibold text-slate-100 transition-all">
+            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-slate-600 to-rose-500 shrink-0"></span>
+            <span>다크 모드</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Expiry Threshold Settings Card -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] space-y-3">
         <div class="flex items-start justify-between gap-3 flex-wrap">
@@ -700,10 +1088,19 @@
 
   <!-- Pay / Barcode Show Modal -->
   <div id="pay-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-slate-200 p-5 space-y-4 text-center">
-      <div class="flex items-center justify-between">
-        <span id="pay-category-badge" class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700"></span>
-        <button id="btn-close-pay" type="button" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg">
+    <div id="pay-modal-card" class="bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-slate-200 p-5 space-y-3.5 text-center select-none">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0"><span id="pay-category-badge" class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 truncate"></span><span id="pay-outing-badge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0"></span></div>
+        <div id="pay-sibling-nav" class="hidden inline-flex items-center gap-1 shrink-0">
+          <button id="btn-pay-prev" type="button" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 inline-flex items-center justify-center" title="이전 기프티콘 (←)">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <span id="pay-sibling-counter" class="text-[11px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full tabular-nums">1 / 1</span>
+          <button id="btn-pay-next" type="button" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 inline-flex items-center justify-center" title="다음 기프티콘 (→)">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <button id="btn-close-pay" type="button" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -714,14 +1111,20 @@
         <p id="pay-item-expiry" class="text-xs text-slate-500 mt-1"></p>
       </div>
 
+      <div id="pay-barcode-mode-bar" class="hidden flex items-center justify-center gap-1 p-1 bg-slate-100 rounded-xl w-fit mx-auto">
+        <button id="btn-pay-mode-img" type="button" class="px-3 py-1 text-[11px] font-semibold rounded-lg bg-white text-slate-900 shadow-xs transition-all">원본 이미지</button>
+        <button id="btn-pay-mode-code" type="button" class="px-3 py-1 text-[11px] font-semibold rounded-lg text-slate-500 transition-all">스캔 바코드</button>
+      </div>
+
       <div id="pay-image-wrap" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2">
         <img id="pay-image-img" src="" alt="기프티콘 바코드 이미지" class="max-h-72 w-auto mx-auto rounded-lg object-contain" />
       </div>
 
-      <div id="pay-code-box" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-        <div id="pay-barcode-bars" class="h-14 flex items-stretch justify-center gap-[2px] px-2" aria-hidden="true"></div>
+      <div id="pay-code-box" class="bg-white border border-slate-200 rounded-xl p-4 space-y-2 shadow-inner">
+        <div id="pay-barcode-bars" class="w-full flex items-center justify-center overflow-hidden bg-white rounded-md py-1" aria-label="Code128 바코드"></div>
         <div id="pay-code-text" class="font-mono text-lg font-bold tracking-wider text-slate-900 select-all"></div>
       </div>
+      <p id="pay-swipe-hint" class="hidden text-[10px] text-slate-400 -mt-2">좌우로 스와이프해 같은 사용처 기프티콘을 연속으로 사용할 수 있어요</p>
 
       <p id="pay-item-memo" class="text-xs text-slate-500"></p>
 
@@ -855,6 +1258,71 @@
         <button id="btn-confirm-cancel" type="button" class="px-3.5 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">취소</button>
         <button id="btn-confirm-ok" type="button" class="px-3.5 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg">확인</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Outing / Leave Date Modal -->
+  <div id="outing-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl border border-indigo-100 p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-600 inline-flex items-center justify-center">
+            <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+          </span>
+          <h3 class="text-base font-bold text-slate-900">다음 출타일 설정</h3>
+        </div>
+        <button id="btn-close-outing" type="button" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500">출타일 전 만료되는 쿠폰은 <span class="font-semibold text-amber-700">출타 전 만료</span>, 출타 기간 중 만료되는 쿠폰은 <span class="font-semibold text-indigo-700">출타 필수</span>로 표시됩니다.</p>
+      <form id="outing-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">출타 종류</label>
+          <div class="flex gap-1.5 flex-wrap mb-1.5">
+            <button type="button" data-outing-preset="외출" class="outing-preset-btn px-2 py-1 text-[11px] font-medium bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 rounded-lg">외출</button>
+            <button type="button" data-outing-preset="외박" class="outing-preset-btn px-2 py-1 text-[11px] font-medium bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 rounded-lg">외박</button>
+            <button type="button" data-outing-preset="정기휴가" class="outing-preset-btn px-2 py-1 text-[11px] font-medium bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 rounded-lg">정기휴가</button>
+            <button type="button" data-outing-preset="포상휴가" class="outing-preset-btn px-2 py-1 text-[11px] font-medium bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 rounded-lg">포상휴가</button>
+          </div>
+          <input id="outing-label-input" type="text" placeholder="예: 정기휴가 (비워두면 '다음 출타')" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400/30 focus:border-indigo-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="outing-start-input" class="block text-xs font-semibold text-slate-700 mb-1">출타 시작일 *</label>
+            <input id="outing-start-input" type="date" required class="w-full px-2.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400/30 focus:border-indigo-400" />
+          </div>
+          <div>
+            <label for="outing-end-input" class="block text-xs font-semibold text-slate-700 mb-1">복귀일 (선택)</label>
+            <input id="outing-end-input" type="date" class="w-full px-2.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400/30 focus:border-indigo-400" />
+          </div>
+        </div>
+        <div class="border-t border-slate-100 pt-3 space-y-2.5">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="outing-buffer-input" class="text-xs font-semibold text-slate-700">복귀 후 여유일 (미리 사용 기준)</label>
+              <span class="text-[10px] text-slate-400">다음 출타 전 만료 방지</span>
+            </div>
+            <div class="flex gap-1 flex-wrap mb-1.5">
+              <button type="button" data-buffer-preset="0" class="outing-buffer-btn px-2 py-0.5 text-[10px] font-medium bg-slate-100 hover:bg-violet-100 hover:text-violet-700 rounded-md">사용 안 함</button>
+              <button type="button" data-buffer-preset="7" class="outing-buffer-btn px-2 py-0.5 text-[10px] font-medium bg-slate-100 hover:bg-violet-100 hover:text-violet-700 rounded-md">+7일</button>
+              <button type="button" data-buffer-preset="14" class="outing-buffer-btn px-2 py-0.5 text-[10px] font-medium bg-slate-100 hover:bg-violet-100 hover:text-violet-700 rounded-md">+14일</button>
+              <button type="button" data-buffer-preset="21" class="outing-buffer-btn px-2 py-0.5 text-[10px] font-medium bg-slate-100 hover:bg-violet-100 hover:text-violet-700 rounded-md">+21일</button>
+              <button type="button" data-buffer-preset="30" class="outing-buffer-btn px-2 py-0.5 text-[10px] font-medium bg-slate-100 hover:bg-violet-100 hover:text-violet-700 rounded-md">+30일</button>
+            </div>
+            <input id="outing-buffer-input" type="number" inputmode="numeric" min="0" max="90" step="1" placeholder="0" class="w-full px-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-400/30 focus:border-violet-400" />
+          </div>
+          <div>
+            <label for="outing-second-start-input" class="block text-xs font-semibold text-slate-700 mb-1">다음다음 출타일 (선택 · 입력 시 여유일보다 우선)</label>
+            <input id="outing-second-start-input" type="date" class="w-full px-2.5 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-violet-400/30 focus:border-violet-400" />
+          </div>
+          <p id="outing-preview-text" class="text-[11px] font-medium text-violet-700 bg-violet-50/80 border border-violet-100 rounded-lg px-2.5 py-1.5 hidden"></p>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="btn-cancel-outing" type="button" class="px-3.5 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">취소</button>
+          <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">저장하기</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1683,20 +2151,51 @@
       return true;
     }
 
+    const VALID_THEMES = ['pink', 'lavender', 'mint', 'dark'];
+
+    function normalizePrefs(p) {
+      const exp = Math.min(60, Math.max(1, parseInt(p?.expiringDays ?? 7, 10) || 7));
+      const urg = Math.min(30, Math.max(0, Number.isFinite(Number(p?.urgentDays)) ? parseInt(p.urgentDays, 10) : 3));
+      const autoClean = p?.autoCleanImages !== false;
+      const cleanDays = Math.min(365, Math.max(7, parseInt(p?.cleanAfterDays ?? 30, 10) || 30));
+      const theme = VALID_THEMES.includes(p?.theme) ? p.theme : 'pink';
+      const nextOutingStart = (typeof p?.nextOutingStart === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.nextOutingStart)) ? p.nextOutingStart : '';
+      let nextOutingEnd = (typeof p?.nextOutingEnd === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.nextOutingEnd)) ? p.nextOutingEnd : '';
+      if (nextOutingStart && nextOutingEnd && nextOutingEnd < nextOutingStart) nextOutingEnd = nextOutingStart;
+      const nextOutingLabel = typeof p?.nextOutingLabel === 'string' ? p.nextOutingLabel.trim().slice(0, 20) : '';
+      const outingBufferDays = Math.min(90, Math.max(0, parseInt(p?.outingBufferDays ?? 0, 10) || 0));
+      let secondOutingStart = (typeof p?.secondOutingStart === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.secondOutingStart)) ? p.secondOutingStart : '';
+      const effEnd = nextOutingEnd || nextOutingStart;
+      if (effEnd && secondOutingStart && secondOutingStart <= effEnd) secondOutingStart = '';
+      return { expiringDays: exp, urgentDays: urg, autoCleanImages: autoClean, cleanAfterDays: cleanDays, theme, nextOutingStart, nextOutingEnd, nextOutingLabel, outingBufferDays, secondOutingStart };
+    }
+
+    function applyTheme(theme) {
+      const t = VALID_THEMES.includes(theme) ? theme : 'pink';
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeChoice === t);
+      });
+      const themeColors = { pink: '#f43f5e', lavender: '#8b5cf6', mint: '#10b981', dark: '#0f172a' };
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', themeColors[t] || '#f43f5e');
+      if (window.Chart) {
+        Chart.defaults.color = t === 'dark' ? '#cbd5e1' : '#475569';
+        Chart.defaults.borderColor = t === 'dark' ? 'rgba(71, 85, 105, 0.45)' : 'rgba(226, 232, 240, 0.8)';
+      }
+    }
+
     function loadPrefs() {
       try {
         const raw = localStorage.getItem(PREFS_STORAGE_KEY);
         if (raw) {
-          const p = JSON.parse(raw);
-          const exp = Math.min(60, Math.max(1, parseInt(p?.expiringDays ?? 7, 10) || 7));
-          const urg = Math.min(30, Math.max(0, Number.isFinite(Number(p?.urgentDays)) ? parseInt(p.urgentDays, 10) : 3));
-          const autoClean = p?.autoCleanImages !== false;
-          const cleanDays = Math.min(365, Math.max(7, parseInt(p?.cleanAfterDays ?? 30, 10) || 30));
-          state.prefs = { expiringDays: exp, urgentDays: urg, autoCleanImages: autoClean, cleanAfterDays: cleanDays };
+          state.prefs = normalizePrefs(JSON.parse(raw));
+          applyTheme(state.prefs.theme);
           return;
         }
       } catch (e) {}
-      state.prefs = { expiringDays: 7, urgentDays: 3, autoCleanImages: true, cleanAfterDays: 30 };
+      state.prefs = normalizePrefs({});
+      applyTheme(state.prefs.theme);
     }
 
     function savePrefs(skipSync = false) {
@@ -2019,9 +2518,8 @@ ${payload}
           if (hasLocalOnly) scheduleDriveSync();
         }
         if (data.prefs && typeof data.prefs === 'object') {
-          const exp = Math.min(60, Math.max(1, parseInt(data.prefs.expiringDays ?? 7, 10) || 7));
-          const urg = Math.min(30, Math.max(0, Number.isFinite(Number(data.prefs.urgentDays)) ? parseInt(data.prefs.urgentDays, 10) : 3));
-          state.prefs = { expiringDays: exp, urgentDays: urg };
+          state.prefs = normalizePrefs({ ...state.prefs, ...data.prefs });
+          applyTheme(state.prefs.theme);
           savePrefs(true);
         }
 
@@ -2251,6 +2749,196 @@ ${payload}
         if (diff !== null && diff < 0) return 'expired';
       }
       return item.status;
+    }
+
+    function addDaysToIso(isoStr, days) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '';
+      const [y, mo, d] = isoStr.split('-').map(Number);
+      const dt = new Date(y, mo - 1, d);
+      dt.setDate(dt.getDate() + days);
+      return formatDateStr(dt);
+    }
+
+    function getOutingCutoffInfo() {
+      const start = state.prefs.nextOutingStart;
+      if (!start) return { start: '', end: '', cutoff: '', mode: '' };
+      const end = state.prefs.nextOutingEnd || start;
+      const second = state.prefs.secondOutingStart;
+      const buf = state.prefs.outingBufferDays || 0;
+      if (second && second > end) {
+        return { start, end, cutoff: addDaysToIso(second, -1), mode: 'second', secondStart: second };
+      }
+      if (buf > 0) {
+        return { start, end, cutoff: addDaysToIso(end, buf), mode: 'buffer', bufferDays: buf };
+      }
+      return { start, end, cutoff: '', mode: '' };
+    }
+
+    function getOutingStatus(item) {
+      const { start, end, cutoff } = getOutingCutoffInfo();
+      if (!start || !item || item.archived || getEffectiveStatus(item) !== 'unused') return null;
+      const exp = item.expiryDate || '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(exp)) return null;
+      if (exp < start) return 'before-outing';
+      if (exp <= end) return 'must-use';
+      if (cutoff && exp <= cutoff) return 'use-early';
+      return null;
+    }
+
+    function getOutingBadgeHtml(item) {
+      const st = getOutingStatus(item);
+      if (st === 'must-use') {
+        return '<span class="inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-indigo-100 text-indigo-700 border border-indigo-200">출타 필수</span>';
+      }
+      if (st === 'use-early') {
+        return '<span class="inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-violet-100 text-violet-700 border border-violet-200">미리 사용</span>';
+      }
+      if (st === 'before-outing') {
+        return '<span class="inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-rose-100 text-rose-700 border border-rose-200">출타 전 만료</span>';
+      }
+      return '';
+    }
+
+    function renderOutingStrip() {
+      const textEl = document.getElementById('outing-strip-text');
+      const filterBtn = document.getElementById('btn-outing-filter');
+      const shareBtn = document.getElementById('btn-outing-share');
+      const openBtn = document.getElementById('btn-outing-open');
+      const clearBtn = document.getElementById('btn-outing-clear');
+      if (!textEl) return;
+
+      const info = getOutingCutoffInfo();
+      if (!info.start) {
+        textEl.innerHTML = '다음 출타일을 설정하면 <span class="text-indigo-600 font-bold">출타 필수</span> · <span class="text-violet-600 font-bold">미리 사용</span> · <span class="text-rose-600 font-bold">출타 전 만료</span> 기프티콘을 바로 표시해 드려요.';
+        filterBtn.classList.add('hidden');
+        if (shareBtn) shareBtn.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        openBtn.textContent = '출타일 설정';
+        return;
+      }
+
+      const label = state.prefs.nextOutingLabel || '다음 출타';
+      const dLeft = getDaysLeft(info.start);
+      const dText = dLeft === null ? '' : dLeft === 0 ? 'D-Day' : dLeft > 0 ? `D-${dLeft}` : '진행중/경과';
+      const rangeText = info.end && info.end !== info.start ? `${info.start} ~ ${info.end.slice(5)}` : info.start;
+
+      const unused = state.items.filter(i => !i.archived && getEffectiveStatus(i) === 'unused');
+      const mustItems = unused.filter(i => getOutingStatus(i) === 'must-use');
+      const earlyItems = unused.filter(i => getOutingStatus(i) === 'use-early');
+      const beforeItems = unused.filter(i => getOutingStatus(i) === 'before-outing');
+      const totalCount = mustItems.length + earlyItems.length + beforeItems.length;
+      const totalAmt = [...mustItems, ...earlyItems, ...beforeItems].reduce((s, i) => s + getRemainingAmount(i), 0);
+
+      const parts = [];
+      if (mustItems.length > 0) parts.push(`<span class="text-indigo-700 font-bold">출타 필수 ${mustItems.length}건</span>`);
+      if (earlyItems.length > 0) parts.push(`<span class="text-violet-700 font-bold">미리 사용 ${earlyItems.length}건</span>`);
+      if (beforeItems.length > 0) parts.push(`<span class="text-rose-600 font-bold">출타 전 만료 ${beforeItems.length}건</span>`);
+
+      const cutoffNote = info.mode === 'second'
+        ? ` <span class="text-[11px] text-violet-600">(${info.secondStart.slice(5)} 전까지)</span>`
+        : info.mode === 'buffer'
+          ? ` <span class="text-[11px] text-violet-600">(복귀+${info.bufferDays}일)</span>`
+          : '';
+      const statusSummary = totalCount > 0
+        ? ` · ${parts.join(' · ')} <span class="text-slate-600 font-semibold">(합계 ${formatWon(totalAmt)})</span>`
+        : ' · 해당 기간 만료 기프티콘 없음';
+
+      textEl.innerHTML = `<span class="font-bold text-indigo-700">${escapeHtml(label)}</span> <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-indigo-100 text-indigo-700 tabular-nums mx-0.5">${dText}</span> <span class="text-slate-500 text-xs tabular-nums">(${rangeText})</span>${cutoffNote}${statusSummary}`;
+      filterBtn.classList.toggle('hidden', totalCount === 0);
+      if (shareBtn) shareBtn.classList.toggle('hidden', totalCount === 0);
+      clearBtn.classList.remove('hidden');
+      openBtn.textContent = '수정';
+    }
+
+    function shareOutingPlan() {
+      const info = getOutingCutoffInfo();
+      if (!info.start) return;
+      const label = state.prefs.nextOutingLabel || '다음 출타';
+      const rangeText = info.end && info.end !== info.start ? `${info.start} ~ ${info.end.slice(5)}` : info.start;
+      const unused = state.items.filter(i => !i.archived && getEffectiveStatus(i) === 'unused');
+      const groups = [
+        { key: 'before-outing', title: '[출타 전 만료 - 판매/양도 권장]' },
+        { key: 'must-use', title: '[이번 출타 필수 사용]' },
+        { key: 'use-early', title: `[미리 사용 - ${info.cutoff}까지 만료]` }
+      ];
+      const lines = [`[${label} 기프티콘 플랜] (${rangeText})`];
+      let grandCount = 0;
+      let grandSum = 0;
+
+      groups.forEach(g => {
+        const items = unused.filter(i => getOutingStatus(i) === g.key);
+        if (items.length === 0) return;
+        const merchMap = {};
+        let gSum = 0;
+        items.forEach(it => {
+          const m = getMerchant(it);
+          const amt = getRemainingAmount(it);
+          gSum += amt;
+          if (!merchMap[m]) merchMap[m] = { count: 0, sum: 0 };
+          merchMap[m].count += 1;
+          merchMap[m].sum += amt;
+        });
+        grandCount += items.length;
+        grandSum += gSum;
+        lines.push('', `${g.title} ${items.length}건 · ${formatWon(gSum)}`);
+        Object.entries(merchMap)
+          .sort((a, b) => b[1].sum - a[1].sum)
+          .forEach(([m, v]) => {
+            lines.push(`• ${m} ${v.count}장 (${formatWon(v.sum)})`);
+          });
+      });
+
+      if (grandCount === 0) {
+        showToast('공유할 출타 대상 기프티콘이 없습니다.');
+        return;
+      }
+      lines.push('', `총합: ${grandCount}건 / ${formatWon(grandSum)}`);
+      const text = lines.join('\n');
+      if (navigator.share) {
+        navigator.share({ title: `${label} 기프티콘 플랜`, text }).catch(() => copyText(text));
+      } else {
+        copyText(text);
+      }
+    }
+
+    function updateOutingModalPreview() {
+      const start = document.getElementById('outing-start-input').value.trim();
+      const endRaw = document.getElementById('outing-end-input').value.trim();
+      const end = endRaw && endRaw >= start ? endRaw : start;
+      const buf = Math.min(90, Math.max(0, parseInt(document.getElementById('outing-buffer-input').value || '0', 10) || 0));
+      const second = document.getElementById('outing-second-start-input').value.trim();
+      const el = document.getElementById('outing-preview-text');
+      if (!el) return;
+      if (end && second && second > end) {
+        const cut = addDaysToIso(second, -1);
+        el.textContent = `복귀(${end}) 후 ${cut}까지 만료되는 쿠폰이 '미리 사용'으로 표시됩니다.`;
+        el.classList.remove('hidden');
+      } else if (end && buf > 0) {
+        const cut = addDaysToIso(end, buf);
+        el.textContent = `복귀(${end}) 후 ${buf}일(${cut}까지) 내 만료되는 쿠폰이 '미리 사용'으로 표시됩니다.`;
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function openOutingModal() {
+      document.getElementById('outing-label-input').value = state.prefs.nextOutingLabel || '';
+      document.getElementById('outing-start-input').value = state.prefs.nextOutingStart || formatDateStr(new Date());
+      document.getElementById('outing-end-input').value = state.prefs.nextOutingEnd || '';
+      document.getElementById('outing-buffer-input').value = state.prefs.outingBufferDays > 0 ? String(state.prefs.outingBufferDays) : '';
+      document.getElementById('outing-second-start-input').value = state.prefs.secondOutingStart || '';
+      updateOutingModalPreview();
+      const modal = document.getElementById('outing-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeOutingModal() {
+      const modal = document.getElementById('outing-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function getDdayBadge(item) {
@@ -2562,13 +3250,24 @@ ${payload}
       document.getElementById('kpi-expiring-count').textContent = `${expiringItems.length}건`;
       updateAppBadge(expiringItems.length);
 
-      document.getElementById('kpi-realized-amount').textContent = formatWon(usedAmount + soldAmount);
-      const soldItemsList = unusedItems.length === state.items.length ? [] : state.items.filter(i => getEffectiveStatus(i) === 'sold');
+      const usedItemsList = state.items.filter(i => getEffectiveStatus(i) === 'used');
+      const soldItemsList = state.items.filter(i => getEffectiveStatus(i) === 'sold');
       const soldFaceSum = soldItemsList.reduce((sum, i) => sum + Number(i.amount || 0), 0);
       const avgCashout = getCashoutRate(soldFaceSum, soldAmount);
-      document.getElementById('kpi-realized-detail').innerHTML = avgCashout !== null
-        ? `사용 ${formatWon(usedAmount)}<br/>판매 ${formatWon(soldAmount)} (${avgCashout.toFixed(1)}%)`
-        : `사용 ${formatWon(usedAmount)}<br/>판매 ${formatWon(soldAmount)}`;
+
+      document.getElementById('kpi-used-amount').textContent = formatWon(usedAmount);
+      document.getElementById('kpi-used-count').textContent = `${usedItemsList.length}건`;
+
+      document.getElementById('kpi-sold-amount').textContent = formatWon(soldAmount);
+      document.getElementById('kpi-sold-count').textContent = `${soldItemsList.length}건`;
+      document.getElementById('kpi-sold-detail').textContent = `판매한 액면가 합계 ${formatWon(soldFaceSum)}`;
+      const rateBadge = document.getElementById('kpi-sold-rate-badge');
+      if (avgCashout !== null) {
+        rateBadge.textContent = `현금화율 ${avgCashout.toFixed(1)}%`;
+        rateBadge.classList.remove('hidden');
+      } else {
+        rateBadge.classList.add('hidden');
+      }
 
       const urgentDays = state.prefs.urgentDays;
       const urgentItems = unusedItems.filter(i => {
@@ -2972,6 +3671,8 @@ ${payload}
           if (isArch) return false;
           if (state.statusFilter === 'expiring') {
             if (!isExpiringSoon(item)) return false;
+          } else if (state.statusFilter === 'outing') {
+            if (!getOutingStatus(item)) return false;
           } else if (state.statusFilter !== 'all') {
             if (eff !== state.statusFilter) return false;
           }
@@ -3153,6 +3854,10 @@ ${payload}
           const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
           const items = byDate[iso] || [];
           const isToday = iso === todayStr;
+          const outStart = state.prefs.nextOutingStart;
+          const outEnd = state.prefs.nextOutingEnd || outStart;
+          const isOutingDay = Boolean(outStart && iso >= outStart && iso <= outEnd);
+          const isSecondOutingDay = Boolean(state.prefs.secondOutingStart && iso === state.prefs.secondOutingStart);
           const pills = items.slice(0, 3).map(it => {
             const eff = getEffectiveStatus(it);
             const dLeft = getDaysLeft(it.expiryDate);
@@ -3164,10 +3869,10 @@ ${payload}
           }).join('');
           const more = items.length > 3 ? `<div class="text-[9px] text-slate-400 px-1">+${items.length - 3}건</div>` : '';
           cells += `
-            <div class="min-h-[72px] sm:min-h-[88px] p-1 border-t border-l border-slate-100 ${isToday ? 'bg-rose-50/40' : 'bg-white'} space-y-0.5 min-w-0">
+            <div class="min-h-[72px] sm:min-h-[88px] p-1 border-t border-l border-slate-100 ${isOutingDay ? 'bg-indigo-50/70' : isToday ? 'bg-rose-50/40' : 'bg-white'} space-y-0.5 min-w-0">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] tabular-nums ${isToday ? 'w-5 h-5 rounded-full bg-rose-500 text-white font-bold inline-flex items-center justify-center' : 'text-slate-600 font-medium px-0.5'}">${day}</span>
-                ${items.length > 0 ? `<span class="text-[9px] font-semibold text-slate-400">${items.length}</span>` : ''}
+                ${isOutingDay ? `<span class="text-[9px] font-bold text-indigo-600 bg-indigo-100 px-1 rounded">출타</span>` : isSecondOutingDay ? `<span class="text-[9px] font-bold text-violet-600 bg-violet-100 px-1 rounded">다음출타</span>` : (items.length > 0 ? `<span class="text-[9px] font-semibold text-slate-400">${items.length}</span>` : '')}
               </div>
               <div class="space-y-0.5">${pills}${more}</div>
             </div>
@@ -3224,7 +3929,7 @@ ${payload}
       const isDimmed = eff === 'used' || eff === 'expired';
 
       return `
-        <article class="min-w-0 rounded-xl border ${isExpiringSoon(item) ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200 bg-white'} p-3.5 flex flex-col justify-between gap-2.5 transition-shadow hover:shadow-sm ${isDimmed ? 'opacity-75' : ''}">
+        <article class="min-w-0 rounded-xl border ${getOutingStatus(item) === 'must-use' ? 'border-indigo-400 bg-indigo-50/25 ring-1 ring-indigo-200/70' : getOutingStatus(item) === 'use-early' ? 'border-violet-300 bg-violet-50/25 ring-1 ring-violet-200/60' : getOutingStatus(item) === 'before-outing' ? 'border-rose-400 bg-rose-50/25 ring-1 ring-rose-200/70' : isExpiringSoon(item) ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200 bg-white'} p-3.5 flex flex-col justify-between gap-2.5 transition-shadow hover:shadow-sm ${isDimmed ? 'opacity-75' : ''}">
           <div class="space-y-2 min-w-0">
             <div class="flex items-start justify-between gap-2 min-w-0">
               <div class="flex items-center gap-1 flex-wrap min-w-0">
@@ -3237,6 +3942,7 @@ ${payload}
                 </span>
                 ${item.archived && state.statusFilter !== 'archived' ? '<span class="inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium rounded-md bg-slate-100 text-slate-500 border border-slate-200">보관함</span>' : ''}
                 ${dday}
+                ${getOutingBadgeHtml(item)}
               </div>
               <div class="flex items-center gap-0.5 shrink-0">
                 <button type="button" data-action="share" data-id="${item.id}" class="p-1 text-slate-400 hover:text-indigo-600 rounded-md hover:bg-indigo-50" title="텍스트로 공유"><i data-lucide="share-2" class="w-3.5 h-3.5"></i></button>
@@ -3320,7 +4026,7 @@ ${payload}
             </div>
           </td>
           <td class="py-2.5 px-3 whitespace-nowrap">
-            <span class="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-md border ${st.badge}">${st.label}</span>${item.archived && state.statusFilter !== 'archived' ? ' <span class="inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium rounded-md bg-slate-100 text-slate-500 border border-slate-200">보관함</span>' : ''}
+            <span class="inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-md border ${st.badge}">${st.label}</span> ${getOutingBadgeHtml(item)}${item.archived && state.statusFilter !== 'archived' ? ' <span class="inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium rounded-md bg-slate-100 text-slate-500 border border-slate-200">보관함</span>' : ''}
           </td>
           <td class="py-2.5 px-3 text-right whitespace-nowrap">
             <div class="inline-flex items-center gap-1">
@@ -3340,6 +4046,7 @@ ${payload}
     function renderAll() {
       updateFilterDropdowns();
       renderKPIs();
+      renderOutingStrip();
       renderNavigationAndFilters();
       renderList();
       renderCharts();
@@ -3619,10 +4326,117 @@ ${payload}
       if (st === 'sold') updateFormSoldRatePreview();
     }
 
+    const CODE128_PATTERNS = ["212222", "222122", "222221", "121223", "121322", "131222", "122213", "122312", "132212", "221213", "221312", "231212", "112232", "122132", "122231", "113222", "123122", "123221", "223211", "221132", "221231", "213212", "223112", "312131", "311222", "321122", "321221", "312212", "322112", "322211", "212123", "212321", "232121", "111323", "131123", "131321", "112313", "132113", "132311", "211313", "231113", "231311", "112133", "112331", "132131", "113123", "113321", "133121", "313121", "211331", "231131", "213113", "213311", "213131", "311123", "311321", "331121", "312113", "312311", "332111", "314111", "221411", "431111", "111224", "111422", "121124", "121421", "141122", "141221", "112214", "112412", "122114", "122411", "142112", "142211", "241211", "221114", "413111", "241112", "134111", "111242", "121142", "121241", "114212", "124112", "124211", "411212", "421112", "421211", "212141", "214121", "412121", "111143", "111341", "131141", "114113", "114311", "411113", "411311", "113141", "114131", "311141", "411131", "211412", "211214", "211232", "2331112"];
+
+    function generateCode128Svg(rawText, barHeight = 64) {
+      const clean = String(rawText || '').replace(/[^\x20-\x7E]/g, '').trim();
+      if (!clean) return '';
+      const compactDigits = clean.replace(/[\s-]/g, '');
+      let values = [];
+      if (/^\d+$/.test(compactDigits) && compactDigits.length >= 4 && compactDigits.length % 2 === 0) {
+        // Code128C: denser & ideal for POS laser/camera scanning on numeric gifticon codes
+        values.push(105);
+        for (let i = 0; i < compactDigits.length; i += 2) {
+          values.push(parseInt(compactDigits.slice(i, i + 2), 10));
+        }
+      } else {
+        // Code128B: supports all printable ASCII characters
+        values.push(104);
+        const enc = compactDigits.length > 0 && /^[\dA-Za-z]+$/.test(compactDigits) ? compactDigits : clean;
+        for (let i = 0; i < enc.length; i++) {
+          values.push(enc.charCodeAt(i) - 32);
+        }
+      }
+      let checksum = values[0];
+      for (let i = 1; i < values.length; i++) {
+        checksum += values[i] * i;
+      }
+      values.push(checksum % 103);
+      values.push(106);
+
+      const quiet = 10;
+      let x = quiet;
+      const rects = [];
+      for (const v of values) {
+        const pat = CODE128_PATTERNS[v];
+        if (!pat) continue;
+        for (let i = 0; i < pat.length; i++) {
+          const w = parseInt(pat[i], 10);
+          if (i % 2 === 0) {
+            rects.push(`<rect x="${x}" y="0" width="${w}" height="${barHeight}" fill="#000000"/>`);
+          }
+          x += w;
+        }
+      }
+      const totalWidth = x + quiet;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalWidth} ${barHeight}" class="w-full max-w-[300px] h-auto block mx-auto" shape-rendering="crispEdges" role="img" aria-label="바코드 ${escapeHtml(clean)}"><rect width="${totalWidth}" height="${barHeight}" fill="#ffffff"/>${rects.join('')}</svg>`;
+    }
+
+    let payViewMode = 'img'; // 'img' | 'code'
+
+    function getPaySiblings(item) {
+      if (!item) return [];
+      const merch = getMerchant(item);
+      if (getEffectiveStatus(item) !== 'unused') return [item];
+      const list = state.items
+        .filter(i => getEffectiveStatus(i) === 'unused' && !i.archived && getMerchant(i) === merch)
+        .sort((a, b) => (a.expiryDate || '9999-99-99').localeCompare(b.expiryDate || '9999-99-99') || (a.name || '').localeCompare(b.name || ''));
+      return list.length > 0 ? list : [item];
+    }
+
+    function updatePayDisplayMode(hasImg, hasCode) {
+      const imgWrap = document.getElementById('pay-image-wrap');
+      const codeBox = document.getElementById('pay-code-box');
+      const modeBar = document.getElementById('pay-barcode-mode-bar');
+      const btnImg = document.getElementById('btn-pay-mode-img');
+      const btnCode = document.getElementById('btn-pay-mode-code');
+
+      if (hasImg && hasCode) {
+        modeBar.classList.remove('hidden');
+        const showImg = payViewMode === 'img';
+        imgWrap.classList.toggle('hidden', !showImg);
+        codeBox.classList.toggle('hidden', showImg);
+        btnImg.className = showImg
+          ? 'px-3 py-1 text-[11px] font-semibold rounded-lg bg-white text-slate-900 shadow-xs transition-all'
+          : 'px-3 py-1 text-[11px] font-semibold rounded-lg text-slate-500 transition-all';
+        btnCode.className = !showImg
+          ? 'px-3 py-1 text-[11px] font-semibold rounded-lg bg-white text-slate-900 shadow-xs transition-all'
+          : 'px-3 py-1 text-[11px] font-semibold rounded-lg text-slate-500 transition-all';
+      } else {
+        modeBar.classList.add('hidden');
+        imgWrap.classList.toggle('hidden', !hasImg);
+        codeBox.classList.toggle('hidden', !hasCode && hasImg);
+      }
+    }
+
+    function navigatePaySibling(delta) {
+      const current = state.items.find(i => i.id === activePayItemId);
+      if (!current) return;
+      const siblings = getPaySiblings(current);
+      if (siblings.length <= 1) return;
+      const idx = siblings.findIndex(i => i.id === current.id);
+      const nextIdx = (idx + delta + siblings.length) % siblings.length;
+      openPayModal(siblings[nextIdx]);
+    }
+
     function openPayModal(item) {
       activePayItemId = item.id;
       const cat = getCategoryMeta(item.category);
       document.getElementById('pay-category-badge').textContent = `${cat.emoji} ${getMerchant(item)}`;
+      const payOutBadge = document.getElementById('pay-outing-badge');
+      const outSt = getOutingStatus(item);
+      if (outSt === 'must-use') {
+        payOutBadge.textContent = '출타 필수';
+        payOutBadge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0 bg-indigo-100 text-indigo-700 border border-indigo-200';
+      } else if (outSt === 'use-early') {
+        payOutBadge.textContent = '미리 사용';
+        payOutBadge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0 bg-violet-100 text-violet-700 border border-violet-200';
+      } else if (outSt === 'before-outing') {
+        payOutBadge.textContent = '출타 전 만료';
+        payOutBadge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0 bg-rose-100 text-rose-700 border border-rose-200';
+      } else {
+        payOutBadge.className = 'hidden';
+      }
       document.getElementById('pay-item-name').textContent = item.name;
       const remAmt = getRemainingAmount(item);
       document.getElementById('pay-item-amount').textContent = remAmt < Number(item.amount)
@@ -3632,38 +4446,50 @@ ${payload}
       document.getElementById('pay-code-text').textContent = item.code || '번호 없음';
       document.getElementById('pay-item-memo').textContent = item.memo || '';
 
-      const imgWrap = document.getElementById('pay-image-wrap');
       const imgEl = document.getElementById('pay-image-img');
       const barsEl = document.getElementById('pay-barcode-bars');
       const itemImg = getItemImage(item);
-      if (itemImg) {
-        imgEl.src = itemImg;
-        imgWrap.classList.remove('hidden');
-      } else {
-        imgEl.src = '';
-        imgWrap.classList.add('hidden');
-      }
+      imgEl.src = itemImg || '';
       const hasCode = Boolean(item.code);
       const hasImg = Boolean(itemImg);
-      document.getElementById('pay-code-box').classList.toggle('hidden', !hasCode && hasImg);
+
+      // Default to image if available, otherwise real Code128 barcode
+      payViewMode = hasImg ? 'img' : 'code';
+
       if (!hasCode && !hasImg) {
         document.getElementById('pay-code-text').textContent = '등록된 바코드 번호/이미지가 없습니다';
         document.getElementById('pay-code-text').className = 'text-xs font-medium text-slate-400';
+        barsEl.innerHTML = '';
         barsEl.classList.add('hidden');
-      } else {
+      } else if (hasCode) {
         document.getElementById('pay-code-text').className = 'font-mono text-lg font-bold tracking-wider text-slate-900 select-all';
-        barsEl.classList.remove('hidden');
+        const svg = generateCode128Svg(item.code, 68);
+        barsEl.innerHTML = svg;
+        barsEl.classList.toggle('hidden', !svg);
+      } else {
+        barsEl.innerHTML = '';
+        barsEl.classList.add('hidden');
       }
+
+      updatePayDisplayMode(hasImg, hasCode);
+
+      // Sibling swipe navigation (same merchant unused items)
+      const siblings = getPaySiblings(item);
+      const navEl = document.getElementById('pay-sibling-nav');
+      const counterEl = document.getElementById('pay-sibling-counter');
+      const hintEl = document.getElementById('pay-swipe-hint');
+      if (siblings.length > 1) {
+        const curIdx = Math.max(0, siblings.findIndex(i => i.id === item.id));
+        counterEl.textContent = `${curIdx + 1} / ${siblings.length}`;
+        navEl.classList.remove('hidden');
+        hintEl.classList.remove('hidden');
+      } else {
+        navEl.classList.add('hidden');
+        hintEl.classList.add('hidden');
+      }
+
       document.getElementById('btn-pay-copy').classList.toggle('hidden', !hasCode);
       document.getElementById('btn-pay-edit').classList.toggle('hidden', hasCode || hasImg);
-      const codeStr = item.code || '1234567890';
-      const bars = [];
-      for (let i = 0; i < 36; i++) {
-        const charCode = codeStr.charCodeAt(i % codeStr.length);
-        const w = (charCode % 3 === 0) ? 'w-1' : 'w-0.5';
-        bars.push(`<span class="${w} bg-slate-900 rounded-xs"></span>`);
-      }
-      barsEl.innerHTML = bars.join('');
 
       const eff = getEffectiveStatus(item);
       document.getElementById('btn-pay-used').classList.toggle('hidden', eff !== 'unused');
@@ -3672,6 +4498,7 @@ ${payload}
       const modal = document.getElementById('pay-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
     }
 
     function closePayModal() {
@@ -4278,6 +5105,22 @@ ${payload}
         }
       });
 
+      // Theme & Goal listeners
+      document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const choice = btn.dataset.themeChoice;
+          if (!VALID_THEMES.includes(choice)) return;
+          state.prefs.theme = choice;
+          applyTheme(choice);
+          savePrefs();
+          if (state.activeTab === 'analytics') renderCharts();
+          const labelMap = { pink: '핑크 로즈', lavender: '라벤더', mint: '민트', dark: '다크 모드' };
+          showToast(`${labelMap[choice]} 테마가 적용되었습니다.`);
+        });
+      });
+
+
+
       document.getElementById('btn-save-prefs').addEventListener('click', () => {
         const expRaw = parseInt(document.getElementById('pref-expiring-days').value, 10);
         const urgRaw = parseInt(document.getElementById('pref-urgent-days').value, 10);
@@ -4331,6 +5174,16 @@ ${payload}
         renderList();
       });
 
+      document.getElementById('kpi-used-card').addEventListener('click', () => {
+        state.statusFilter = 'used';
+        state.activeTab = 'list';
+        renderAll();
+      });
+      document.getElementById('kpi-realized-card').addEventListener('click', () => {
+        state.statusFilter = 'sold';
+        state.activeTab = 'list';
+        renderAll();
+      });
       document.getElementById('kpi-expiring-card').addEventListener('click', () => {
         state.activeTab = 'list';
         state.statusFilter = 'expiring';
@@ -4552,6 +5405,64 @@ ${payload}
         renderList();
       });
 
+      // Outing / Leave Planner listeners
+      document.getElementById('btn-outing-open').addEventListener('click', openOutingModal);
+      document.getElementById('btn-close-outing').addEventListener('click', closeOutingModal);
+      document.getElementById('btn-cancel-outing').addEventListener('click', closeOutingModal);
+      document.getElementById('btn-outing-filter').addEventListener('click', () => {
+        state.statusFilter = 'outing';
+        state.activeTab = 'list';
+        renderAll();
+      });
+      document.getElementById('btn-outing-clear').addEventListener('click', () => {
+        state.prefs.nextOutingStart = '';
+        state.prefs.nextOutingEnd = '';
+        state.prefs.nextOutingLabel = '';
+        state.prefs.outingBufferDays = 0;
+        state.prefs.secondOutingStart = '';
+        if (state.statusFilter === 'outing') state.statusFilter = 'all';
+        savePrefs();
+        renderAll();
+        showToast('다음 출타일 설정이 해제되었습니다.');
+      });
+      document.querySelectorAll('.outing-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('outing-label-input').value = btn.dataset.outingPreset || '';
+        });
+      });
+      document.getElementById('btn-outing-share').addEventListener('click', shareOutingPlan);
+      document.querySelectorAll('.outing-buffer-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = parseInt(btn.dataset.bufferPreset || '0', 10) || 0;
+          document.getElementById('outing-buffer-input').value = val > 0 ? String(val) : '';
+          updateOutingModalPreview();
+        });
+      });
+      ['outing-start-input', 'outing-end-input', 'outing-buffer-input', 'outing-second-start-input'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateOutingModalPreview);
+      });
+      document.getElementById('outing-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const start = document.getElementById('outing-start-input').value.trim();
+        let end = document.getElementById('outing-end-input').value.trim();
+        const label = document.getElementById('outing-label-input').value.trim();
+        const buf = Math.min(90, Math.max(0, parseInt(document.getElementById('outing-buffer-input').value || '0', 10) || 0));
+        let second = document.getElementById('outing-second-start-input').value.trim();
+        if (!start) return;
+        if (end && end < start) end = start;
+        const effEnd = end || start;
+        if (second && second <= effEnd) second = '';
+        state.prefs.nextOutingStart = start;
+        state.prefs.nextOutingEnd = end;
+        state.prefs.nextOutingLabel = label;
+        state.prefs.outingBufferDays = buf;
+        state.prefs.secondOutingStart = second;
+        savePrefs();
+        closeOutingModal();
+        renderAll();
+        showToast(`${label || '다음 출타'} (${start}${end && end !== start ? ' ~ ' + end.slice(5) : ''}) 일정이 저장되었습니다.`);
+      });
+
       document.getElementById('btn-urgent-dismiss').addEventListener('click', () => {
         urgentBannerDismissed = true;
         document.getElementById('urgent-expiry-banner').classList.add('hidden');
@@ -4598,9 +5509,45 @@ ${payload}
         closePartialModal();
       });
 
+      document.getElementById('btn-pay-prev').addEventListener('click', () => navigatePaySibling(-1));
+      document.getElementById('btn-pay-next').addEventListener('click', () => navigatePaySibling(1));
+      document.getElementById('btn-pay-mode-img').addEventListener('click', () => {
+        const item = state.items.find(i => i.id === activePayItemId);
+        if (!item) return;
+        payViewMode = 'img';
+        updatePayDisplayMode(Boolean(getItemImage(item)), Boolean(item.code));
+      });
+      document.getElementById('btn-pay-mode-code').addEventListener('click', () => {
+        const item = state.items.find(i => i.id === activePayItemId);
+        if (!item) return;
+        payViewMode = 'code';
+        updatePayDisplayMode(Boolean(getItemImage(item)), Boolean(item.code));
+      });
+
+      // Touch swipe left/right on pay modal for consecutive coupons
+      let payTouchStartX = 0;
+      let payTouchStartY = 0;
+      const payCardEl = document.getElementById('pay-modal-card');
+      payCardEl.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        payTouchStartX = e.touches[0].clientX;
+        payTouchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      payCardEl.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - payTouchStartX;
+        const dy = e.changedTouches[0].clientY - payTouchStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          navigatePaySibling(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
       document.getElementById('btn-pay-used').addEventListener('click', () => {
         const item = state.items.find(i => i.id === activePayItemId);
         if (item) {
+          const merch = getMerchant(item);
+          const beforeSiblings = getPaySiblings(item);
+          const nextCandidate = beforeSiblings.find(s => s.id !== item.id) || null;
           item.status = 'used';
           item.soldPrice = null;
           item.remainingAmount = 0;
@@ -4608,6 +5555,12 @@ ${payload}
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
+          if (nextCandidate) {
+            const leftCount = beforeSiblings.length - 1;
+            openPayModal(nextCandidate);
+            showToast(`사용완료! 다음 ${merch} 기프티콘 (${leftCount}장 남음)`);
+            return;
+          }
           showToast('사용완료 처리되어 보관함으로 이동했습니다.');
         }
         closePayModal();
@@ -4749,6 +5702,11 @@ ${payload}
       document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
 
       document.addEventListener('keydown', (e) => {
+        const payOpen = !document.getElementById('pay-modal').classList.contains('hidden');
+        if (payOpen && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+          navigatePaySibling(e.key === 'ArrowRight' ? 1 : -1);
+          return;
+        }
         if (e.key !== 'Escape') return;
         const modalIds = ['copy-fallback-modal', 'confirm-modal', 'pay-modal', 'partial-modal', 'sell-modal', 'backup-modal', 'batch-modal', 'item-modal'];
         for (const mid of modalIds) {
