@@ -413,6 +413,16 @@
       color: #f8fafc !important;
     }
 
+    html[data-theme="dark"] #barcode-zoom-modal,
+    html[data-theme="dark"] #barcode-zoom-modal > div {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="dark"] #zoom-title,
+    html[data-theme="dark"] #zoom-code {
+      color: #0f172a !important;
+    }
+
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
@@ -738,7 +748,7 @@
         </div>
 
         <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-          <input id="gdrive-client-id" type="text" placeholder="Google OAuth 클라이언트 ID (예: 123456-abc.apps.googleusercontent.com)" class="flex-1 min-w-[220px] px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
+          <input id="gdrive-client-id" type="text" value="172231235303-23fmf8jop41ln0et0n1iiojjprum6v6a.apps.googleusercontent.com" placeholder="Google OAuth 클라이언트 ID (예: 123456-abc.apps.googleusercontent.com)" class="flex-1 min-w-[220px] px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
           <button id="btn-save-client-id" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg shrink-0 transition-colors">ID 저장</button>
         </div>
 
@@ -1116,11 +1126,11 @@
         <button id="btn-pay-mode-code" type="button" class="px-3 py-1 text-[11px] font-semibold rounded-lg text-slate-500 transition-all">스캔 바코드</button>
       </div>
 
-      <div id="pay-image-wrap" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2">
+      <div id="pay-image-wrap" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2 cursor-zoom-in" title="탭해서 크게 보기">
         <img id="pay-image-img" src="" alt="기프티콘 바코드 이미지" class="max-h-72 w-auto mx-auto rounded-lg object-contain" />
       </div>
 
-      <div id="pay-code-box" class="bg-white border border-slate-200 rounded-xl p-4 space-y-2 shadow-inner">
+      <div id="pay-code-box" class="bg-white border border-slate-200 rounded-xl p-4 space-y-2 shadow-inner cursor-zoom-in" title="탭해서 크게 보기">
         <div id="pay-barcode-bars" class="w-full flex items-center justify-center overflow-hidden bg-white rounded-md py-1" aria-label="Code128 바코드"></div>
         <div id="pay-code-text" class="font-mono text-lg font-bold tracking-wider text-slate-900 select-all"></div>
       </div>
@@ -1133,6 +1143,7 @@
         <button id="btn-pay-share" type="button" class="flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition-colors">공유</button>
         <button id="btn-pay-copy" type="button" class="flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-xl transition-colors">번호 복사</button>
         <button id="btn-pay-partial" type="button" class="flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-xl transition-colors">부분사용</button>
+        <button id="btn-pay-sell" type="button" class="flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold text-violet-700 bg-violet-50 hover:bg-violet-100 rounded-xl transition-colors">판매</button>
         <button id="btn-pay-used" type="button" class="flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold text-white bg-rose-500 hover:bg-rose-600 rounded-xl transition-colors">사용완료</button>
       </div>
     </div>
@@ -1188,7 +1199,14 @@
         <div>
           <div class="flex items-center justify-between mb-1">
             <label for="sell-price-input" class="text-xs font-semibold text-slate-700">실제 판매 금액 (원)</label>
-            <span id="sell-rate-preview" class="text-xs font-semibold text-violet-700"></span>
+            <span id="sell-rate-preview" class="text-xs font-semibold text-violet-700 tabular-nums"></span>
+          </div>
+          <div class="flex items-center gap-1 flex-wrap mb-2">
+            <button type="button" data-sell-rate="0.80" class="sell-rate-btn px-2 py-1 text-[11px] font-semibold bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded-lg transition-colors">80%</button>
+            <button type="button" data-sell-rate="0.85" class="sell-rate-btn px-2 py-1 text-[11px] font-semibold bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded-lg transition-colors">85%</button>
+            <button type="button" data-sell-rate="0.90" class="sell-rate-btn px-2 py-1 text-[11px] font-semibold bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded-lg transition-colors">90%</button>
+            <button type="button" data-sell-rate="0.92" class="sell-rate-btn px-2 py-1 text-[11px] font-semibold bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded-lg transition-colors">92%</button>
+            <button type="button" data-sell-rate="0.95" class="sell-rate-btn px-2 py-1 text-[11px] font-semibold bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded-lg transition-colors">95%</button>
           </div>
           <input id="sell-price-input" type="number" inputmode="numeric" min="0" step="1" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-400/30 focus:border-rose-400" />
         </div>
@@ -1326,10 +1344,21 @@
     </div>
   </div>
 
+  <!-- Fullscreen High-Contrast Barcode Zoom Modal -->
+  <div id="barcode-zoom-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-white p-4 cursor-zoom-out">
+    <div class="w-full max-w-lg flex flex-col items-center justify-center gap-4 text-center">
+      <div id="zoom-title" class="text-sm font-bold text-slate-800"></div>
+      <div id="zoom-content" class="w-full flex items-center justify-center"></div>
+      <div id="zoom-code" class="font-mono text-2xl font-extrabold tracking-widest text-slate-900 select-all"></div>
+      <p class="text-xs text-slate-400">화면을 탭하면 닫힙니다</p>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'gifticon_side_income_v1';
     const PREFS_STORAGE_KEY = 'gifticon_prefs_v1';
     const GDRIVE_CLIENT_ID_KEY = 'gifticon_gdrive_client_id_v1';
+    const DEFAULT_GDRIVE_CLIENT_ID = '172231235303-23fmf8jop41ln0et0n1iiojjprum6v6a.apps.googleusercontent.com';
     const GDRIVE_SYNC_FILENAME = 'gifticon_cloud_sync.json';
     const GDRIVE_TOKEN_KEY = 'gifticon_gdrive_token_v1';
     const GDRIVE_LINKED_KEY = 'gifticon_gdrive_linked_v1';
@@ -2317,7 +2346,7 @@
       let clientId = '';
       let wasLinked = false;
       try {
-        clientId = (localStorage.getItem(GDRIVE_CLIENT_ID_KEY) || '').trim();
+        clientId = (localStorage.getItem(GDRIVE_CLIENT_ID_KEY) || DEFAULT_GDRIVE_CLIENT_ID).trim();
         wasLinked = localStorage.getItem(GDRIVE_LINKED_KEY) === 'true';
       } catch (e) {}
       if (!clientId || !wasLinked) return Promise.resolve(false);
@@ -2539,7 +2568,9 @@ ${payload}
     }
 
     function connectGoogleDrive() {
-      const clientId = document.getElementById('gdrive-client-id').value.trim();
+      const cidInput = document.getElementById('gdrive-client-id');
+      const clientId = (cidInput.value || DEFAULT_GDRIVE_CLIENT_ID).trim();
+      if (!cidInput.value.trim()) cidInput.value = clientId;
       if (!clientId) {
         showToast('먼저 Google OAuth 클라이언트 ID를 입력해 주세요.', 'error');
         return;
@@ -2971,6 +3002,33 @@ ${payload}
         toast.style.opacity = '0';
         setTimeout(() => toast.remove(), 300);
       }, 2400);
+    }
+
+    function showUndoToast(message, onUndo) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-slate-900 text-white text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-xl pointer-events-auto transition-opacity duration-300 flex items-center gap-3';
+      const msgSpan = document.createElement('span');
+      msgSpan.textContent = message;
+      const undoBtn = document.createElement('button');
+      undoBtn.type = 'button';
+      undoBtn.className = 'px-2.5 py-1 text-xs font-bold text-rose-200 hover:text-white bg-white/10 hover:bg-white/20 rounded-lg shrink-0 transition-colors';
+      undoBtn.textContent = '되돌리기';
+      let dismissed = false;
+      const dismiss = () => {
+        if (dismissed) return;
+        dismissed = true;
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 250);
+      };
+      undoBtn.addEventListener('click', () => {
+        dismiss();
+        if (typeof onUndo === 'function') onUndo();
+      });
+      toast.appendChild(msgSpan);
+      toast.appendChild(undoBtn);
+      container.appendChild(toast);
+      setTimeout(dismiss, 5500);
     }
 
     function buildShareText(item) {
@@ -4494,14 +4552,68 @@ ${payload}
       const eff = getEffectiveStatus(item);
       document.getElementById('btn-pay-used').classList.toggle('hidden', eff !== 'unused');
       document.getElementById('btn-pay-partial').classList.toggle('hidden', eff !== 'unused');
+      document.getElementById('btn-pay-sell').classList.toggle('hidden', eff !== 'unused');
 
       const modal = document.getElementById('pay-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      requestPayWakeLock();
       if (window.lucide) lucide.createIcons();
     }
 
+    let payWakeLock = null;
+
+    async function requestPayWakeLock() {
+      try {
+        if ('wakeLock' in navigator && !payWakeLock) {
+          payWakeLock = await navigator.wakeLock.request('screen');
+          payWakeLock.addEventListener('release', () => { payWakeLock = null; });
+        }
+      } catch (e) {}
+    }
+
+    function releasePayWakeLock() {
+      if (payWakeLock) {
+        try { payWakeLock.release(); } catch (e) {}
+        payWakeLock = null;
+      }
+    }
+
+    function openBarcodeZoom() {
+      const item = state.items.find(i => i.id === activePayItemId);
+      if (!item) return;
+      const itemImg = getItemImage(item);
+      const hasImg = Boolean(itemImg);
+      const hasCode = Boolean(item.code);
+      if (!hasImg && !hasCode) return;
+
+      document.getElementById('zoom-title').textContent = `${getMerchant(item)} · ${item.name}`;
+      const contentEl = document.getElementById('zoom-content');
+      const codeEl = document.getElementById('zoom-code');
+
+      if (payViewMode === 'img' && hasImg) {
+        contentEl.innerHTML = `<img src="${itemImg}" alt="바코드 확대" class="max-h-[70vh] max-w-full object-contain rounded-lg" />`;
+        codeEl.textContent = item.code || '';
+      } else if (hasCode) {
+        contentEl.innerHTML = generateCode128Svg(item.code, 110);
+        const svgEl = contentEl.querySelector('svg');
+        if (svgEl) svgEl.setAttribute('class', 'w-full max-w-[440px] h-auto block mx-auto');
+        codeEl.textContent = item.code;
+      }
+      const zm = document.getElementById('barcode-zoom-modal');
+      zm.classList.remove('hidden');
+      zm.classList.add('flex');
+    }
+
+    function closeBarcodeZoom() {
+      const zm = document.getElementById('barcode-zoom-modal');
+      zm.classList.add('hidden');
+      zm.classList.remove('flex');
+    }
+
     function closePayModal() {
+      closeBarcodeZoom();
+      releasePayWakeLock();
       const modal = document.getElementById('pay-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -4552,8 +4664,11 @@ ${payload}
       if (!item || !el) return;
       const val = document.getElementById('sell-price-input').value;
       if (val === '') { el.textContent = ''; return; }
-      const rate = getCashoutRate(item.amount, Number(val));
-      el.textContent = rate !== null ? `현금화율 ${rate.toFixed(1)}%` : '';
+      const numVal = Number(val);
+      const rate = getCashoutRate(item.amount, numVal);
+      const diff = numVal - Number(item.amount || 0);
+      const diffStr = diff < 0 ? ` (${formatWon(diff)})` : diff > 0 ? ` (+${formatWon(diff)})` : '';
+      el.textContent = rate !== null ? `현금화율 ${rate.toFixed(1)}%${diffStr}` : '';
     }
 
     function openSellModal(item) {
@@ -5343,13 +5458,27 @@ ${payload}
           openItemModal(item);
         } else if (action === 'delete') {
           openConfirmModal('기프티콘 삭제', `'${item.name}' 내역을 삭제할까요?`, () => {
+            const deletedSnapshot = { ...item };
+            const deletedImg = getItemImage(item);
+            const prevIdx = state.items.findIndex(i => i.id === id);
             state.items = state.items.filter(i => i.id !== id);
             idbSetImage(id, null);
             saveItems();
             renderAll();
-            showToast('내역을 삭제했습니다.');
+            showUndoToast(`'${deletedSnapshot.name}' 삭제됨`, () => {
+              if (deletedImg) {
+                imageCache.set(deletedSnapshot.id, deletedImg);
+                idbSetImage(deletedSnapshot.id, deletedImg);
+              }
+              const insertAt = Math.min(Math.max(0, prevIdx), state.items.length);
+              state.items.splice(insertAt, 0, deletedSnapshot);
+              saveItems();
+              renderAll();
+              showToast('삭제를 되돌렸습니다.');
+            });
           });
         } else if (action === 'mark-used') {
+          const prevSnap = { status: item.status, soldPrice: item.soldPrice, remainingAmount: item.remainingAmount, archived: item.archived, archivedAt: item.archivedAt };
           item.status = 'used';
           item.soldPrice = null;
           item.remainingAmount = 0;
@@ -5357,7 +5486,13 @@ ${payload}
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
-          showToast('사용완료 처리되어 보관함으로 이동했습니다.');
+          showUndoToast('사용완료 · 보관함 이동', () => {
+            Object.assign(item, prevSnap);
+            saveItems();
+            renderAll();
+            syncCalendarStatusForItem(item);
+            showToast('사용완료 처리를 되돌렸습니다.');
+          });
         } else if (action === 'mark-sold') {
           openSellModal(item);
         } else if (action === 'partial-use') {
@@ -5545,6 +5680,7 @@ ${payload}
       document.getElementById('btn-pay-used').addEventListener('click', () => {
         const item = state.items.find(i => i.id === activePayItemId);
         if (item) {
+          const prevSnap = { status: item.status, soldPrice: item.soldPrice, remainingAmount: item.remainingAmount, archived: item.archived, archivedAt: item.archivedAt };
           const merch = getMerchant(item);
           const beforeSiblings = getPaySiblings(item);
           const nextCandidate = beforeSiblings.find(s => s.id !== item.id) || null;
@@ -5555,18 +5691,45 @@ ${payload}
           saveItems();
           renderAll();
           syncCalendarStatusForItem(item);
+          const undoFn = () => {
+            Object.assign(item, prevSnap);
+            saveItems();
+            renderAll();
+            syncCalendarStatusForItem(item);
+            showToast('사용완료 처리를 되돌렸습니다.');
+          };
           if (nextCandidate) {
             const leftCount = beforeSiblings.length - 1;
             openPayModal(nextCandidate);
-            showToast(`사용완료! 다음 ${merch} 기프티콘 (${leftCount}장 남음)`);
+            showUndoToast(`사용완료! 다음 ${merch} (${leftCount}장 남음)`, undoFn);
             return;
           }
-          showToast('사용완료 처리되어 보관함으로 이동했습니다.');
+          showUndoToast('사용완료 · 보관함 이동', undoFn);
         }
         closePayModal();
       });
 
       // Sell modal
+      document.getElementById('pay-image-wrap').addEventListener('click', openBarcodeZoom);
+      document.getElementById('pay-code-box').addEventListener('click', openBarcodeZoom);
+      document.getElementById('barcode-zoom-modal').addEventListener('click', closeBarcodeZoom);
+      document.getElementById('btn-pay-sell').addEventListener('click', () => {
+        const item = state.items.find(i => i.id === activePayItemId);
+        closePayModal();
+        if (item) openSellModal(item);
+      });
+      document.querySelectorAll('.sell-rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = document.getElementById('sell-item-id').value;
+          const item = state.items.find(i => i.id === id);
+          if (!item) return;
+          const rate = parseFloat(btn.dataset.sellRate || '0.9');
+          const calc = Math.round((Number(item.amount || 0) * rate) / 10) * 10;
+          document.getElementById('sell-price-input').value = String(calc);
+          updateSellRatePreview();
+        });
+      });
+
       document.getElementById('btn-close-sell').addEventListener('click', closeSellModal);
       document.getElementById('btn-cancel-sell').addEventListener('click', closeSellModal);
       document.getElementById('sell-form').addEventListener('submit', (e) => {
@@ -5708,7 +5871,7 @@ ${payload}
           return;
         }
         if (e.key !== 'Escape') return;
-        const modalIds = ['copy-fallback-modal', 'confirm-modal', 'pay-modal', 'partial-modal', 'sell-modal', 'backup-modal', 'batch-modal', 'item-modal'];
+        const modalIds = ['barcode-zoom-modal', 'outing-modal', 'copy-fallback-modal', 'confirm-modal', 'pay-modal', 'partial-modal', 'sell-modal', 'backup-modal', 'batch-modal', 'item-modal'];
         for (const mid of modalIds) {
           const el = document.getElementById(mid);
           if (el && !el.classList.contains('hidden')) {
@@ -5769,8 +5932,11 @@ ${payload}
       try {
         const savedCalName = localStorage.getItem(GCAL_TARGET_NAME_KEY);
         if (savedCalName) document.getElementById('gcal-target-name').value = savedCalName;
-        const savedCid = localStorage.getItem(GDRIVE_CLIENT_ID_KEY);
-        if (savedCid) document.getElementById('gdrive-client-id').value = savedCid;
+        const savedCid = (localStorage.getItem(GDRIVE_CLIENT_ID_KEY) || '').trim() || DEFAULT_GDRIVE_CLIENT_ID;
+        document.getElementById('gdrive-client-id').value = savedCid;
+        if (!localStorage.getItem(GDRIVE_CLIENT_ID_KEY)) {
+          localStorage.setItem(GDRIVE_CLIENT_ID_KEY, savedCid);
+        }
         const savedTokRaw = localStorage.getItem(GDRIVE_TOKEN_KEY);
         if (savedTokRaw) {
           const parsedTok = JSON.parse(savedTokRaw);
