@@ -931,7 +931,8 @@
             <h2 class="text-base font-bold text-slate-900">인기 상품 원가 사전 (자동 학습·입력용)</h2>
             <p class="text-xs text-slate-500 mt-0.5">기프티콘을 등록하면 원가가 사전에 자동 저장되며, 다음번 등록이나 스캔 시 액면가가 자동으로 채워집니다.</p>
           </div>
-          <button id="btn-reset-pricedict" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-lg shrink-0">기본값 복원</button>
+          <button id="btn-dedupe-pricedict" type="button" class="px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg shrink-0 transition-colors">중복 정리</button>
+            <button id="btn-reset-pricedict" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 border border-slate-200 hover:bg-slate-50 rounded-lg shrink-0">기본값 복원</button>
         </div>
 
         <form id="add-pricedict-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
@@ -1441,10 +1442,9 @@
     const IDB_STORE = 'images';
     const CATEGORIES_STORAGE_KEY = 'gifticon_categories_v1';
     const PRICE_DICT_KEY = 'gifticon_price_dict_v1';
-    const PRICE_DICT_SYNC_VER_KEY = 'gifticon_price_dict_ver_2027_01';
+    const PRICE_DICT_SYNC_VER_KEY = 'gifticon_price_dict_ver_2027_01_v2';
     const DEFAULT_PRICE_DICT = [
       // 카페
-      { merchant: '스타벅스', keyword: '아이스 아메리카노 T', price: 4700, category: '카페' },
       { merchant: '스타벅스', keyword: '아메리카노 T', price: 4700, category: '카페' },
       { merchant: '스타벅스', keyword: '카페라떼 T', price: 5200, category: '카페' },
       { merchant: '스타벅스', keyword: '자몽 허니 블랙 티 T', price: 5900, category: '카페' },
@@ -1452,20 +1452,15 @@
       { merchant: '스타벅스', keyword: '돌체 라떼 T', price: 6100, category: '카페' },
       { merchant: '스타벅스', keyword: '부드러운 생크림 카스텔라', price: 4500, category: '카페' },
       { merchant: '스타벅스', keyword: '아이스 아메리카노 T 2잔 + 부드러운 생크림 카스텔라', price: 13900, category: '카페' },
-      { merchant: '스타벅스', keyword: 'e카드 1만원권', price: 10000, category: '카페' },
-      { merchant: '스타벅스', keyword: 'e카드 3만원권', price: 30000, category: '카페' },
-      { merchant: '투썸플레이스', keyword: '아이스 아메리카노 R', price: 4700, category: '카페' },
+      { merchant: '스타벅스', keyword: 'e카드 10,000원', price: 10000, category: '카페' },
+      { merchant: '스타벅스', keyword: 'e카드 30,000원', price: 30000, category: '카페' },
       { merchant: '투썸플레이스', keyword: '아메리카노 R', price: 4700, category: '카페' },
       { merchant: '투썸플레이스', keyword: '카페라떼 R', price: 5200, category: '카페' },
       { merchant: '투썸플레이스', keyword: '아이스박스', price: 6500, category: '카페' },
       { merchant: '투썸플레이스', keyword: '떠먹는 스초생 + 아메리카노 R 2잔', price: 16600, category: '카페' },
       { merchant: '투썸플레이스', keyword: '스초생', price: 39000, category: '카페' },
-      { merchant: '투썸플레이스', keyword: '기프트카드 1만원', price: 10000, category: '카페' },
-      { merchant: '메가MGC커피', keyword: '(ICE)아메리카노', price: 2000, category: '카페' },
-      { merchant: '메가MGC커피', keyword: '아메리카노(ICE)', price: 2000, category: '카페' },
+      { merchant: '투썸플레이스', keyword: '기프트카드 10,000원', price: 10000, category: '카페' },
       { merchant: '메가MGC커피', keyword: '아이스 아메리카노', price: 2000, category: '카페' },
-      { merchant: '메가MGC커피', keyword: '(HOT)아메리카노', price: 1700, category: '카페' },
-      { merchant: '메가MGC커피', keyword: '아메리카노(HOT)', price: 1700, category: '카페' },
       { merchant: '메가MGC커피', keyword: '핫 아메리카노', price: 1700, category: '카페' },
       { merchant: '메가MGC커피', keyword: '카페라떼', price: 2900, category: '카페' },
       { merchant: '메가MGC커피', keyword: '아이스티', price: 3000, category: '카페' },
@@ -1496,13 +1491,12 @@
       { merchant: '배스킨라빈스', keyword: '패밀리', price: 27500, category: '카페' },
       { merchant: '배스킨라빈스', keyword: '하프갤론', price: 33500, category: '카페' },
 
-      // 편의점 (GS25 · CU · 세븐일레븐 · 이마트24)
+      // 편의점 (GS25 · CU · 세븐일레븐 · 이마트24 — 금액권 명칭 통일)
       { merchant: 'GS25', keyword: '모바일 금액권 1,000원', price: 1000, category: '편의점' },
       { merchant: 'GS25', keyword: '모바일 금액권 2,000원', price: 2000, category: '편의점' },
       { merchant: 'GS25', keyword: '모바일 금액권 3,000원', price: 3000, category: '편의점' },
       { merchant: 'GS25', keyword: '모바일 금액권 5,000원', price: 5000, category: '편의점' },
       { merchant: 'GS25', keyword: '모바일 금액권 10,000원', price: 10000, category: '편의점' },
-      { merchant: 'GS25', keyword: '5,000원', price: 5000, category: '편의점' },
       { merchant: 'GS25', keyword: '바나나맛 우유', price: 1700, category: '편의점' },
       { merchant: 'GS25', keyword: '비타500', price: 1000, category: '편의점' },
       { merchant: 'GS25', keyword: '신라면 컵', price: 1150, category: '편의점' },
@@ -1546,29 +1540,29 @@
       { merchant: '맥도날드', keyword: '빅맥 세트', price: 7600, category: '배달/외식' },
       { merchant: '맥도날드', keyword: '불고기 버거 세트', price: 5500, category: '배달/외식' },
       { merchant: '맥도날드', keyword: '상하이 치킨버거 세트', price: 7500, category: '배달/외식' },
-      { merchant: '맥도날드', keyword: '디지털 상품권 1만원', price: 10000, category: '배달/외식' },
+      { merchant: '맥도날드', keyword: '디지털 상품권 10,000원', price: 10000, category: '배달/외식' },
       { merchant: '버거킹', keyword: '와퍼 세트', price: 9600, category: '배달/외식' },
       { merchant: '버거킹', keyword: '와퍼주니어 세트', price: 6800, category: '배달/외식' },
       { merchant: '버거킹', keyword: '치즈와퍼 세트', price: 10200, category: '배달/외식' },
-      { merchant: '배달의민족', keyword: '5,000원', price: 5000, category: '배달/외식' },
-      { merchant: '배달의민족', keyword: '10,000원', price: 10000, category: '배달/외식' },
-      { merchant: '배달의민족', keyword: '20,000원', price: 20000, category: '배달/외식' },
-      { merchant: '배달의민족', keyword: '30,000원', price: 30000, category: '배달/외식' },
-      { merchant: '요기요', keyword: '5,000원', price: 5000, category: '배달/외식' },
-      { merchant: '요기요', keyword: '10,000원', price: 10000, category: '배달/외식' },
-      { merchant: '요기요', keyword: '20,000원', price: 20000, category: '배달/외식' },
+      { merchant: '배달의민족', keyword: '상품권 5,000원', price: 5000, category: '배달/외식' },
+      { merchant: '배달의민족', keyword: '상품권 10,000원', price: 10000, category: '배달/외식' },
+      { merchant: '배달의민족', keyword: '상품권 20,000원', price: 20000, category: '배달/외식' },
+      { merchant: '배달의민족', keyword: '상품권 30,000원', price: 30000, category: '배달/외식' },
+      { merchant: '요기요', keyword: '상품권 5,000원', price: 5000, category: '배달/외식' },
+      { merchant: '요기요', keyword: '상품권 10,000원', price: 10000, category: '배달/외식' },
+      { merchant: '요기요', keyword: '상품권 20,000원', price: 20000, category: '배달/외식' },
 
       // 마트/백화점 · 뷰티/문화 · 기타
-      { merchant: '신세계/이마트', keyword: '5,000원', price: 5000, category: '마트/백화점' },
-      { merchant: '신세계/이마트', keyword: '10,000원', price: 10000, category: '마트/백화점' },
-      { merchant: '신세계/이마트', keyword: '30,000원', price: 30000, category: '마트/백화점' },
-      { merchant: '신세계/이마트', keyword: '50,000원', price: 50000, category: '마트/백화점' },
-      { merchant: '다이소', keyword: '5,000원', price: 5000, category: '마트/백화점' },
-      { merchant: '다이소', keyword: '10,000원', price: 10000, category: '마트/백화점' },
-      { merchant: '올리브영', keyword: '5,000원', price: 5000, category: '뷰티/문화' },
-      { merchant: '올리브영', keyword: '10,000원', price: 10000, category: '뷰티/문화' },
-      { merchant: '올리브영', keyword: '20,000원', price: 20000, category: '뷰티/문화' },
-      { merchant: '올리브영', keyword: '30,000원', price: 30000, category: '뷰티/문화' },
+      { merchant: '신세계/이마트', keyword: '상품권 5,000원', price: 5000, category: '마트/백화점' },
+      { merchant: '신세계/이마트', keyword: '상품권 10,000원', price: 10000, category: '마트/백화점' },
+      { merchant: '신세계/이마트', keyword: '상품권 30,000원', price: 30000, category: '마트/백화점' },
+      { merchant: '신세계/이마트', keyword: '상품권 50,000원', price: 50000, category: '마트/백화점' },
+      { merchant: '다이소', keyword: '모바일 금액권 5,000원', price: 5000, category: '마트/백화점' },
+      { merchant: '다이소', keyword: '모바일 금액권 10,000원', price: 10000, category: '마트/백화점' },
+      { merchant: '올리브영', keyword: '기프트카드 5,000원', price: 5000, category: '뷰티/문화' },
+      { merchant: '올리브영', keyword: '기프트카드 10,000원', price: 10000, category: '뷰티/문화' },
+      { merchant: '올리브영', keyword: '기프트카드 20,000원', price: 20000, category: '뷰티/문화' },
+      { merchant: '올리브영', keyword: '기프트카드 30,000원', price: 30000, category: '뷰티/문화' },
       { merchant: 'CGV', keyword: '영화관람권 1인', price: 15000, category: '뷰티/문화' },
       { merchant: 'CGV', keyword: 'CGV 콤보', price: 10500, category: '뷰티/문화' },
       { merchant: '메가박스', keyword: '영화관람권 1인', price: 15000, category: '뷰티/문화' },
@@ -1584,10 +1578,10 @@
       { merchant: '카카오페이', keyword: '상품권 5,000원', price: 5000, category: '기타' },
       { merchant: '카카오페이', keyword: '상품권 10,000원', price: 10000, category: '기타' },
       { merchant: '카카오페이', keyword: '상품권 30,000원', price: 30000, category: '기타' },
-      { merchant: '해피머니', keyword: '5,000원', price: 5000, category: '기타' },
-      { merchant: '해피머니', keyword: '10,000원', price: 10000, category: '기타' },
-      { merchant: '문화상품권', keyword: '5,000원', price: 5000, category: '기타' },
-      { merchant: '문화상품권', keyword: '10,000원', price: 10000, category: '기타' }
+      { merchant: '해피머니', keyword: '상품권 5,000원', price: 5000, category: '기타' },
+      { merchant: '해피머니', keyword: '상품권 10,000원', price: 10000, category: '기타' },
+      { merchant: '문화상품권', keyword: '상품권 5,000원', price: 5000, category: '기타' },
+      { merchant: '문화상품권', keyword: '상품권 10,000원', price: 10000, category: '기타' }
     ];
 
 
@@ -2223,6 +2217,69 @@
       return DEFAULT_CATEGORY_TREE.map(c => ({ ...c, merchants: [...c.merchants] }));
     }
 
+    function normalizePriceKeyword(str) {
+      let s = String(str || '')
+        .replace(/[\[(]?\s*(?:iced|ice)\s*[\])]?/gi, ' 아이스 ')
+        .replace(/[\[(]?\s*hot\s*[\])]?/gi, ' 핫 ')
+        .replace(/(아메리카노|카페라떼|바닐라라떼|라떼|앗!메리카노|원조커피)\s*(아이스|핫)(?!\s*(?:아메리카노|라떼))/g, '$2$1')
+        .replace(/[\s,.·()\[\]]+/g, '')
+        .toLowerCase();
+      return s;
+    }
+
+    function getCanonicalPriceKey(merchant, keyword, price) {
+      const m = (merchant || '').replace(/\s+/g, '').toLowerCase();
+      const p = Number(price || 0);
+      let kw = normalizePriceKeyword(keyword);
+      // Detect pure monetary voucher names (모바일상품권, 모바일금액권, 금액권, 상품권, 기프트카드, e카드, 포인트, 5000원, 1만원권 등)
+      const voucherStripped = kw
+        .replace(/(?:모바일|디지털|온라인|카카오|네이버|신세계|이마트|배달의민족|배민|올리브영|스타벅스|투썸|gs25|cu|세븐일레븐|이마트24)?(?:금액권|상품권|기프트카드|e카드|포인트|교환권|잔액관리권)/g, '')
+        .replace(/(?:[0-9]+만)?(?:[0-9]+천)?[0-9]*원권?/g, '');
+      if (voucherStripped === '' && p > 0) {
+        return `${m}|__voucher__|${p}`;
+      }
+      // Collapse '아이스아메리카노t' == '아메리카노t' when merchant has same price for hot/ice (e.g. Starbucks/Twosome)
+      if ((m === '스타벅스' || m === '투썸플레이스') && /^아이스아메리카노[tr]?$/.test(kw)) {
+        kw = kw.replace(/^아이스/, '');
+      }
+      return `${m}|${kw}`;
+    }
+
+    function dedupePriceDictList(list) {
+      if (!Array.isArray(list)) return [];
+      const defaultKeyMap = new Map();
+      DEFAULT_PRICE_DICT.forEach(def => {
+        defaultKeyMap.set(getCanonicalPriceKey(def.merchant, def.keyword, def.price), def);
+      });
+      const seen = new Map();
+      const out = [];
+      for (const raw of list) {
+        if (!raw || !raw.keyword || Number(raw.price || 0) <= 0) continue;
+        const entry = {
+          merchant: (raw.merchant || '').trim(),
+          keyword: (raw.keyword || '').trim(),
+          price: Number(raw.price),
+          category: (raw.category || '').trim()
+        };
+        const key = getCanonicalPriceKey(entry.merchant, entry.keyword, entry.price);
+        if (seen.has(key)) {
+          // Prefer canonical default keyword if current duplicate matches default
+          const def = defaultKeyMap.get(key);
+          if (def && entry.keyword === def.keyword) {
+            out[seen.get(key)] = { ...entry };
+          }
+          continue;
+        }
+        const def = defaultKeyMap.get(key);
+        const normalizedEntry = (def && Number(def.price) === entry.price)
+          ? { ...entry, keyword: def.keyword, category: entry.category || def.category }
+          : entry;
+        seen.set(key, out.length);
+        out.push(normalizedEntry);
+      }
+      return out;
+    }
+
     function loadPriceDict() {
       try {
         const raw = localStorage.getItem(PRICE_DICT_KEY);
@@ -2248,14 +2305,15 @@
                 const k = `${e.merchant || ''}|${e.keyword || ''}`;
                 return !(k in legacyOldPrices && Number(e.price) === legacyOldPrices[k]);
               });
-              DEFAULT_PRICE_DICT.forEach(def => {
-                const exists = state.priceDict.some(e =>
-                  (e.merchant || '') === def.merchant && (e.keyword || '') === def.keyword
-                );
-                if (!exists) state.priceDict.push({ ...def });
-              });
+              state.priceDict = dedupePriceDictList([...state.priceDict, ...DEFAULT_PRICE_DICT]);
               localStorage.setItem(PRICE_DICT_SYNC_VER_KEY, '1');
               savePriceDict(true);
+            } else {
+              const cleaned = dedupePriceDictList(state.priceDict);
+              if (cleaned.length !== state.priceDict.length) {
+                state.priceDict = cleaned;
+                savePriceDict(true);
+              }
             }
             return;
           }
@@ -2274,11 +2332,8 @@
         .sort((a, b) => (b.keyword || '').length - (a.keyword || '').length)
         .map(entry => ({
           entry,
-          kw: (entry.keyword || '')
-            .replace(/[\[(]?\s*(?:iced|ice)\s*[\])]?/gi, '아이스')
-            .replace(/[\[(]?\s*hot\s*[\])]?/gi, '핫')
-            .replace(/[\s,.·()\[\]]+/g, '')
-            .toLowerCase(),
+          kw: normalizePriceKeyword(entry.keyword || ''),
+          canon: getCanonicalPriceKey(entry.merchant, entry.keyword, entry.price),
           merch: (entry.merchant || '').replace(/[\s,.]+/g, '').toLowerCase()
         }));
       return _sortedPriceDictCache;
@@ -2294,20 +2349,34 @@
 
     function lookupPriceFromDict(text, merchantHint = '') {
       if (!text) return null;
-      const norm = text
-        .replace(/[\[(]?\s*(?:iced|ice)\s*[\])]?/gi, '아이스')
-        .replace(/[\[(]?\s*hot\s*[\])]?/gi, '핫')
-        .replace(/[\s,.·()\[\]]+/g, '')
-        .toLowerCase();
+      const norm = normalizePriceKeyword(text);
       const hintNorm = (merchantHint || '').replace(/[\s,.]+/g, '').toLowerCase();
       const sorted = getSortedPriceDict();
 
+      // 1. Direct normalized keyword match with merchant match
       for (const { entry, kw, merch } of sorted) {
         if (!kw) continue;
         if (merch && (norm.includes(merch) || (hintNorm && hintNorm.includes(merch))) && norm.includes(kw)) {
           return entry;
         }
       }
+      // 2. Monetary voucher synonym match (e.g. 'GS25 모바일 상품권 5,000원' -> 'GS25 모바일 금액권 5,000원')
+      const amtMatch = String(text).match(/([1-9]\d?(?:,\d{3})+|(?:10|20|30|50|[1-9])000|(?:[1-9]\d?)만원|(?:[1-9])천원)/);
+      if (amtMatch && /(?:금액권|상품권|기프트카드|e카드|포인트|교환권)/i.test(text)) {
+        let amt = 0;
+        const rawAmt = amtMatch[1];
+        if (rawAmt.includes('만원')) amt = parseInt(rawAmt, 10) * 10000;
+        else if (rawAmt.includes('천원')) amt = parseInt(rawAmt, 10) * 1000;
+        else amt = parseInt(rawAmt.replace(/,/g, ''), 10);
+        if (amt > 0) {
+          for (const { entry, canon, merch } of sorted) {
+            if (merch && (norm.includes(merch) || (hintNorm && hintNorm.includes(merch))) && canon === `${merch}|__voucher__|${amt}`) {
+              return entry;
+            }
+          }
+        }
+      }
+      // 3. Fallback keyword match without merchant hint
       for (const { entry, kw, merch } of sorted) {
         if (!kw) continue;
         if ((!merch || !hintNorm) && norm.includes(kw)) {
@@ -2334,16 +2403,15 @@
       let kw = (rawName || '').trim();
       const p = Number(price || 0);
       if (!kw || p <= 0) return false;
-      // Strip leading merchant name from keyword if duplicated (e.g. '스타벅스 아메리카노 T' -> '아메리카노 T')
       if (m && kw.toLowerCase().startsWith(m.toLowerCase())) {
         const stripped = kw.slice(m.length).trim();
         if (stripped.length >= 2) kw = stripped;
       }
-      const normM = m.replace(/\s+/g, '').toLowerCase();
-      const normKw = kw.replace(/\s+/g, '').toLowerCase();
+      const targetCanon = getCanonicalPriceKey(m, kw, p);
       const existing = state.priceDict.find(e =>
-        (e.merchant || '').replace(/\s+/g, '').toLowerCase() === normM &&
-        (e.keyword || '').replace(/\s+/g, '').toLowerCase() === normKw
+        getCanonicalPriceKey(e.merchant, e.keyword, e.price) === targetCanon ||
+        ((e.merchant || '').replace(/\s+/g, '').toLowerCase() === m.replace(/\s+/g, '').toLowerCase() &&
+         normalizePriceKeyword(e.keyword) === normalizePriceKeyword(kw))
       );
       if (existing) {
         let changed = false;
@@ -2724,7 +2792,7 @@ ${payload}
               hasLocalOnly = true;
             }
           }
-          state.priceDict = merged;
+          state.priceDict = dedupePriceDictList(merged);
           invalidatePriceDictCache();
           try { localStorage.setItem(PRICE_DICT_KEY, JSON.stringify(state.priceDict)); } catch (e) {}
           if (hasLocalOnly) scheduleDriveSync();
@@ -5364,6 +5432,15 @@ ${payload}
           renderSettings();
           showToast(`'${removed.keyword}' 항목을 삭제했습니다.`);
         }
+      });
+
+      document.getElementById('btn-dedupe-pricedict').addEventListener('click', () => {
+        const before = state.priceDict.length;
+        state.priceDict = dedupePriceDictList(state.priceDict);
+        const removed = before - state.priceDict.length;
+        savePriceDict();
+        renderSettings();
+        showToast(removed > 0 ? `겹치는 원가 사전 항목 ${removed}건을 정리했습니다.` : '겹치는 항목이 없습니다.');
       });
 
       document.getElementById('btn-reset-pricedict').addEventListener('click', () => {
