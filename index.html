@@ -423,6 +423,32 @@
       color: #0f172a !important;
     }
 
+
+    #mobile-bottom-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html[data-theme="dark"] #mobile-bottom-nav {
+      background: rgba(15, 23, 42, 0.94) !important;
+      border-top-color: rgba(51, 65, 85, 0.8) !important;
+    }
+    html[data-theme="lavender"] #mnav-add-btn {
+      background: #7c3aed !important;
+    }
+    html[data-theme="mint"] #mnav-add-btn {
+      background: #059669 !important;
+    }
+    @media (max-width: 639px) {
+      main {
+        padding-bottom: 5.5rem !important;
+      }
+      #toast-container {
+        bottom: 5rem !important;
+      }
+    }
+
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
@@ -722,6 +748,33 @@
         <div id="category-breakdown" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
       </div>
 
+      <!-- Dedicated Cashout Analytics (Monthly Profit + Merchant Cashout Rates) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-slate-800">월별 현금화(판매) 수익 추이</h2>
+              <p id="cashout-monthly-sub" class="text-[11px] text-slate-400 mt-0.5">실제 입금(판매) 금액 기준</p>
+            </div>
+            <span id="cashout-monthly-total-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 tabular-nums">0원</span>
+          </div>
+          <div class="relative h-60">
+            <canvas id="cashoutMonthlyChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-slate-800">사용처별 평균 현금화율</h2>
+              <p class="text-[11px] text-slate-400 mt-0.5">판매 완료 건 기준 · 효율 높은 순</p>
+            </div>
+            <span id="merchant-cashout-count" class="text-xs text-slate-400"></span>
+          </div>
+          <div id="merchant-cashout-rates" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
       <!-- Top 5 Merchants Card -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-[0_2px_8px_rgba(244,63,94,0.05)] space-y-3">
         <div class="flex items-center justify-between">
@@ -901,11 +954,31 @@
     </section>
   </main>
 
-  <!-- Mobile Floating Action Button -->
-  <button id="btn-fab-add" type="button" class="sm:hidden fixed bottom-5 right-5 z-30 px-4 py-3 rounded-full bg-rose-500 text-white shadow-lg hover:bg-rose-600 flex items-center gap-1.5 font-semibold text-sm">
-    <i data-lucide="plus" class="w-5 h-5"></i>
-    <span>등록</span>
-  </button>
+  <!-- Mobile Floating Action Button (hidden when bottom nav is active) -->
+  <button id="btn-fab-add" type="button" class="hidden" aria-hidden="true"></button>
+
+  <!-- Mobile Bottom Navigation Bar (One-Handed Use) -->
+  <nav id="mobile-bottom-nav" aria-label="모바일 하단 메뉴" class="sm:hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-200/85 shadow-[0_-4px_20px_-8px_rgba(15,23,42,0.12)]">
+    <div class="grid grid-cols-4 h-14 max-w-lg mx-auto px-2">
+      <button id="mnav-list" type="button" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-rose-600 transition-colors">
+        <i data-lucide="ticket" class="w-5 h-5"></i>
+        <span>기프티콘</span>
+      </button>
+      <button id="mnav-analytics" type="button" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-500 transition-colors">
+        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+        <span>통계</span>
+      </button>
+      <button id="mnav-add" type="button" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-rose-600 transition-colors">
+        <span id="mnav-add-btn" class="w-8 h-8 rounded-full bg-rose-600 text-white inline-flex items-center justify-center shadow-sm">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+        </span>
+      </button>
+      <button id="mnav-settings" type="button" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-500 transition-colors">
+        <i data-lucide="settings" class="w-5 h-5"></i>
+        <span>설정</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- Add / Edit Modal (2-stage Cascading Category -> Merchant Select) -->
   <div id="item-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
@@ -1368,19 +1441,26 @@
     const IDB_STORE = 'images';
     const CATEGORIES_STORAGE_KEY = 'gifticon_categories_v1';
     const PRICE_DICT_KEY = 'gifticon_price_dict_v1';
-    const PRICE_DICT_SYNC_VER_KEY = 'gifticon_price_dict_ver_2026_12';
+    const PRICE_DICT_SYNC_VER_KEY = 'gifticon_price_dict_ver_2027_01';
     const DEFAULT_PRICE_DICT = [
+      // 카페
       { merchant: '스타벅스', keyword: '아이스 아메리카노 T', price: 4700, category: '카페' },
       { merchant: '스타벅스', keyword: '아메리카노 T', price: 4700, category: '카페' },
       { merchant: '스타벅스', keyword: '카페라떼 T', price: 5200, category: '카페' },
       { merchant: '스타벅스', keyword: '자몽 허니 블랙 티 T', price: 5900, category: '카페' },
+      { merchant: '스타벅스', keyword: '카라멜 마키아또 T', price: 6100, category: '카페' },
+      { merchant: '스타벅스', keyword: '돌체 라떼 T', price: 6100, category: '카페' },
+      { merchant: '스타벅스', keyword: '부드러운 생크림 카스텔라', price: 4500, category: '카페' },
+      { merchant: '스타벅스', keyword: '아이스 아메리카노 T 2잔 + 부드러운 생크림 카스텔라', price: 13900, category: '카페' },
+      { merchant: '스타벅스', keyword: 'e카드 1만원권', price: 10000, category: '카페' },
+      { merchant: '스타벅스', keyword: 'e카드 3만원권', price: 30000, category: '카페' },
       { merchant: '투썸플레이스', keyword: '아이스 아메리카노 R', price: 4700, category: '카페' },
       { merchant: '투썸플레이스', keyword: '아메리카노 R', price: 4700, category: '카페' },
       { merchant: '투썸플레이스', keyword: '카페라떼 R', price: 5200, category: '카페' },
+      { merchant: '투썸플레이스', keyword: '아이스박스', price: 6500, category: '카페' },
       { merchant: '투썸플레이스', keyword: '떠먹는 스초생 + 아메리카노 R 2잔', price: 16600, category: '카페' },
       { merchant: '투썸플레이스', keyword: '스초생', price: 39000, category: '카페' },
-      { merchant: '컴포즈커피', keyword: '아이스 아메리카노', price: 1800, category: '카페' },
-      { merchant: '컴포즈커피', keyword: '핫 아메리카노', price: 1500, category: '카페' },
+      { merchant: '투썸플레이스', keyword: '기프트카드 1만원', price: 10000, category: '카페' },
       { merchant: '메가MGC커피', keyword: '(ICE)아메리카노', price: 2000, category: '카페' },
       { merchant: '메가MGC커피', keyword: '아메리카노(ICE)', price: 2000, category: '카페' },
       { merchant: '메가MGC커피', keyword: '아이스 아메리카노', price: 2000, category: '카페' },
@@ -1388,24 +1468,126 @@
       { merchant: '메가MGC커피', keyword: '아메리카노(HOT)', price: 1700, category: '카페' },
       { merchant: '메가MGC커피', keyword: '핫 아메리카노', price: 1700, category: '카페' },
       { merchant: '메가MGC커피', keyword: '카페라떼', price: 2900, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '아이스티', price: 3000, category: '카페' },
       { merchant: '메가MGC커피', keyword: '메가리카노', price: 3300, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '딸기라떼', price: 3700, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '큐브라떼', price: 4200, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '모바일 금액권 5,000원', price: 5000, category: '카페' },
+      { merchant: '메가MGC커피', keyword: '모바일 금액권 10,000원', price: 10000, category: '카페' },
+      { merchant: '컴포즈커피', keyword: '아이스 아메리카노', price: 1800, category: '카페' },
+      { merchant: '컴포즈커피', keyword: '핫 아메리카노', price: 1500, category: '카페' },
+      { merchant: '컴포즈커피', keyword: '카페라떼', price: 2900, category: '카페' },
+      { merchant: '컴포즈커피', keyword: '바닐라라떼', price: 3300, category: '카페' },
+      { merchant: '컴포즈커피', keyword: '모바일 금액권 5,000원', price: 5000, category: '카페' },
       { merchant: '이디야', keyword: '아메리카노 L', price: 3200, category: '카페' },
+      { merchant: '이디야', keyword: '카페라떼 L', price: 4200, category: '카페' },
+      { merchant: '이디야', keyword: '아이스티', price: 3500, category: '카페' },
+      { merchant: '이디야', keyword: '모바일 금액권 5,000원', price: 5000, category: '카페' },
+      { merchant: '할리스', keyword: '아메리카노 R', price: 4500, category: '카페' },
+      { merchant: '할리스', keyword: '바닐라 딜라이트 R', price: 5900, category: '카페' },
+      { merchant: '빽다방', keyword: '앗!메리카노(ICED)', price: 2000, category: '카페' },
+      { merchant: '빽다방', keyword: '앗!메리카노(HOT)', price: 1500, category: '카페' },
+      { merchant: '빽다방', keyword: '원조커피(ICED)', price: 2500, category: '카페' },
+      { merchant: '빽다방', keyword: '아이스티', price: 3000, category: '카페' },
       { merchant: '배스킨라빈스', keyword: '싱글레귤러', price: 4300, category: '카페' },
+      { merchant: '배스킨라빈스', keyword: '더블주니어', price: 5100, category: '카페' },
       { merchant: '배스킨라빈스', keyword: '파인트', price: 10600, category: '카페' },
       { merchant: '배스킨라빈스', keyword: '쿼터', price: 19900, category: '카페' },
+      { merchant: '배스킨라빈스', keyword: '패밀리', price: 27500, category: '카페' },
+      { merchant: '배스킨라빈스', keyword: '하프갤론', price: 33500, category: '카페' },
+
+      // 편의점 (GS25 · CU · 세븐일레븐 · 이마트24)
+      { merchant: 'GS25', keyword: '모바일 금액권 1,000원', price: 1000, category: '편의점' },
+      { merchant: 'GS25', keyword: '모바일 금액권 2,000원', price: 2000, category: '편의점' },
+      { merchant: 'GS25', keyword: '모바일 금액권 3,000원', price: 3000, category: '편의점' },
+      { merchant: 'GS25', keyword: '모바일 금액권 5,000원', price: 5000, category: '편의점' },
+      { merchant: 'GS25', keyword: '모바일 금액권 10,000원', price: 10000, category: '편의점' },
+      { merchant: 'GS25', keyword: '5,000원', price: 5000, category: '편의점' },
+      { merchant: 'GS25', keyword: '바나나맛 우유', price: 1700, category: '편의점' },
+      { merchant: 'GS25', keyword: '비타500', price: 1000, category: '편의점' },
+      { merchant: 'GS25', keyword: '신라면 컵', price: 1150, category: '편의점' },
+      { merchant: 'GS25', keyword: '코카콜라 캔 250ml', price: 1700, category: '편의점' },
+      { merchant: 'GS25', keyword: '페레로로쉐 T3', price: 3000, category: '편의점' },
+      { merchant: 'CU', keyword: '모바일 금액권 1,000원', price: 1000, category: '편의점' },
+      { merchant: 'CU', keyword: '모바일 금액권 2,000원', price: 2000, category: '편의점' },
+      { merchant: 'CU', keyword: '모바일 금액권 3,000원', price: 3000, category: '편의점' },
+      { merchant: 'CU', keyword: '모바일 금액권 5,000원', price: 5000, category: '편의점' },
+      { merchant: 'CU', keyword: '모바일 금액권 10,000원', price: 10000, category: '편의점' },
+      { merchant: 'CU', keyword: '바나나맛 우유', price: 1700, category: '편의점' },
+      { merchant: 'CU', keyword: '비타500', price: 1000, category: '편의점' },
+      { merchant: 'CU', keyword: 'GET 아이스 아메리카노 L', price: 1800, category: '편의점' },
+      { merchant: 'CU', keyword: '코카콜라 캔 250ml', price: 1700, category: '편의점' },
+      { merchant: 'CU', keyword: '페레로로쉐 T3', price: 3000, category: '편의점' },
+      { merchant: '세븐일레븐', keyword: '모바일 금액권 1,000원', price: 1000, category: '편의점' },
+      { merchant: '세븐일레븐', keyword: '모바일 금액권 2,000원', price: 2000, category: '편의점' },
+      { merchant: '세븐일레븐', keyword: '모바일 금액권 3,000원', price: 3000, category: '편의점' },
+      { merchant: '세븐일레븐', keyword: '모바일 금액권 5,000원', price: 5000, category: '편의점' },
+      { merchant: '세븐일레븐', keyword: '모바일 금액권 10,000원', price: 10000, category: '편의점' },
+      { merchant: '세븐일레븐', keyword: '바나나맛 우유', price: 1700, category: '편의점' },
+      { merchant: '세븐일레븐', keyword: '세븐카페 아이스 아메리카노 R', price: 1800, category: '편의점' },
+      { merchant: '세븐일레븐', keyword: '페레로로쉐 T3', price: 3000, category: '편의점' },
+      { merchant: '이마트24', keyword: '모바일 금액권 1,000원', price: 1000, category: '편의점' },
+      { merchant: '이마트24', keyword: '모바일 금액권 2,000원', price: 2000, category: '편의점' },
+      { merchant: '이마트24', keyword: '모바일 금액권 3,000원', price: 3000, category: '편의점' },
+      { merchant: '이마트24', keyword: '모바일 금액권 5,000원', price: 5000, category: '편의점' },
+      { merchant: '이마트24', keyword: '모바일 금액권 10,000원', price: 10000, category: '편의점' },
+      { merchant: '이마트24', keyword: '바나나맛 우유', price: 1700, category: '편의점' },
+      { merchant: '이마트24', keyword: '이프레쏘 아이스 아메리카노', price: 1500, category: '편의점' },
+
+      // 배달/외식
       { merchant: 'BHC', keyword: '뿌링클+콜라1.25L', price: 23500, category: '배달/외식' },
       { merchant: 'BHC', keyword: '뿌링클 콤보+콜라1.25L', price: 25500, category: '배달/외식' },
+      { merchant: 'BHC', keyword: '후라이드+콜라1.25L', price: 22500, category: '배달/외식' },
+      { merchant: 'BHC', keyword: '골드킹 콤보+콜라1.25L', price: 25500, category: '배달/외식' },
       { merchant: '교촌치킨', keyword: '허니콤보+콜라1.25L', price: 26000, category: '배달/외식' },
       { merchant: '교촌치킨', keyword: '허니콤보', price: 23000, category: '배달/외식' },
+      { merchant: '교촌치킨', keyword: '교촌오리지날+콜라1.25L', price: 22000, category: '배달/외식' },
+      { merchant: '교촌치킨', keyword: '레드콤보+콜라1.25L', price: 26000, category: '배달/외식' },
       { merchant: '맥도날드', keyword: '빅맥 세트', price: 7600, category: '배달/외식' },
+      { merchant: '맥도날드', keyword: '불고기 버거 세트', price: 5500, category: '배달/외식' },
+      { merchant: '맥도날드', keyword: '상하이 치킨버거 세트', price: 7500, category: '배달/외식' },
+      { merchant: '맥도날드', keyword: '디지털 상품권 1만원', price: 10000, category: '배달/외식' },
       { merchant: '버거킹', keyword: '와퍼 세트', price: 9600, category: '배달/외식' },
+      { merchant: '버거킹', keyword: '와퍼주니어 세트', price: 6800, category: '배달/외식' },
+      { merchant: '버거킹', keyword: '치즈와퍼 세트', price: 10200, category: '배달/외식' },
+      { merchant: '배달의민족', keyword: '5,000원', price: 5000, category: '배달/외식' },
       { merchant: '배달의민족', keyword: '10,000원', price: 10000, category: '배달/외식' },
-      { merchant: 'GS25', keyword: '5,000원', price: 5000, category: '편의점' },
-      { merchant: 'CU', keyword: '바나나맛 우유', price: 1700, category: '편의점' },
+      { merchant: '배달의민족', keyword: '20,000원', price: 20000, category: '배달/외식' },
+      { merchant: '배달의민족', keyword: '30,000원', price: 30000, category: '배달/외식' },
+      { merchant: '요기요', keyword: '5,000원', price: 5000, category: '배달/외식' },
+      { merchant: '요기요', keyword: '10,000원', price: 10000, category: '배달/외식' },
+      { merchant: '요기요', keyword: '20,000원', price: 20000, category: '배달/외식' },
+
+      // 마트/백화점 · 뷰티/문화 · 기타
+      { merchant: '신세계/이마트', keyword: '5,000원', price: 5000, category: '마트/백화점' },
+      { merchant: '신세계/이마트', keyword: '10,000원', price: 10000, category: '마트/백화점' },
+      { merchant: '신세계/이마트', keyword: '30,000원', price: 30000, category: '마트/백화점' },
+      { merchant: '신세계/이마트', keyword: '50,000원', price: 50000, category: '마트/백화점' },
+      { merchant: '다이소', keyword: '5,000원', price: 5000, category: '마트/백화점' },
+      { merchant: '다이소', keyword: '10,000원', price: 10000, category: '마트/백화점' },
+      { merchant: '올리브영', keyword: '5,000원', price: 5000, category: '뷰티/문화' },
+      { merchant: '올리브영', keyword: '10,000원', price: 10000, category: '뷰티/문화' },
+      { merchant: '올리브영', keyword: '20,000원', price: 20000, category: '뷰티/문화' },
+      { merchant: '올리브영', keyword: '30,000원', price: 30000, category: '뷰티/문화' },
+      { merchant: 'CGV', keyword: '영화관람권 1인', price: 15000, category: '뷰티/문화' },
+      { merchant: 'CGV', keyword: 'CGV 콤보', price: 10500, category: '뷰티/문화' },
+      { merchant: '메가박스', keyword: '영화관람권 1인', price: 15000, category: '뷰티/문화' },
+      { merchant: '메가박스', keyword: '러브콤보', price: 10500, category: '뷰티/문화' },
+      { merchant: '롯데시네마', keyword: '영화관람권 1인', price: 15000, category: '뷰티/문화' },
       { merchant: '네이버페이', keyword: '포인트 1,000원', price: 1000, category: '기타' },
       { merchant: '네이버페이', keyword: '포인트 3,000원', price: 3000, category: '기타' },
       { merchant: '네이버페이', keyword: '포인트 5,000원', price: 5000, category: '기타' },
-      { merchant: '네이버페이', keyword: '포인트 10,000원', price: 10000, category: '기타' }
+      { merchant: '네이버페이', keyword: '포인트 10,000원', price: 10000, category: '기타' },
+      { merchant: '네이버페이', keyword: '포인트 20,000원', price: 20000, category: '기타' },
+      { merchant: '네이버페이', keyword: '포인트 30,000원', price: 30000, category: '기타' },
+      { merchant: '네이버페이', keyword: '포인트 50,000원', price: 50000, category: '기타' },
+      { merchant: '카카오페이', keyword: '상품권 5,000원', price: 5000, category: '기타' },
+      { merchant: '카카오페이', keyword: '상품권 10,000원', price: 10000, category: '기타' },
+      { merchant: '카카오페이', keyword: '상품권 30,000원', price: 30000, category: '기타' },
+      { merchant: '해피머니', keyword: '5,000원', price: 5000, category: '기타' },
+      { merchant: '해피머니', keyword: '10,000원', price: 10000, category: '기타' },
+      { merchant: '문화상품권', keyword: '5,000원', price: 5000, category: '기타' },
+      { merchant: '문화상품권', keyword: '10,000원', price: 10000, category: '기타' }
     ];
 
 
@@ -1579,6 +1761,7 @@
 
     let categoryChartInstance = null;
     let monthlyChartInstance = null;
+    let cashoutChartInstance = null;
     let confirmCallback = null;
     let activePayItemId = null;
     let batchDraftRows = [];
@@ -3546,6 +3729,110 @@ ${payload}
         </div>
       `).join('');
 
+
+      // Dedicated Cashout Analytics: Monthly Cashout Profit Chart & Merchant Avg Cashout Rates
+      const cashMonthMap = {};
+      soldItems.forEach(item => {
+        const refDate = item.archivedAt || item.acquiredDate || '';
+        const ym = refDate.slice(0, 7);
+        if (!/^\d{4}-\d{2}$/.test(ym)) return;
+        const realized = Number(item.soldPrice != null ? item.soldPrice : item.amount || 0);
+        cashMonthMap[ym] = (cashMonthMap[ym] || 0) + realized;
+      });
+      const cashMonthKeys = Object.keys(cashMonthMap).sort();
+      const cashBadge = document.getElementById('cashout-monthly-total-badge');
+      const cashSub = document.getElementById('cashout-monthly-sub');
+      if (cashBadge) cashBadge.textContent = formatWon(soldRealized);
+      if (cashSub) cashSub.textContent = state.analyticsYear === 'all' ? '전체 기간 · 실제 판매 수익' : `${state.analyticsYear}년 · 실제 판매 수익`;
+
+      const cashCtx = document.getElementById('cashoutMonthlyChart');
+      if (cashCtx) {
+        if (cashoutChartInstance) cashoutChartInstance.destroy();
+        cashoutChartInstance = new Chart(cashCtx, {
+          type: 'bar',
+          data: {
+            labels: cashMonthKeys.length ? cashMonthKeys : ['데이터 없음'],
+            datasets: [{
+              label: '월별 현금화 수익',
+              data: cashMonthKeys.length ? cashMonthKeys.map(k => cashMonthMap[k]) : [0],
+              backgroundColor: 'rgba(225, 29, 72, 0.78)',
+              hoverBackgroundColor: 'rgba(190, 18, 60, 0.92)',
+              borderRadius: 6,
+              maxBarThickness: 36
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => ` 현금화 ${formatWon(ctx.parsed.y)}`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  callback: v => {
+                    if (v === 0) return '0';
+                    if (v >= 10000) return (v % 10000 === 0 ? `${v / 10000}만` : `${(v / 10000).toFixed(1)}만`);
+                    if (v >= 1000) return `${(v / 1000).toFixed(0)}천`;
+                    return String(v);
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      const merchRateEl = document.getElementById('merchant-cashout-rates');
+      const merchRateCnt = document.getElementById('merchant-cashout-count');
+      if (merchRateEl) {
+        const mrMap = {};
+        soldItems.forEach(i => {
+          const m = getMerchant(i);
+          const face = Number(i.amount || 0);
+          const real = Number(i.soldPrice != null ? i.soldPrice : i.amount || 0);
+          if (!mrMap[m]) mrMap[m] = { count: 0, face: 0, real: 0, emoji: getCategoryMeta(i.category).emoji };
+          mrMap[m].count += 1;
+          mrMap[m].face += face;
+          mrMap[m].real += real;
+        });
+        const mrList = Object.entries(mrMap)
+          .map(([name, v]) => ({ name, ...v, rate: v.face > 0 ? (v.real / v.face) * 100 : 0 }))
+          .sort((a, b) => b.rate - a.rate || b.real - a.real);
+        if (merchRateCnt) merchRateCnt.textContent = mrList.length ? `${mrList.length}개 사용처` : '';
+        if (mrList.length === 0) {
+          merchRateEl.innerHTML = '<div class="py-10 text-center text-xs text-slate-400">판매완료 처리된 기프티콘이 아직 없습니다.</div>';
+        } else {
+          merchRateEl.innerHTML = mrList.map((m, idx) => {
+            const pct = Math.min(100, Math.max(0, Math.round(m.rate)));
+            return `
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-4 text-[11px] font-bold text-slate-400 shrink-0">${idx + 1}</span>
+                    <span class="font-semibold text-slate-800 truncate">${m.emoji} ${escapeHtml(m.name)}</span>
+                    <span class="text-[10px] text-slate-400 shrink-0">${m.count}건</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0 tabular-nums">
+                    <span class="text-[11px] text-slate-500">${formatWon(m.real)}</span>
+                    <span class="text-xs font-bold text-rose-600">${m.rate.toFixed(1)}%</span>
+                  </div>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-rose-500/80 rounded-full" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
       const topEl = document.getElementById('top-merchants-list');
       const topSub = document.getElementById('top-merchants-subtitle');
       if (topEl) {
@@ -3781,6 +4068,17 @@ ${payload}
         btn.className = state.activeTab === tab
           ? 'px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold bg-white text-slate-900 shadow-xs transition-colors whitespace-nowrap shrink-0'
           : 'px-2 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0';
+      });
+      const mnavMap = {
+        list: document.getElementById('mnav-list'),
+        analytics: document.getElementById('mnav-analytics'),
+        settings: document.getElementById('mnav-settings')
+      };
+      Object.entries(mnavMap).forEach(([tab, btn]) => {
+        if (!btn) return;
+        btn.className = state.activeTab === tab
+          ? 'flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-rose-600 transition-colors'
+          : 'flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-500 transition-colors';
       });
 
       document.getElementById('panel-list').classList.toggle('hidden', state.activeTab !== 'list');
@@ -4769,6 +5067,23 @@ ${payload}
         renderNavigationAndFilters();
         renderCharts();
       });
+      document.getElementById('mnav-list').addEventListener('click', () => {
+        state.activeTab = 'list';
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('mnav-analytics').addEventListener('click', () => {
+        state.activeTab = 'analytics';
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('mnav-add').addEventListener('click', () => openItemModal(null));
+      document.getElementById('mnav-settings').addEventListener('click', () => {
+        state.activeTab = 'settings';
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
       document.getElementById('nav-settings').addEventListener('click', () => {
         state.activeTab = 'settings';
         renderNavigationAndFilters();
